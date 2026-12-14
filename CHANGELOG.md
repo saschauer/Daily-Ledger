@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 (v1.7 Analytics, widgets, Codeforces)
+- Analytics: core completion per week, per-task streaks, sport sets, piano minutes, math and map best per week, words saved, Codeforces solved per week.
+- Sources page listing every outside source and how it is checked.
+- iPhone widgets: per-user widget link (only its SHA-256 stored, can be turned off), Scriptable script with "streak" (small) and "today" (medium) layouts, step-by-step guide. Edge Function `widget` (no login, token only).
+- Codeforces sync from the official API (Edge Function `codeforces`, "Sync now" in Analytics).
+- Migration `20261215010000_widgets_codeforces.sql`. All menu items are now built; placeholder page removed.
+
 ## 2026-12-14 (night, v1.6 Italian)
 - Library pipeline (`tools/library/`): downloads each work from two transcriptions, publishes only chapters that match letter for letter, stores SHA-256 and the Gulpease readability index. Runs as the manual GitHub Action “Build library” and pushes to branch `library-update` for review. First work: Pinocchio (Gutenberg #52484 vs #19517).
 - Reader: tap a word for Wiktionary definitions (CC BY-SA, linked), save it with its sentence; paragraph translation through the `translate` Edge Function (DeepL, needs `DEEPL_API_KEY`), marked as machine translation; mark chapters read.

@@ -340,3 +340,9 @@ input[type=range] { width: 100%; min-height: 0; accent-color: var(--accent); pad
 .flash-word { font-size: 42px; text-align: center; } .center-text { text-align: center; } .flash-meaning { font-size: 18px; text-align: center; margin: 0; }
 a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: var(--ink); }
 a.btn.primary { color: #fff; }
+
+/* Analytics & widgets */
+.bars { width: 100%; height: auto; margin-top: 8px; }
+.bar:focus { outline: none; } .bar:focus rect, .bar:hover rect { fill: #1F4D3F; }
+textarea.code { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; border: 1px solid var(--line-2); border-radius: 8px; padding: 10px; background: var(--surface-2); margin: 8px 0; }
+.big-steps { gap: 10px; }

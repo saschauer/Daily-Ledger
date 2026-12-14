@@ -494,5 +494,10 @@
       // and column/key alignment. Set to "null" to emit raw, unformatted SQL.
       // "format_options": "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}",
     }
+  },
+
+  // Edge Functions. "widget" is called by the iPhone widget with a token, not a login.
+  "functions": {
+    "widget": { "verify_jwt": false }
   }
 }

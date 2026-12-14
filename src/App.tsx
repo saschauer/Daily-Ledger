@@ -4,7 +4,6 @@ import Nav from './components/Nav';
 import { useLedger } from './lib/useLedger';
 import History from './pages/History';
 import Login from './pages/Login';
-import Placeholder from './pages/Placeholder';
 import SetPassword from './pages/SetPassword';
 import Privacy from './pages/Privacy';
 import Admin from './pages/Admin';
@@ -13,11 +12,13 @@ import MentalMath from './pages/MentalMath';
 import MapQuiz from './pages/MapQuiz';
 import Piano from './pages/Piano';
 import { Library, Reader, Vocabulary } from './pages/Italian';
+import Analytics from './pages/Analytics';
+import Sources from './pages/Sources';
+import Widgets from './pages/Widgets';
 import { Toasts } from './lib/toast';
 import Settings from './pages/Settings';
 import Today from './pages/Today';
 
-const SOON = [['/analytics', 'Analytics'], ['/sources', 'Sources']];
 
 export default function App() {
   const { session, ready, recovery, endRecovery } = useAuth();
@@ -49,6 +50,9 @@ function SignedIn() {
           <Route path="/settings" element={<Settings ledger={ledger} />} />
           <Route path="/privacy" element={<Privacy />} />
           {['/piano', '/piano/repertoire', '/piano/skills', '/piano/metronome'].map((p) => <Route key={p} path={p} element={<Piano ledger={ledger} />} />)}
+          <Route path="/analytics" element={<Analytics ledger={ledger} />} />
+          <Route path="/sources" element={<Sources />} />
+          <Route path="/widgets" element={<Widgets />} />
           <Route path="/library" element={<Library />} />
           <Route path="/library/:work/:chapter" element={<Reader ledger={ledger} />} />
           <Route path="/vocab" element={<Vocabulary ledger={ledger} />} />
@@ -56,7 +60,6 @@ function SignedIn() {
           <Route path="/maps" element={<MapQuiz ledger={ledger} />} />
           {['/sport', '/sport/plan', '/sport/history', '/sport/exercises'].map((p) => <Route key={p} path={p} element={<Sport ledger={ledger} />} />)}
           {isAdmin && <Route path="/admin" element={<Admin />} />}
-          {SOON.map(([p, n]) => <Route key={p} path={p} element={<Placeholder title={n} />} />)}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       )}

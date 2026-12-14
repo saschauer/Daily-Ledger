@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 const MENU: { group: string; items: [string, string, boolean][] }[] = [
-  { group: 'Daily', items: [['/', 'Today', true], ['/history', 'History', true], ['/analytics', 'Analytics', false]] },
+  { group: 'Daily', items: [['/', 'Today', true], ['/history', 'History', true], ['/analytics', 'Analytics', true]] },
   { group: 'Training', items: [['/sport', 'Sport', true], ['/piano', 'Piano', true], ['/math', 'Mental math', true], ['/maps', 'Map quiz', true]] },
   { group: 'Language', items: [['/library', 'Italian library', true], ['/vocab', 'Vocabulary', true]] },
-  { group: 'System', items: [['/settings', 'Settings', true], ['/sources', 'Sources', false]] },
+  { group: 'System', items: [['/settings', 'Settings', true], ['/sources', 'Sources', true], ['/widgets', 'iPhone widgets', true]] },
 ];
 
 const EXTRA: Record<string, string> = { '/admin': 'Admin', '/privacy': 'Privacy', '/sport/plan': 'Sport › Plan', '/sport/history': 'Sport › History', '/sport/exercises': 'Sport › Exercises', '/piano/repertoire': 'Piano › Repertoire', '/piano/skills': 'Piano › Skills', '/piano/metronome': 'Piano › Metronome' };

@@ -2,7 +2,7 @@ import { supabase } from './supabase';
 import type { DayKey } from './day';
 
 export type Tier = 'core' | 'rotation' | 'optional';
-export type Area = 'sport' | 'piano' | 'math' | 'maps' | 'italian';
+export type Area = 'sport' | 'piano' | 'math' | 'maps' | 'italian' | 'codeforces';
 
 export interface Task {
   id: string;
@@ -17,6 +17,8 @@ export interface Task {
 }
 
 export interface Settings {
+  codeforces_handle?: string | null;
+  codeforces_synced_at?: string | null;
   timezone: string;
   day_start_hour: number;
   rest_days_per_week: number;
@@ -34,7 +36,7 @@ function db() {
 const fail = (e: { message: string } | null) => { if (e) throw new Error(e.message); };
 
 export async function loadSettings(): Promise<Settings> {
-  const { data, error } = await db().from('settings').select('timezone, day_start_hour, rest_days_per_week, layout').single();
+  const { data, error } = await db().from('settings').select('timezone, day_start_hour, rest_days_per_week, layout, codeforces_handle, codeforces_synced_at').single();
   fail(error);
   return data as Settings;
 }
@@ -325,4 +327,43 @@ export async function wiktionary(word: string): Promise<{ pos: string; defs: str
   return (j.it ?? []).map((e: { partOfSpeech: string; definitions: { definition: string }[] }) => ({
     pos: e.partOfSpeech, defs: e.definitions.map((d) => strip(d.definition)).filter(Boolean).slice(0, 4),
   }));
+}
+
+// ---------- widgets and Codeforces ----------
+const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+/** Creates a new widget link. The token is shown once; only its SHA-256 is stored. */
+export async function newWidgetToken(): Promise<string> {
+  const raw = crypto.getRandomValues(new Uint8Array(32));
+  const token = btoa(String.fromCharCode(...raw)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const hash = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)));
+  const uid = (await db().auth.getUser()).data.user!.id;
+  const { error } = await db().from('widget_tokens').upsert({ user_id: uid, token_hash: hash }, { onConflict: 'user_id' });
+  fail(error);
+  return token;
+}
+export async function hasWidgetToken() {
+  const { data, error } = await db().from('widget_tokens').select('created_at').maybeSingle();
+  fail(error);
+  return data?.created_at as string | undefined;
+}
+export async function revokeWidgetToken() {
+  const { error } = await db().from('widget_tokens').delete().not('user_id', 'is', null);
+  fail(error);
+}
+export const widgetUrl = (token: string) => `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/widget?t=${token}`;
+
+export interface CfSolved { problem: string; name: string | null; rating: number | null; solved_at: string }
+export async function loadCf(): Promise<CfSolved[]> {
+  const { data, error } = await db().from('cf_solved').select('problem, name, rating, solved_at').order('solved_at');
+  fail(error);
+  return data as CfSolved[];
+}
+export async function syncCodeforces(): Promise<number> {
+  const { data, error } = await db().functions.invoke('codeforces', { body: {} });
+  if (error) {
+    let msg = error.message;
+    try { msg = (await (error as { context?: Response }).context?.json())?.error ?? msg; } catch { /* keep */ }
+    throw new Error(msg);
+  }
+  return data.solved;
 }
