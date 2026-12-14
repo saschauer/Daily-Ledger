@@ -1,19 +1,30 @@
 import { useState } from 'react';
-import * as api from '../lib/api';
+import { Link } from 'react-router-dom';
+import type * as api from '../lib/api';
 import { isoWeekday } from '../lib/day';
 import { canRest, coreProgress } from '../lib/streaks';
 import type { useLedger } from '../lib/useLedger';
 import Heatmap from '../components/Heatmap';
+import { Flame } from '../components/Icons';
 
 type Ledger = ReturnType<typeof useLedger>;
-const BLOCKS: [string, string][] = [['opened', 'Opened today'], ['heatmap', 'Heatmap'], ['rotation', 'Rotation'], ['optional', 'Optional']];
+const BLOCKS: [string, string][] = [['opened', 'Opened today'], ['heatmap', 'Heatmap'], ['rotation', 'Rotation'], ['optional', 'Get smarter']];
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
+/** Readable schedule: "Every day", "Mon–Sat", "Mon, Wed, Fri". */
+function schedule(days: number[]) {
+  const d = [...days].sort();
+  if (d.length === 7) return 'Every day';
+  const run = d.length > 2 && d.every((x, i) => i === 0 || x === d[i - 1] + 1);
+  return run ? `${WEEK[d[0] - 1]}–${WEEK[d[d.length - 1] - 1]}` : d.map((x) => WEEK[x - 1]).join(', ');
+}
+
 export default function Today({ ledger }: { ledger: Ledger }) {
-  const { tasks, history, streaks, today, visits, settings } = ledger;
-  const [editing, setEditing] = useState(false);
-  const [busy, setBusy] = useState<string | null>(null);
-  const hidden = new Set(settings?.layout.hidden ?? []);
+  const { tasks, history, streaks, today, visits, settings, completions, actions } = ledger;
+  const saved = new Set(settings?.layout.hidden ?? []);
+  // While customizing, changes are kept in a draft until Save is pressed.
+  const [draft, setDraft] = useState<Set<string> | null>(null);
+  const hidden = draft ?? saved;
   const show = (k: string) => !hidden.has(k);
 
   const wd = isoWeekday(today);
@@ -23,35 +34,31 @@ export default function Today({ ledger }: { ledger: Ledger }) {
   const rotation = todays.filter((t) => t.tier === 'rotation');
   const optional = todays.filter((t) => t.tier === 'optional');
   const progress = coreProgress(tasks, history, today);
-  const doneToday = (id: string) => history.done.get(id)?.has(today) ?? false;
-  const minimumToday = (id: string) => ledger.completions.some((c) => c.task_id === id && c.day === today && c.minimum);
+  const completion = (id: string) => completions.find((c) => c.task_id === id && c.day === today);
 
-  async function run(key: string, fn: () => Promise<unknown>) {
-    setBusy(key);
-    try { await fn(); await ledger.reload(); } finally { setBusy(null); }
-  }
-  // Same button again = undo; the other button switches between full and minimum.
-  const toggle = (id: string, minimum = false) => {
-    const undo = doneToday(id) && minimumToday(id) === minimum;
-    return run(id, () => api.setDone(id, today, !undo, minimum));
-  };
   const open = (t: api.Task) => {
     if (!t.url) return;
     window.open(t.url, '_blank', 'noopener');
-    void api.logVisit(t.id, today).then(ledger.reload);
+    void actions.logVisit(t.id);
   };
-  async function toggleBlock(k: string) {
+  const toggleBlock = (k: string) => {
     const next = new Set(hidden);
     if (next.has(k)) next.delete(k); else next.add(k);
-    const layout = { ...settings!.layout, hidden: [...next] };
-    ledger.setSettings({ ...settings!, layout });
-    await api.saveSettings({ layout });
-  }
+    setDraft(next);
+  };
+  const saveLayout = async () => {
+    await actions.saveSettings({ layout: { ...settings!.layout, hidden: [...hidden] } }, 'Layout saved');
+    setDraft(null);
+  };
 
   const nameOf = (id: string | null) => tasks.find((t) => t.id === id)?.name ?? 'Link';
-  const opened = visits.filter((v) => v.day === today);
+  const urlOf = (id: string | null) => tasks.find((t) => t.id === id)?.url ?? '';
+  const opened = visits.filter((v) => v.day === today).slice().reverse();
   const tz = settings?.timezone ?? 'Europe/Vienna';
   const time = (iso: string) => new Date(iso).toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit', timeZone: tz });
+  const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+  const pct = progress.scheduled ? (progress.done / progress.scheduled) * 100 : 0;
+  const restAllowed = isRest || canRest(history.restDays, today, settings?.rest_days_per_week ?? 1);
 
   return (
     <div className="page today">
@@ -59,17 +66,24 @@ export default function Today({ ledger }: { ledger: Ledger }) {
         {show('opened') && (
           <section className="card">
             <div className="eyebrow">Opened today</div>
-            {opened.length === 0 && <p className="muted small">Links you open from here show up in this list.</p>}
+            {opened.length === 0 && <p className="muted small">Links you open with “Open” show up here.</p>}
             {opened.map((v, i) => (
-              <div className="row" key={i}><span className="muted mono">{time(v.opened_at)}</span><span>{nameOf(v.task_id)}</span></div>
+              <div className="opened" key={i}>
+                <span className="muted mono">{time(v.opened_at)}</span>
+                <div><div className="strong">{nameOf(v.task_id)}</div><div className="muted small">{host(urlOf(v.task_id))}</div></div>
+              </div>
             ))}
-            <p className="muted small">Clears when the day starts at {String(settings?.day_start_hour ?? 4).padStart(2, '0')}:00.</p>
+            <p className="muted small">Clears at {String(settings?.day_start_hour ?? 4).padStart(2, '0')}:00. Older days: <Link to="/history">History</Link>.</p>
           </section>
         )}
         {show('heatmap') && (
           <section className="card">
             <div className="eyebrow">Last 16 weeks · core</div>
             <Heatmap tasks={tasks} history={history} today={today} />
+            <div className="row-between muted small heat-foot">
+              <span>Big streak: {streaks.allCore} {streaks.allCore === 1 ? 'day' : 'days'}</span>
+              <span>Rest days: {settings?.rest_days_per_week ?? 1}/week</span>
+            </div>
           </section>
         )}
       </aside>
@@ -78,28 +92,38 @@ export default function Today({ ledger }: { ledger: Ledger }) {
         <section className="hero">
           <div>
             <h1 className="serif">{isRest ? 'Rest day' : `${progress.done} of ${progress.scheduled} core done`}</h1>
-            <p className="muted">{isRest ? 'Streaks are paused today.' : 'Everything below the core is optional.'}</p>
+            <p className="muted">{isRest ? 'Streaks are paused today, not broken.' : 'Everything below the core is optional.'}</p>
           </div>
           <div className="hero-right">
-            <div className="bar"><div style={{ width: `${progress.scheduled ? (progress.done / progress.scheduled) * 100 : 0}%` }} /></div>
-            <div className="hero-actions">
-              {(isRest || canRest(history.restDays, today, settings?.rest_days_per_week ?? 1)) && (
-                <button className="btn small" onClick={() => run('rest', () => api.setRestDay(today, !isRest))}>{isRest ? 'Undo rest day' : 'Take a rest day'}</button>
-              )}
-              <button className="btn small" aria-pressed={editing} onClick={() => setEditing(!editing)}>{editing ? 'Done customizing' : 'Customize'}</button>
-            </div>
+            <div className="bar" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label="Core progress"><div style={{ width: `${pct}%` }} /></div>
           </div>
         </section>
+        <div className="hero-actions">
+          {restAllowed && (
+            <button className="btn small" onClick={() => void actions.toggleRest()} title="A rest day pauses all streaks for today instead of breaking them.">
+              {isRest ? 'Undo rest day' : 'Take a rest day'}
+            </button>
+          )}
+          {!draft && <button className="btn small" onClick={() => setDraft(new Set(saved))}>Customize</button>}
+        </div>
 
-        {editing && (
+        {draft && (
           <section className="card dashed">
-            <strong>Show or hide blocks</strong>
+            <div className="row-between">
+              <strong>Customize this page</strong>
+              <span className="row-actions">
+                <button className="btn small" onClick={() => setDraft(null)}>Cancel</button>
+                <button className="btn small primary" onClick={() => void saveLayout()}>Save</button>
+              </span>
+            </div>
             <div className="chips">
               {BLOCKS.map(([k, n]) => (
-                <button key={k} className={'chip' + (show(k) ? ' on' : '')} aria-pressed={show(k)} onClick={() => void toggleBlock(k)}>{n}</button>
+                <button key={k} className={'chip' + (show(k) ? ' on' : '')} aria-pressed={show(k)} onClick={() => toggleBlock(k)}>
+                  {show(k) ? '✓ ' : ''}{n}
+                </button>
               ))}
             </div>
-            <p className="muted small">Tasks, tiers and minimum versions are edited in Settings.</p>
+            <p className="muted small">Tap a block to show or hide it, then Save. Tasks, tiers and minimum versions are edited in <Link to="/settings">Settings</Link>.</p>
           </section>
         )}
 
@@ -107,60 +131,90 @@ export default function Today({ ledger }: { ledger: Ledger }) {
           <div className="section-head"><h2 className="serif">Core</h2><span className="muted small">Counts for the big streak</span></div>
           <div className="grid-cards">
             {core.map((t) => {
-              const done = doneToday(t.id);
-              const min = minimumToday(t.id);
+              const c = completion(t.id);
+              const done = !!c && !c.minimum;
+              const min = !!c && c.minimum;
               const s = streaks.per.get(t.id) ?? 0;
               return (
-                <article key={t.id} className={'task' + (done ? ' done' : '')}>
+                <article key={t.id} className={'task' + (c ? ' done' : '')}>
                   <div className="task-top">
-                    <span className="tag">{t.name}</span>
-                    <span className="streak" title={`${s} scheduled days in a row. A rest day pauses the streak instead of breaking it.`}>🔥 {s}</span>
+                    <span className="tag">{schedule(t.weekdays)}</span>
+                    <span className="streak tip" tabIndex={0} data-tip={`${s} scheduled ${s === 1 ? 'day' : 'days'} in a row. A rest day pauses the streak instead of breaking it.`}>
+                      <Flame /> {s}
+                    </span>
                   </div>
-                  {t.minimum && <p className="muted small">Minimum: {t.minimum}</p>}
+                  <div>
+                    <div className="task-name">{t.name}</div>
+                    {t.url && <div className="muted">{host(t.url)}</div>}
+                    {min && <div className="small warm">Minimum version counted</div>}
+                  </div>
                   <div className="task-actions">
-                    {t.url && <button className="btn" onClick={() => open(t)}>Open</button>}
-                    <button className={'btn' + (done && !min ? ' primary' : '')} disabled={busy === t.id || isRest} aria-pressed={done && !min} onClick={() => void toggle(t.id, false)}>{done && !min ? 'Done' : 'Mark done'}</button>
-                    {t.minimum && <button className={'btn' + (min ? ' primary' : '')} disabled={busy === t.id || isRest} aria-pressed={min} onClick={() => void toggle(t.id, true)}>Minimum</button>}
+                    {t.url && <button className="btn grow" onClick={() => open(t)}>Open</button>}
+                    <button className={'btn mark' + (done ? ' primary' : '')} disabled={isRest} aria-pressed={done} onClick={() => void actions.toggleDone(t.id, false)}>
+                      {done ? '✓ Done' : 'Mark'}
+                    </button>
                   </div>
+                  {t.minimum && (
+                    <button className={'link small left' + (min ? ' strong' : '')} disabled={isRest} aria-pressed={min} onClick={() => void actions.toggleDone(t.id, true)}>
+                      {min ? '✓ ' : ''}Minimum: {t.minimum}
+                    </button>
+                  )}
                 </article>
               );
             })}
-            {core.length === 0 && <p className="muted">No core tasks today. Add some in Settings.</p>}
+            {core.length === 0 && <p className="muted">No core tasks today. Add some in <Link to="/settings">Settings</Link>.</p>}
           </div>
         </section>
 
         {show('rotation') && (
           <section className="card">
-            <div className="section-head"><h2 className="serif">Rotation</h2><span className="muted small">Optional · no effect on the big streak</span></div>
+            <div className="section-head"><h2 className="serif">Rotation</h2><span className="muted small">Optional · no streak</span></div>
             <div className="week">
               {WEEK.map((d, i) => {
                 const names = tasks.filter((t) => t.tier === 'rotation' && t.weekdays.includes(i + 1)).map((t) => t.name).join(', ');
-                return <div key={d} className={'week-day' + (i + 1 === wd ? ' on' : '')} title={names || 'Nothing scheduled'}><b>{d}</b><span>{names || '—'}</span>{names && <i className="week-dot" aria-hidden="true" />}</div>;
+                return (
+                  <div key={d} className={'week-day tip' + (i + 1 === wd ? ' on' : '')} tabIndex={0} data-tip={`${d}: ${names || 'nothing scheduled'}`}>
+                    <b>{d}</b><span>{names || '—'}</span>{names && <i className="week-dot" aria-hidden="true" />}
+                  </div>
+                );
               })}
             </div>
-            {rotation.map((t) => <TaskRow key={t.id} t={t} done={doneToday(t.id)} onOpen={() => open(t)} onToggle={() => void toggle(t.id)} />)}
+            {rotation.length === 0 && <p className="muted small">Nothing in the rotation today.</p>}
+            {rotation.map((t) => {
+              const done = !!completion(t.id);
+              return (
+                <div className="rot-today" key={t.id}>
+                  <div><div className={'strong' + (done ? ' struck' : '')}>Today: {t.name}</div><div className="muted small">Skip it freely if the core took long.</div></div>
+                  <span className="row-actions">
+                    {t.url && <button className="btn dark" onClick={() => open(t)}>Open</button>}
+                    <button className={'btn' + (done ? ' primary' : '')} aria-pressed={done} onClick={() => void actions.toggleDone(t.id)}>{done ? '✓' : 'Mark'}</button>
+                  </span>
+                </div>
+              );
+            })}
           </section>
         )}
 
         {show('optional') && optional.length > 0 && (
-          <section className="card">
-            <div className="section-head"><h2 className="serif">Optional</h2><span className="muted small">For when you have time</span></div>
-            {optional.map((t) => <TaskRow key={t.id} t={t} done={doneToday(t.id)} onOpen={() => open(t)} onToggle={() => void toggle(t.id)} />)}
+          <section>
+            <div className="section-head"><h2 className="serif">Get smarter</h2><span className="muted small">Optional — for when you are bored</span></div>
+            <div className="grid-small">
+              {optional.map((t) => {
+                const done = !!completion(t.id);
+                return (
+                  <div key={t.id} className={'opt' + (done ? ' done' : '')}>
+                    <button className="opt-main" onClick={() => open(t)} disabled={!t.url}>
+                      <div className="strong">{t.name}</div>
+                      <div className="muted small">{t.url ? host(t.url) : 'No link'}</div>
+                    </button>
+                    <button className={'check' + (done ? ' on' : '')} aria-pressed={done} aria-label={`Mark ${t.name} done`} onClick={() => void actions.toggleDone(t.id)}>✓</button>
+                  </div>
+                );
+              })}
+            </div>
           </section>
         )}
       </main>
-    </div>
-  );
-}
-
-function TaskRow({ t, done, onOpen, onToggle }: { t: api.Task; done: boolean; onOpen: () => void; onToggle: () => void }) {
-  return (
-    <div className="task-row">
-      <span className={done ? 'struck' : ''}>{t.name}</span>
-      <span className="row-actions">
-        {t.url && <button className="btn small" onClick={onOpen}>Open</button>}
-        <button className={'btn small' + (done ? ' primary' : '')} aria-pressed={done} onClick={onToggle}>{done ? 'Done' : 'Mark done'}</button>
-      </span>
     </div>
   );
 }
