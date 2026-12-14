@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 (night, v1.4 Trainers)
+- Mental math: timed rounds (fractions, ×, ÷, percent, sequences, squares), equivalent answers accepted, solution + hint on mistakes, best score per setting. Generators checked by 2,000-round unit tests.
+- Map quiz (Europe, 45 countries): click / type name / type capital, Seterra colours, small countries as circles, round history and most-missed countries.
+- Map data now built into `public/data/europe.json` by `tools/map/gen.mjs` (pinned packages).
+- Migration `20261214230000_trainers.sql`. Logging a round ticks tasks linked to "math" / "maps".
+
 ## 2026-12-14 (night, v1.3 Sport)
 - Sport area: Today (pick place, plan for today, log sets, treadmill), Plan (weekly plan builder with plan check: sets and days per muscle), History (sets per muscle last 7 days, best sets, sessions), Exercises (887 from free-exercise-db, filters, steps, flagged items).
 - Progression hint from ACSM 2009 (+2–10 % when 1–2 reps above target on every set).

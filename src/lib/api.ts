@@ -220,3 +220,26 @@ export async function deleteSet(id: string) {
   const { error } = await db().from('workout_sets').delete().eq('id', id);
   fail(error);
 }
+
+// ---------- trainers ----------
+export interface MathRound { id: string; day: DayKey; topics: string[]; seconds: number; correct: number; attempted: number; created_at: string }
+export interface MapRound { id: string; day: DayKey; region: string; mode: string; total: number; first_try: number; seconds: number; misses: Record<string, number>; created_at: string }
+
+export async function loadMathRounds(): Promise<MathRound[]> {
+  const { data, error } = await db().from('math_rounds').select('id, day, topics, seconds, correct, attempted, created_at').order('created_at', { ascending: false }).limit(200);
+  fail(error);
+  return data as MathRound[];
+}
+export async function saveMathRound(r: Omit<MathRound, 'id' | 'created_at'>) {
+  const { error } = await db().from('math_rounds').insert(r);
+  fail(error);
+}
+export async function loadMapRounds(): Promise<MapRound[]> {
+  const { data, error } = await db().from('map_rounds').select('id, day, region, mode, total, first_try, seconds, misses, created_at').order('created_at', { ascending: false }).limit(200);
+  fail(error);
+  return data as MapRound[];
+}
+export async function saveMapRound(r: Omit<MapRound, 'id' | 'created_at'>) {
+  const { error } = await db().from('map_rounds').insert(r);
+  fail(error);
+}
