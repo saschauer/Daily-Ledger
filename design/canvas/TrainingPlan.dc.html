@@ -59,7 +59,7 @@
       <div style="font-size: 12px; color: #5E5A52; margin-bottom: 10px">Each session asks for movements; the place decides the exercise. Edit any cell to match your machine.</div>
       <div style="overflow-x: auto">
         <table style="width: 100%; border-collapse: collapse; min-width: 640px">
-          <thead><tr style="text-align: left; font-size: 12px; color: #5E5A52"><th style="padding: 8px 6px; font-weight: 500">Movement</th><th style="padding: 8px 6px; font-weight: 500">Home cable station</th><th style="padding: 8px 6px; font-weight: 500">Gym</th><th style="padding: 8px 6px; font-weight: 500">No equipment</th></tr></thead>
+          <thead><tr style="text-align: left; font-size: 12px; color: #5E5A52"><th style="padding: 8px 6px; font-weight: 500">Movement</th><th style="padding: 8px 6px; font-weight: 500">Home · Bodycraft Elite</th><th style="padding: 8px 6px; font-weight: 500">Gym</th><th style="padding: 8px 6px; font-weight: 500">No equipment</th></tr></thead>
           <tbody>
             <sc-for list="{{lib}}" as="l" hint-placeholder-count="8">
               <tr style="border-top: 1px solid #F0EDE6"><td style="padding: 9px 6px; font-weight: 600">{{l.m}}</td><td style="padding: 9px 6px">{{l.h}}</td><td style="padding: 9px 6px">{{l.g}}</td><td style="padding: 9px 6px">{{l.b}}</td></tr>
@@ -82,7 +82,7 @@
       </section>
       <section style="background: #1F2421; color: #F5F3EE; border-radius: 12px; padding: 18px">
         <h2 style="margin: 0 0 8px; font-family: Newsreader, Georgia, serif; font-size: 20px; font-weight: 600">How the plan progresses</h2>
-        <div style="font-size: 13px; color: #D8D3C8">Each exercise has a rep target (for example 8–12). When you beat the top of it by one or two reps, the next session suggests a little more weight. On the cable station that means one plate step.</div>
+        <div style="font-size: 13px; color: #D8D3C8">Each exercise has a rep target (for example 8–12). When you beat the top of it by one or two reps, the next session suggests a little more weight. On the Bodycraft stack that means one plate step.</div>
       </section>
     </aside>
   </div>
@@ -110,14 +110,14 @@ class Component extends DCLogic {
       return { day: d, session: s, len: '~45 min', bg: '#FFFFFF', border: '#D6D1C6', places: placeNames.map((p) => ({ label: p, sel: p === chosen ? 'true' : 'false', bg: p === chosen ? G : '#FFFFFF', color: p === chosen ? '#FFFFFF' : '#1A1A1A', border: p === chosen ? G : '#D6D1C6', pick: () => this.setState({ place: { ...this.state.place, [d]: p } }) })) };
     });
     const lib = [
-      ['Horizontal push', 'Cable chest press', 'Bench press', 'Push-up'],
-      ['Vertical pull', 'Lat pulldown', 'Lat pulldown / pull-up', 'Inverted row under a table'],
-      ['Horizontal pull', 'Seated cable row', 'Chest-supported row', 'Inverted row'],
-      ['Vertical push', 'Cable shoulder press', 'Dumbbell shoulder press', 'Pike push-up'],
-      ['Knee-dominant', 'Cable squat', 'Leg press / squat', 'Bulgarian split squat'],
-      ['Hip hinge', 'Cable pull-through', 'Romanian deadlift', 'Single-leg hip thrust'],
-      ['Arms', 'Cable curl + pushdown', 'Cable curl + pushdown', 'Close-grip push-up'],
-      ['Core', 'Cable crunch', 'Cable crunch', 'Plank, side plank']
+      ['Horizontal push', 'Press arm, chest press (pin out = balance mode)', 'Bench press', 'Push-up'],
+      ['Vertical pull', 'High pulley lat pulldown', 'Lat pulldown / pull-up', 'Inverted row under a table'],
+      ['Horizontal pull', 'Low pulley seated row (foot plate)', 'Chest-supported row', 'Inverted row'],
+      ['Vertical push', 'Adjustable arms, single-arm cable press', 'Dumbbell shoulder press', 'Pike push-up'],
+      ['Knee-dominant', 'Leg extension + cable squat (arms low)', 'Leg press / squat', 'Bulgarian split squat'],
+      ['Hip hinge', 'Seated + standing leg curl, cable pull-through', 'Romanian deadlift', 'Single-leg hip thrust'],
+      ['Arms', 'Low pulley curl + high pulley pushdown', 'Cable curl + pushdown', 'Close-grip push-up'],
+      ['Core', 'Mid pulley cable crunch (ab strap)', 'Cable crunch', 'Plank, side plank']
     ].map((r) => ({ m: r[0], h: r[1], g: r[2], b: r[3] }));
     const checks = [
       { rule: 'Each muscle group at least twice a week', state: 'Yes: 3× for all groups', mark: '✓', bg: G, src: 'Schoenfeld, Ogborn & Krieger 2016, Sports Medicine: training a muscle twice a week beat once a week for growth. ACSM 2026 position stand says the same.' },

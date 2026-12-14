@@ -5,6 +5,20 @@
 - **Custom domain**: Stefan's own domain (choice pending, see `open-questions.md`). Set in the repo's Pages settings plus a CNAME record at the registrar.
 - **Supabase** (cloud, EU region) does everything that needs a server, so Stefan's home server can be off.
 
+## Where content lives
+| Content | Where | Why |
+|---|---|---|
+| Italian library texts | Separate public repo `Daily-Ledger-library`, served as static files by GitHub Pages | Fixed, public-domain files; git history is the audit trail; keeps this repo small (Pages sites max 1 GB, 100 GB/month soft bandwidth) |
+| Map and country data | Bundled into the app build | Small, pinned versions |
+| Your data (logs, progress, words, reviews, settings) | Supabase Postgres | Small: kilobytes per day; the 500 MB free database lasts years |
+| Piano scores | Not hosted; linked to IMSLP | Scores carry their own licenses; we only store metadata |
+| Library metadata (title, author, level, hash, URLs) | Supabase | Needed for queries and progress |
+
+Texts are fetched once, verified and stored. They are not fetched live from Wikisource on every read: live fetching is slower, can hit rate limits, breaks offline use, and the text could change after it was verified.
+
+## Domain
+`saschauer.com` (bought 2026-12-14). The ledger runs at `ledger.saschauer.com` (CNAME → `saschauer.github.io`), leaving the apex free for a personal homepage later. Domain verified in GitHub account settings to prevent takeover.
+
 ## Frontend
 | Library | What it does here |
 |---|---|

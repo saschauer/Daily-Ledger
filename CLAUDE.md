@@ -28,6 +28,9 @@ Status: **design phase.** The design canvas lives in `design/canvas/` (exported)
 
 Vite + React + TypeScript, hosted on GitHub Pages under Stefan's own domain; Supabase (Postgres, Auth, Row Level Security, Edge Functions, pg_cron) for data. Installable on iPhone as a Home Screen web app; widgets via the free Scriptable app. No paid services required.
 
+## Skills
+- `.claude/skills/verify-source-data/` — loads automatically in Claude Code when data is added or changed. Backed by hard checks (see docs/data-integrity.md).
+
 ## Repo map
 
 - `docs/` — vision, architecture, data sources, integrity rules, decisions, roadmap, open questions

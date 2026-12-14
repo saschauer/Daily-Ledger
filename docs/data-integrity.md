@@ -19,3 +19,9 @@
 
 ## AI use
 - AI may propose, structure and write code. It never supplies facts that end up on the site without one of the checks above.
+
+## Enforcement (so it does not depend on anyone remembering)
+The skill `.claude/skills/verify-source-data` tells an AI what to do. These checks make it impossible to skip:
+- **Database constraints:** every reference row has `source_url` and `status` (`verified` / `not_checked`); a row marked `verified` without a source is rejected by Postgres.
+- **`npm run check:data`** (script in `tools/`): re-hashes every library text and compares with the stored SHA-256, checks every grade/level has a source or `not_checked`, checks pinned dataset versions.
+- **GitHub Action:** runs `check:data` on every push and pull request; a failure blocks deployment.

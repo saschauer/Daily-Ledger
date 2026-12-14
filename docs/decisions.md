@@ -3,6 +3,11 @@
 Newest first. Each entry: date, decision, reason.
 
 ## 2026-12-14
+- **Domain `saschauer.com`; ledger at `ledger.saschauer.com`.** Own origin for the app (cleaner PWA install, independent of a future homepage).
+- **License: MIT for code;** third-party data keeps its own license (see LICENSE note and data-sources.md).
+- **Library texts in a separate static repo, not in Supabase;** Supabase only for personal data and metadata. Piano scores linked, not hosted.
+- **Hallucination guard = skill + hard checks** (DB constraints, `check:data`, GitHub Action). A skill alone cannot guarantee correctness.
+- **Home equipment: Bodycraft Elite** (press arm with balance mode, adjustable cable arms, high/mid/low pulleys, leg extension, seated + standing leg curl; leg press is an optional add-on).
 - **Browser extension postponed.** Focus on the Italian library and reader on the site. Brave on iPhone does not run extensions anyway.
 - **Map quiz = full Seterra-style game built in**, on Natural Earth + mledoze/countries data, so every answer is stored.
 - **Training plan is built from movement patterns** with three places (home cable station, gym, no equipment) and a plan check based on ACSM and Schoenfeld meta-analyses. No fixed plan chosen yet; templates are starting points.
