@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-14 (late, v1.8 interaction polish)
+- Avatar shows the GitHub/Google profile picture and opens a small menu (Settings, widgets, Admin, privacy, sign out) instead of jumping to Settings.
+- "Daily Ledger" in the header goes back to Today.
+- Google and GitHub marks on the sign-in buttons (simple-icons, CC0).
+- Buttons, chips and tabs grow slightly on hover and shrink on press; cards lift.
+- Task titles are links: to the site page for area tasks (e.g. Piano → /piano), else to the website.
+- Morning Brew opens the newest issue via the Edge Function `latest`, which reads morningbrew.com/archive (no login, allow-listed sources only).
+
 ## 2026-12-15 (v1.7 Analytics, widgets, Codeforces)
 - Analytics: core completion per week, per-task streaks, sport sets, piano minutes, math and map best per week, words saved, Codeforces solved per week.
 - Sources page listing every outside source and how it is checked.

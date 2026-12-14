@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import UserMenu from './UserMenu';
 
 const MENU: { group: string; items: [string, string, boolean][] }[] = [
   { group: 'Daily', items: [['/', 'Today', true], ['/history', 'History', true], ['/analytics', 'Analytics', true]] },
@@ -27,7 +28,7 @@ export default function Nav({ streak, initials, isAdmin = false }: { streak: num
           </button>
           <div className="nav-titles">
             <nav aria-label="Breadcrumb" className="crumbs"><Link to="/">Ledger</Link> › <span>{title}</span></nav>
-            <div className="nav-title-row"><span className="serif nav-title">Daily Ledger</span><span className="nav-date muted">{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span></div>
+            <div className="nav-title-row"><Link to="/" className="serif nav-title home-link" aria-label="Daily Ledger, go to Today">Daily Ledger</Link><span className="nav-date muted">{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span></div>
           </div>
         </div>
         <div className="nav-right">
@@ -37,7 +38,7 @@ export default function Nav({ streak, initials, isAdmin = false }: { streak: num
             <span className="pill-long">All-core streak · </span>{streak} {streak === 1 ? 'day' : 'days'}
           </div>
         )}
-        {initials && <Link to="/settings" className="avatar" title="Account and settings">{initials}</Link>}
+        <UserMenu />
         </div>
       </header>
       {open && (

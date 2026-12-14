@@ -6,6 +6,7 @@ import { canRest, coreProgress } from '../lib/streaks';
 import type { useLedger } from '../lib/useLedger';
 import Heatmap from '../components/Heatmap';
 import { Flame } from '../components/Icons';
+import { openUrl, titleTarget } from '../lib/links';
 
 type Ledger = ReturnType<typeof useLedger>;
 const BLOCKS: [string, string][] = [['opened', 'Opened today'], ['heatmap', 'Heatmap'], ['rotation', 'Rotation'], ['optional', 'Get smarter']];
@@ -38,7 +39,7 @@ export default function Today({ ledger }: { ledger: Ledger }) {
 
   const open = (t: api.Task) => {
     if (!t.url) return;
-    window.open(t.url, '_blank', 'noopener');
+    window.open(openUrl(t.url), '_blank', 'noopener');
     void actions.logVisit(t.id);
   };
   const toggleBlock = (k: string) => {
@@ -144,7 +145,7 @@ export default function Today({ ledger }: { ledger: Ledger }) {
                     </span>
                   </div>
                   <div>
-                    <div className="task-name">{t.name}</div>
+                    <TaskTitle t={t} onOpen={() => open(t)} />
                     {t.url && <div className="muted">{host(t.url)}</div>}
                     {min && <div className="small warm">Minimum version counted</div>}
                   </div>
@@ -184,7 +185,7 @@ export default function Today({ ledger }: { ledger: Ledger }) {
               const done = !!completion(t.id);
               return (
                 <div className="rot-today" key={t.id}>
-                  <div><div className={'strong' + (done ? ' struck' : '')}>Today: {t.name}</div><div className="muted small">Skip it freely if the core took long.</div></div>
+                  <div><div className={'strong' + (done ? ' struck' : '')}>Today: <TaskTitle t={t} onOpen={() => open(t)} plain /></div><div className="muted small">Skip it freely if the core took long.</div></div>
                   <span className="row-actions">
                     {t.url && <button className="btn dark" onClick={() => open(t)}>Open</button>}
                     <button className={'btn' + (done ? ' primary' : '')} aria-pressed={done} onClick={() => void actions.toggleDone(t.id)}>{done ? '✓' : 'Mark'}</button>
@@ -217,4 +218,13 @@ export default function Today({ ledger }: { ledger: Ledger }) {
       </main>
     </div>
   );
+}
+
+/** Task name as a link: to its site page (area) or its website (logged as opened). */
+function TaskTitle({ t, onOpen, plain = false }: { t: api.Task; onOpen: () => void; plain?: boolean }) {
+  const target = titleTarget(t);
+  const cls = plain ? 'title-link' : 'task-name title-link';
+  if (target.internal) return <Link className={cls} to={target.internal}>{t.name}</Link>;
+  if (target.external) return <a className={cls} href={target.external} target="_blank" rel="noopener noreferrer" onClick={(e) => { e.preventDefault(); onOpen(); }}>{t.name} <span aria-hidden="true" className="ext">↗</span></a>;
+  return <span className={plain ? '' : 'task-name'}>{t.name}</span>;
 }
