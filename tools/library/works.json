@@ -1,16 +1,55 @@
 {
-  "note": "Each work is downloaded from two independent transcriptions. Only chapters whose normalised text is identical are published. Nothing here is typed by hand or by an AI.",
+  "note": "Each work is downloaded from two independent transcriptions. sources[0] defines the chapters; each chapter must occur exactly (after normalise() in lib.mjs) in the full text of sources[1]. Only those chapters are published. Nothing here is typed by hand or by an AI. Every ID/page was checked to exist before it was added (see docs/data-sources.md).",
+  "skipDefault": "^(Indice|Nota|Note|Appendice|Prefazione|Introduzione|Avvertenza|Bibliografia|Errata|Dedica|Proemio dell'editore)",
   "works": [
-    {
-      "id": "pinocchio",
-      "title": "Le avventure di Pinocchio",
-      "author": "Carlo Collodi",
-      "died": 1890,
-      "chapters": "^\\s*CAPITOLO\\s+[IVXLC]+\\.?\\s*$",
+    { "id": "pinocchio", "title": "Le avventure di Pinocchio", "author": "Carlo Collodi", "died": 1890,
       "sources": [
-        { "name": "Project Gutenberg #52484", "url": "https://www.gutenberg.org/cache/epub/52484/pg52484.txt", "page": "https://www.gutenberg.org/ebooks/52484" },
-        { "name": "Project Gutenberg #19517", "url": "https://www.gutenberg.org/cache/epub/19517/pg19517.txt", "page": "https://www.gutenberg.org/ebooks/19517" }
-      ]
-    }
+        { "type": "wikisource", "page": "Le avventure di Pinocchio" },
+        { "type": "gutenberg", "id": 52484 } ] },
+    { "id": "alice", "title": "Le avventure d'Alice nel paese delle meraviglie", "author": "Lewis Carroll", "died": 1898,
+      "translator": "Teodorico Pietrocòla-Rossetti", "translatorDied": 1883,
+      "sources": [
+        { "type": "wikisource", "page": "Alice nel Paese delle meraviglie" },
+        { "type": "gutenberg", "id": 28371 } ] },
+    { "id": "belfagor", "title": "Favola di Belfagor arcidiavolo", "author": "Niccolò Machiavelli", "died": 1527,
+      "sources": [
+        { "type": "wikisource", "page": "Favola di Belfagor arcidiavolo", "split": "none" },
+        { "type": "gutenberg", "id": 56498 } ] },
+    { "id": "leopardi-canti", "title": "Canti", "author": "Giacomo Leopardi", "died": 1837,
+      "sources": [
+        { "type": "wikisource", "page": "Canti (Leopardi - Donati)" },
+        { "type": "gutenberg", "id": 55236 } ] },
+    { "id": "promessi-sposi", "title": "I promessi sposi", "author": "Alessandro Manzoni", "died": 1873,
+      "sources": [
+        { "type": "wikisource", "page": "I promessi sposi (1840)" },
+        { "type": "gutenberg", "id": 45334 } ] },
+    { "id": "fogazzaro-fedele", "title": "Fedele ed altri racconti", "author": "Antonio Fogazzaro", "died": 1911,
+      "sources": [
+        { "type": "wikisource", "page": "Fedele, ed altri racconti" },
+        { "type": "gutenberg", "id": 57082 } ] },
+    { "id": "fogazzaro-idillii", "title": "Idillii spezzati", "author": "Antonio Fogazzaro", "died": 1911,
+      "sources": [
+        { "type": "wikisource", "page": "Idillii spezzati" },
+        { "type": "gutenberg", "id": 60115 } ] },
+    { "id": "gozzano-india", "title": "Verso la cuna del mondo", "author": "Guido Gozzano", "died": 1916,
+      "sources": [
+        { "type": "wikisource", "page": "Verso la cuna del mondo" },
+        { "type": "gutenberg", "id": 50996 } ] },
+    { "id": "vita-nuova", "title": "Vita nuova", "author": "Dante Alighieri", "died": 1321,
+      "sources": [
+        { "type": "wikisource", "page": "Vita nuova" },
+        { "type": "gutenberg", "id": 71218 } ] },
+    { "id": "inferno", "title": "Divina Commedia: Inferno", "author": "Dante Alighieri", "died": 1321,
+      "sources": [
+        { "type": "wikisource", "page": "Divina Commedia/Inferno" },
+        { "type": "gutenberg", "id": 1009 } ] },
+    { "id": "tarchetti-fantastici", "title": "Racconti fantastici", "author": "Iginio Ugo Tarchetti", "died": 1869,
+      "sources": [
+        { "type": "wikisource", "page": "Racconti fantastici (Tarchetti)" },
+        { "type": "gutenberg", "id": 28867 } ] },
+    { "id": "capuana-onda", "title": "Come l'onda...", "author": "Luigi Capuana", "died": 1915,
+      "sources": [
+        { "type": "wikisource", "page": "Come l'onda" },
+        { "type": "gutenberg", "id": 42610 } ] }
   ]
 }

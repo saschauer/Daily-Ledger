@@ -1,40 +1,198 @@
-// Downloads every work from both sources, compares chapter by chapter and writes
-// public/library/. Run in GitHub Actions (.github/workflows/library.yml).
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { gulpease, normalise, paragraphs, sha256, splitChapters, stripGutenberg } from './lib.mjs';
+// Downloads every work in works.json from two independent sources, compares each
+// chapter and writes public/library/. Runs in GitHub Actions (.github/workflows/library.yml);
+// the sandbox used for development cannot reach the sources.
+//
+// Source A (sources[0]) defines the chapters. Each chapter of A is normalised and must
+// occur, character for character, in the normalised full text of source B (sources[1]).
+// Only those chapters are published. Everything else goes to report.json with the first
+// differing position and context from both sources.
+//
+// Exit code 1 if a chapter that is already published would get a different SHA-256 or can
+// no longer be verified (a source changed). Download failures keep the published files as
+// they are and are listed as warnings.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  cleanGutenberg, compareChapter, dehyphenate, gulpease, gutenbergUrls, normalise, paragraphs,
+  sha256, splitChapters, stripGutenberg, wikisourceHtmlToText, wikisourceSubpages,
+} from './lib.mjs';
 
 const root = new URL('../../public/library/', import.meta.url);
-const { works } = JSON.parse(readFileSync(new URL('./works.json', import.meta.url)));
-const get = async (url) => {
-  for (let i = 0; i < 3; i++) {
-    const r = await fetch(url, { headers: { 'User-Agent': 'DailyLedger-library/1.0 (+https://ledger.saschauer.com)' } });
-    if (r.ok) return r.text();
-    await new Promise((s) => setTimeout(s, 2000 * (i + 1)));
-  }
-  throw new Error(`download failed: ${url}`);
-};
+const { works, skipDefault } = JSON.parse(readFileSync(new URL('./works.json', import.meta.url)));
+const only = process.env.LIBRARY_ONLY?.split(',').filter(Boolean);
+const UA = 'DailyLedger-library/2.0 (personal reading site; https://github.com/saschauer/Daily-Ledger)';
+const MIN_CHARS = 150; // shorter pieces are too small to verify meaningfully
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const index = [], report = [];
+async function fetchRaw(url, { latin1 = false, tries = 3 } = {}) {
+  let last;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow' });
+      if (r.ok) {
+        const buf = new Uint8Array(await r.arrayBuffer());
+        return new TextDecoder(latin1 ? 'latin1' : 'utf-8').decode(buf);
+      }
+      last = `HTTP ${r.status}`;
+      if (r.status === 404) break;
+    } catch (e) { last = e.message; }
+    await sleep(2000 * (i + 1));
+  }
+  throw new Error(`${last} for ${url}`);
+}
+
+// ---- source loaders: each returns { url, page, chapters: [{ heading, body }] | null, whole: string } ----
+
+async function loadGutenberg(s) {
+  const errors = [];
+  for (const { url, latin1 } of gutenbergUrls(s.id)) {
+    try {
+      const raw = await fetchRaw(url, { latin1, tries: 2 });
+      if (!/PROJECT GUTENBERG/i.test(raw)) { errors.push(`${url}: not a Gutenberg text`); continue; }
+      console.log(`  gutenberg #${s.id}: downloaded ${url} (${raw.length} chars${latin1 ? ', latin-1' : ''})`);
+      const text = cleanGutenberg(stripGutenberg(raw));
+      return { url, page: `https://www.gutenberg.org/ebooks/${s.id}`, whole: text, chapters: s.split ? splitChapters(text, s.split) : null };
+    } catch (e) { errors.push(e.message); }
+  }
+  throw new Error(`gutenberg #${s.id}: every URL failed: ${errors.join(' | ')}`);
+}
+
+const wsApi = (params) => `https://it.wikisource.org/w/api.php?${new URLSearchParams({ format: 'json', formatversion: '2', ...params })}`;
+const wsPage = (title) => `https://it.wikisource.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
+
+async function wsParse(title) {
+  const j = JSON.parse(await fetchRaw(wsApi({ action: 'parse', page: title, prop: 'text', redirects: '1', disableeditsection: '1' })));
+  if (j.error) {
+    let hint = '';
+    try {
+      const s = JSON.parse(await fetchRaw(wsApi({ action: 'query', list: 'search', srsearch: title, srnamespace: '0', srlimit: '8' })));
+      hint = ' — search: ' + s.query.search.map((x) => x.title).join(' | ');
+    } catch { /* hint is optional */ }
+    throw new Error(`wikisource "${title}": ${j.error.code}${hint}`);
+  }
+  return { title: j.parse.title, html: j.parse.text };
+}
+
+async function loadWikisource(s) {
+  const main = await wsParse(s.page);
+  const header = main.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 300);
+  console.log(`  wikisource "${main.title}": ${header}`);
+  const skip = new RegExp(s.skip ?? skipDefault, 'i');
+  const subs = s.split === 'none' ? [] : wikisourceSubpages(main.html, main.title).filter((t) => !skip.test(t.slice(main.title.length + 1)));
+  if (!subs.length) {
+    const text = wikisourceHtmlToText(main.html);
+    return { url: wsPage(main.title), page: wsPage(main.title), whole: text, chapters: [{ heading: main.title, body: text, page: wsPage(main.title) }] };
+  }
+  console.log(`  wikisource: ${subs.length} subpages: ${subs.slice(0, 3).join(' | ')} … ${subs.slice(-2).join(' | ')}`);
+  const chapters = [];
+  for (const t of subs) {
+    await sleep(150);
+    const p = await wsParse(t);
+    const nested = s.nested ? wikisourceSubpages(p.html, p.title).filter((x) => !skip.test(x.slice(p.title.length + 1))) : [];
+    if (nested.length) {
+      for (const n of nested) {
+        await sleep(150);
+        const q = await wsParse(n);
+        chapters.push({ heading: q.title.slice(main.title.length + 1), body: wikisourceHtmlToText(q.html), page: wsPage(q.title) });
+      }
+    } else {
+      chapters.push({ heading: p.title.slice(main.title.length + 1), body: wikisourceHtmlToText(p.html), page: wsPage(p.title) });
+    }
+  }
+  return { url: wsPage(main.title), page: wsPage(main.title), whole: chapters.map((c) => c.body).join('\n\n'), chapters };
+}
+
+async function loadArchive(s) {
+  const url = `https://archive.org/download/${s.id}/${s.id}_djvu.txt`;
+  const text = dehyphenate(await fetchRaw(url));
+  console.log(`  archive.org ${s.id}: downloaded ${url} (${text.length} chars)`);
+  return { url, page: `https://archive.org/details/${s.id}`, whole: text, chapters: s.split ? splitChapters(text, s.split) : null };
+}
+
+const loaders = { gutenberg: loadGutenberg, wikisource: loadWikisource, archive: loadArchive };
+const describe = (s) => s.name ?? ({ gutenberg: `Project Gutenberg #${s.id}`, wikisource: `Wikisource: ${s.page}`, archive: `Internet Archive: ${s.id}` })[s.type];
+
+// ---- main ----
+
+const prevIndex = existsSync(new URL('index.json', root)) ? JSON.parse(readFileSync(new URL('index.json', root))) : { works: [] };
+const prevById = Object.fromEntries((prevIndex.works ?? []).map((w) => [w.id, w]));
+const index = [], report = [], failures = [], warnings = [];
+
 for (const w of works) {
-  const texts = await Promise.all(w.sources.map(async (s) => splitChapters(stripGutenberg(await get(s.url)), w.chapters)));
-  const [a, b] = texts;
-  const entry = { id: w.id, title: w.title, author: w.author, died: w.died, sources: w.sources.map(({ name, page }) => ({ name, page })), chapters: [] };
+  if (only && !only.includes(w.id)) { if (prevById[w.id]) index.push(prevById[w.id]); continue; }
+  console.log(`\n== ${w.id}: ${w.title} (${w.author})`);
+  let a, b;
+  try {
+    [a, b] = await Promise.all(w.sources.map((s) => loaders[s.type](s)));
+  } catch (e) {
+    console.log(`  ! ${e.message}`);
+    warnings.push(`${w.id}: ${e.message}`);
+    report.push({ work: w.id, status: 'download-failed', error: e.message });
+    if (prevById[w.id]) index.push(prevById[w.id]);
+    continue;
+  }
+  const chapters = a.chapters ?? [{ heading: w.title, body: a.whole }];
+  const drop = w.sources[0].dropLines ? new RegExp(w.sources[0].dropLines, 'gim') : null;
+  const hb = normalise(b.whole);
+  const entry = {
+    id: w.id, title: w.title, author: w.author, died: w.died,
+    ...(w.translator ? { translator: w.translator, translatorDied: w.translatorDied } : {}),
+    sources: w.sources.map((s, i) => ({ name: describe(s), page: [a, b][i].page, url: [a, b][i].url })),
+    chapters: [],
+  };
   mkdirSync(new URL(`${w.id}/`, root), { recursive: true });
-  for (let i = 0; i < Math.max(a.length, b.length); i++) {
-    const na = a[i] && normalise(a[i].body), nb = b[i] && normalise(b[i].body);
-    if (!na || na !== nb) {
-      report.push({ work: w.id, chapter: i + 1, heading: a[i]?.heading ?? b[i]?.heading, status: 'mismatch', lengths: [na?.length ?? 0, nb?.length ?? 0] });
+  const prevCh = Object.fromEntries((prevById[w.id]?.chapters ?? []).map((c) => [c.n, c]));
+  let matched = 0;
+  for (let i = 0; i < chapters.length; i++) {
+    const n = i + 1, c = chapters[i];
+    const body = drop ? c.body.replace(drop, '') : c.body;
+    const na = normalise(body);
+    const base = { work: w.id, chapter: n, heading: c.heading, ...(c.page ? { page: c.page } : {}) };
+    if (na.length < MIN_CHARS) { report.push({ ...base, status: 'too-short', length: na.length }); continue; }
+    const cmp = compareChapter(na, hb);
+    if (!cmp.match) {
+      report.push({ ...base, status: 'mismatch', position: cmp.position, length: na.length, contextA: cmp.a, contextB: cmp.b, ...(cmp.note ? { note: cmp.note } : {}) });
+      console.log(`  ✗ ${n} ${c.heading}: differs at ${cmp.position}/${na.length}\n      A: ${JSON.stringify(cmp.a)}\n      B: ${JSON.stringify(cmp.b)}`);
+      if (prevCh[n]) { failures.push(`${w.id} ${n}: was published (sha ${prevCh[n].sha256.slice(0, 12)}) but no longer matches`); entry.chapters.push(prevCh[n]); }
       continue;
     }
-    const paras = paragraphs(a[i].body);
+    const paras = paragraphs(body);
     const text = paras.join('\n');
-    const ch = { n: i + 1, heading: a[i].heading, sha256: sha256(na), gulpease: gulpease(text), words: (text.match(/[\p{L}']+/gu) ?? []).length };
-    writeFileSync(new URL(`${w.id}/${i + 1}.json`, root), JSON.stringify({ ...ch, work: w.id, title: w.title, author: w.author, paragraphs: paras }));
+    const ch = { n, heading: c.heading, sha256: sha256(na), gulpease: gulpease(text), words: (text.match(/[\p{L}']+/gu) ?? []).length };
+    if (prevCh[n] && prevCh[n].sha256 !== ch.sha256) {
+      failures.push(`${w.id} ${n}: SHA-256 changed ${prevCh[n].sha256.slice(0, 12)} → ${ch.sha256.slice(0, 12)}`);
+      entry.chapters.push(prevCh[n]);
+      continue;
+    }
+    writeFileSync(new URL(`${w.id}/${n}.json`, root), JSON.stringify({ ...ch, work: w.id, title: w.title, author: w.author, source: c.page ?? a.page, paragraphs: paras }));
     entry.chapters.push(ch);
-    report.push({ work: w.id, chapter: i + 1, heading: ch.heading, status: 'match', sha256: ch.sha256 });
+    matched++;
+    report.push({ ...base, status: 'match', sha256: ch.sha256 });
   }
-  index.push(entry);
+  console.log(`  → ${matched}/${chapters.length} chapters match`);
+  const words = entry.chapters.reduce((s, c) => s + c.words, 0);
+  entry.words = words;
+  entry.gulpease = words ? Math.round(entry.chapters.reduce((s, c) => s + (c.gulpease ?? 0) * c.words, 0) / words) : null;
+  if (entry.chapters.length) index.push(entry);
 }
-writeFileSync(new URL('index.json', root), JSON.stringify({ generated: new Date().toISOString(), works: index }, null, 1));
-writeFileSync(new URL('report.json', root), JSON.stringify(report, null, 1));
-console.log(report.reduce((s, r) => ({ ...s, [r.status]: (s[r.status] ?? 0) + 1 }), {}));
+
+// easiest (highest Gulpease) first
+index.sort((x, y) => (y.gulpease ?? 0) - (x.gulpease ?? 0));
+// keep the old timestamp when nothing else changed, so a quiet weekly run makes no commit
+function writeStamped(name, data) {
+  const file = new URL(name, root);
+  const prev = existsSync(file) ? JSON.parse(readFileSync(file)) : null;
+  const same = prev && JSON.stringify({ ...prev, generated: null }) === JSON.stringify({ generated: null, ...data });
+  writeFileSync(file, JSON.stringify({ generated: same ? prev.generated : new Date().toISOString(), ...data }, null, 1));
+}
+writeStamped('index.json', { works: index });
+writeStamped('report.json', { failures, warnings, chapters: report });
+
+const counts = {};
+for (const r of report) (counts[r.work] ??= {})[r.status] = ((counts[r.work] ??= {})[r.status] ?? 0) + 1;
+console.log('\nSummary per work:');
+console.table(counts);
+if (warnings.length) console.log('Warnings:\n  ' + warnings.join('\n  '));
+if (failures.length) {
+  console.error('\nFAILED: already published chapters changed:\n  ' + failures.join('\n  '));
+  process.exit(1);
+}

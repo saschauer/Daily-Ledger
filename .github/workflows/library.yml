@@ -1,25 +1,56 @@
-# Builds the Italian library: downloads each work from two sources, publishes only
-# chapters whose text matches, and pushes the result to the branch "library-update"
-# for review. Start it by hand: Actions → Build library → Run workflow.
+# Builds the Italian library: downloads each work from two independent sources,
+# publishes only chapters whose normalised text matches exactly, and commits the
+# result (public/library/) back to the branch the workflow ran on.
+# Runs by hand (Actions → Build library → Run workflow) and every Monday.
+# Fails loudly, and commits nothing, if an already-published chapter's SHA-256 changed
+# or a published chapter no longer matches its sources.
 name: Build library
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Comma-separated work ids to rebuild (empty = all)'
+        required: false
+        default: ''
+  schedule:
+    - cron: '23 3 * * 1' # Mondays 03:23 UTC (scheduled runs use the default branch)
 permissions:
   contents: write
+concurrency:
+  group: library-${{ github.ref_name }}
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: node tools/library/fetch.mjs
-      - name: Push to library-update
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: Download, compare, publish matches
+        env:
+          LIBRARY_ONLY: ${{ github.event.inputs.only }}
+        run: node tools/library/fetch.mjs
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f public/library/report.json ]; then
+            node -e '
+              const r = require("./public/library/report.json");
+              const out = ["## Library build", "", "| work | match | mismatch | other |", "|---|---|---|---|"];
+              const by = {};
+              for (const c of r.chapters) { const o = (by[c.work] ??= { match: 0, mismatch: 0, other: 0 }); o[c.status in o ? c.status : "other"]++; }
+              for (const [w, o] of Object.entries(by)) out.push(`| ${w} | ${o.match} | ${o.mismatch} | ${o.other} |`);
+              if (r.failures.length) out.push("", "### FAILURES", ...r.failures.map((f) => "- " + f));
+              if (r.warnings.length) out.push("", "### Warnings", ...r.warnings.map((f) => "- " + f));
+              console.log(out.join("\n"));
+            ' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Commit to ${{ github.ref_name }}
         run: |
           git config user.name "library-bot"
           git config user.email "library-bot@users.noreply.github.com"
-          git checkout -B library-update
           git add public/library
-          git commit -m "Library: rebuild from sources ($(date -u +%F))" || echo "no changes"
-          git push -f origin library-update
-          echo "Open a pull request from library-update to review the texts." >> "$GITHUB_STEP_SUMMARY"
-          cat public/library/report.json | head -c 60000 >> "$GITHUB_STEP_SUMMARY"
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "Library: rebuild from sources ($(date -u +%F))"
+          git push origin "HEAD:${{ github.ref_name }}"
