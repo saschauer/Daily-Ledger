@@ -257,3 +257,19 @@ h2.day-title { font-size: 28px; font-weight: 500; margin: 0 0 14px; }
 @media (max-width: 640px) { .avatar { display: none; } }
 @media (max-width: 640px) { .hero-right { flex-basis: 100%; } }
 .side .heat-foot { flex-direction: row; flex-wrap: nowrap; }
+
+/* v1.2 */
+.badge.good { background: #E3EDE8; color: var(--accent); }
+.badge.warn { background: #F6EBDD; color: #7A3E12; }
+.btn.danger { color: #A23B2A; border-color: #E5C3BC; }
+.btn.danger:hover:not(:disabled) { background: #FBEDEA; }
+.danger-zone { margin-top: 16px; padding-top: 14px; border-top: 1px solid #F0EDE6; flex-wrap: nowrap; }
+.danger-zone p { margin: 0; }
+.place-form { margin-top: 14px; }
+.pick { flex-direction: row; align-items: flex-start; gap: 10px; color: var(--ink); font-size: 15px; }
+.pick input { min-height: 0; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); }
+.block { display: block; }
+.chip:disabled { opacity: .8; cursor: default; }
+.prose .card { display: flex; flex-direction: column; gap: 8px; }
+.prose p, .prose ul { margin: 0; } .prose li { margin-bottom: 6px; }
+@media (max-width: 640px) { .danger-zone { flex-wrap: wrap; } }

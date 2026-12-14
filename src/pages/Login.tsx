@@ -110,6 +110,7 @@ export default function Login() {
           {mode === 'signin' && <p className="small">New here? <button className="link" onClick={() => go('signup')}>Create an account</button></p>}
           {mode !== 'signin' && <p className="small">Have an account? <button className="link" onClick={() => go('signin')}>Sign in</button></p>}
           {mode !== 'link' && <button className="link small" onClick={() => go('link')}>Sign in with an email link instead</button>}
+          <a className="small muted" href="#/privacy">Privacy &amp; legal notice</a>
         </div>
       </section>
     </div>

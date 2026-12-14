@@ -5,6 +5,9 @@ import { useAuth } from '../auth';
 import type { useLedger } from '../lib/useLedger';
 import { toast } from '../lib/toast';
 import SetPassword from './SetPassword';
+import Places from '../components/Places';
+import * as apiCalls from '../lib/api';
+import { Link } from 'react-router-dom';
 
 type Ledger = ReturnType<typeof useLedger>;
 const DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
@@ -62,6 +65,13 @@ export default function Settings({ ledger }: { ledger: Ledger }) {
     downloadCsv('daily-ledger-tasks.csv', tasks.map(({ id: _id, ...t }) => ({ ...t, weekdays: t.weekdays.join(' ') })));
     downloadCsv('daily-ledger-rest-days.csv', restDays.map((d) => ({ day: d })));
     toast('Exported 4 CSV files');
+  }
+
+  async function deleteAccount() {
+    if (!confirm('Delete your account and all its data? This cannot be undone.')) return;
+    if (prompt('Type DELETE to confirm') !== 'DELETE') return;
+    try { await apiCalls.accountAction('delete_self'); await supabase?.auth.signOut(); }
+    catch (e) { toast(`Couldn't delete: ${(e as Error).message}`, 'error'); }
   }
 
   return (
@@ -155,6 +165,8 @@ export default function Settings({ ledger }: { ledger: Ledger }) {
         </section>
       </div>
 
+      <Places />
+
       <section className="card">
         <div className="row-between">
           <div>
@@ -168,6 +180,10 @@ export default function Settings({ ledger }: { ledger: Ledger }) {
           </div>
         </div>
         {changingPw && <SetPassword embedded onDone={() => setChangingPw(false)} />}
+        <div className="row-between danger-zone">
+          <p className="muted small">Deleting your account removes all your tasks, history and settings immediately. Export first if you want a copy. <Link to="/privacy">Privacy &amp; legal notice</Link></p>
+          <button className="btn danger" onClick={() => void deleteAccount()}>Delete my account</button>
+        </div>
       </section>
     </div>
   );

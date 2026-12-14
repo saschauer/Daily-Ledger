@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, decision, reason.
 
+## 2026-12-14 (night)
+- **Admin scope (a):** admin sees accounts (email, login method, dates, task count), can block/delete accounts, edits the starter list and the gym/machine catalogue. Admin cannot read other users' logs. Role lives in `app_metadata.role = 'admin'`, set once with SQL.
+- **Gym catalogue:** equipment types follow free-exercise-db's equipment values; machines and gyms are catalogue rows with sources; each user defines training places (home / gym / bodyweight). Bodycraft Elite is one entry, not a default.
+- **Self-hosting Supabase** to get our own login domain: not now (see open-questions).
+- **Privacy page** at `#/privacy`, readable without login; includes the small Offenlegung (§ 25 Abs 5 MedienG).
+
 ## 2026-12-14
 - **Accounts are open**: anyone can sign up. Login with Google, GitHub or email (password or emailed link). Each user's data is separated by Row Level Security; new accounts get a starter task list they can edit.
 - **Publishable key** (`sb_publishable_…`) instead of the legacy anon key.

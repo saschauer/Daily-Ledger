@@ -88,6 +88,7 @@ Texts are fetched once, verified and stored. They are not fetched live from Wiki
 | Auth | Google, GitHub and email login; open sign-ups. Emails sent through Resend (SMTP) |
 | Row Level Security | Every table: a row is visible only when `user_id = auth.uid()`. The public publishable key in the frontend is safe because of this |
 | Edge Functions (Deno/TypeScript), *planned* | Server code: calendar feed, Codeforces/LeetCode/Duolingo sync, DeepL proxy (keeps the key secret), text import + verification |
+| Edge Function `account` | Deletes your own account; for admins also blocks/unblocks/deletes accounts. Runs on Supabase because it needs the secret key |
 | pg_cron, *planned* | Runs the sync functions on a schedule |
 
 ## iPhone

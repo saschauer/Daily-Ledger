@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14 (night, v1.2)
+- Admin page (scope a): accounts with block/unblock/delete, starter list for new accounts, machine and gym catalogue with sources.
+- Training places in Settings (home / gym / bodyweight) built from the catalogue; Bodycraft Elite added as a "not checked" catalogue row.
+- Delete my account (Settings), Edge Function `account`.
+- Privacy & legal notice page, readable without login.
+- Migration `20261214210000_admin_and_gym_catalogue.sql`.
+
 ## 2026-12-14 (late night, v1.1)
 - Stefan: set up Resend (domain verified, SMTP in Supabase), created the GitHub OAuth app and the Google OAuth client, enabled both providers.
 - Buttons react instantly (optimistic updates) with "Saved" / "Couldn't save" messages; failed saves roll back.

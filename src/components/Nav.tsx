@@ -8,13 +8,15 @@ const MENU: { group: string; items: [string, string, boolean][] }[] = [
   { group: 'System', items: [['/settings', 'Settings', true], ['/sources', 'Sources', false]] },
 ];
 
+const EXTRA: Record<string, string> = { '/admin': 'Admin', '/privacy': 'Privacy' };
 const TITLES: Record<string, string> = Object.fromEntries(MENU.flatMap((g) => g.items.map(([p, n]) => [p, n])));
 
 /** Header with burger menu, breadcrumb and the all-core streak. */
-export default function Nav({ streak, initials }: { streak: number | null; initials?: string }) {
+export default function Nav({ streak, initials, isAdmin = false }: { streak: number | null; initials?: string; isAdmin?: boolean }) {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  const title = TITLES[pathname] ?? 'Today';
+  const title = TITLES[pathname] ?? EXTRA[pathname] ?? 'Today';
+  const menu = isAdmin ? [...MENU, { group: 'Admin', items: [['/admin', 'Admin', true] as [string, string, boolean]] }] : MENU;
 
   return (
     <>
@@ -45,7 +47,7 @@ export default function Nav({ streak, initials }: { streak: number | null; initi
               <span className="serif">Daily Ledger</span>
               <button className="icon-btn" aria-label="Close menu" onClick={() => setOpen(false)}>✕</button>
             </div>
-            {MENU.map((g) => (
+            {menu.map((g) => (
               <div key={g.group}>
                 <div className="drawer-group">{g.group}</div>
                 {g.items.map(([path, name, built]) => (
@@ -55,6 +57,7 @@ export default function Nav({ streak, initials }: { streak: number | null; initi
                 ))}
               </div>
             ))}
+            <Link to="/privacy" onClick={() => setOpen(false)} className="drawer-item muted small">Privacy &amp; legal notice</Link>
           </nav>
         </div>
       )}

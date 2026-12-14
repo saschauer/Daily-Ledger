@@ -22,6 +22,10 @@ Every fact on the site must trace to a row here. Types:
 | Henle / ABRSM / RCM | Reference | Difficulty levels, exam listings | Entered by Stefan with link or syllabus page | No source → "not checked" | Copyrighted; only facts stored |
 | free-exercise-db (yuhonas) | Reference | Exercise names, muscles, equipment, step-by-step instructions | Bundled, pinned commit | Each exercise reviewed before it is marked correct; flagged items shown with a warning | Data: Unlicense (public domain). Its images are NOT cleared, so not used |
 | wger | Reference | Exercise pictures/animations | API, per-exercise license | Author and license shown under every image | CC BY-SA (per exercise) |
+| free-exercise-db `schema.json` equipment enum | Reference | The 12 equipment types in `equipment_types` (plus our own "treadmill" category) | Copied once into the migration | Compared with schema.json on 2026-12-14 | Unlicense |
+| Machine catalogue (`machines` table) | Reference | Brand, model, stations, equipment types | Entered by the admin | Every row has `source_url`; "checked" needs a second independent source and a date (enforced by a database constraint) | Facts only; text not copied |
+| Bodycraft Elite | Reference | Stations of Stefan's home gym | treadmillfactory.ca and 360fitnesssuperstore.com product pages (manufacturer page not found) | Press arm and leg curls on both pages; pulleys/cable arms on one only → "not checked" | Facts only |
+| Gyms (`gyms` table) | Reference | Gym name, city, equipment | Entered by the admin; equipment only from the gym's own page | No source → "not checked" | Facts only |
 | Exercise videos | Link only | Demonstration videos | Embedded/linked per exercise after review | Reviewed against the written steps | Each video's own terms |
 | Training science | Reference | Plan-check rules | Written into rules with citations | Citation shown on hover | Cited, not copied |
 | USACO Guide | Link only | — | Link, visit logged | Marked done by Stefan | — |
