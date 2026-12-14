@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 (late night)
+- Stefan: added the Supabase URL and publishable key as GitHub repo variables, connected the database migrations and set the login URLs in Supabase.
+- Architecture overview with diagram and request flow in `docs/architecture.md`; outdated rows fixed (open sign-ups, publishable key, planned parts marked).
+
 ## 2026-12-14 (night) — version one, branch `v1-ledger`
 - Database schema with RLS: settings, tasks, completions, visits, rest days; starter tasks for new accounts.
 - Login: Google, GitHub, email (password or link); open sign-ups.
