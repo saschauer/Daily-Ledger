@@ -18,7 +18,8 @@ import {
 
 const root = new URL('../../public/library/', import.meta.url);
 const { works, skipDefault } = JSON.parse(readFileSync(new URL('./works.json', import.meta.url)));
-const only = process.env.LIBRARY_ONLY?.split(',').filter(Boolean);
+const only = (process.env.LIBRARY_ONLY ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+if (!only.length) only.push(...works.map((w) => w.id));
 const UA = 'DailyLedger-library/2.0 (personal reading site; https://github.com/saschauer/Daily-Ledger)';
 const MIN_CHARS = 150; // shorter pieces are too small to verify meaningfully
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -118,7 +119,7 @@ const prevById = Object.fromEntries((prevIndex.works ?? []).map((w) => [w.id, w]
 const index = [], report = [], failures = [], warnings = [];
 
 for (const w of works) {
-  if (only && !only.includes(w.id)) { if (prevById[w.id]) index.push(prevById[w.id]); continue; }
+  if (!only.includes(w.id)) { if (prevById[w.id]) index.push(prevById[w.id]); continue; }
   console.log(`\n== ${w.id}: ${w.title} (${w.author})`);
   let a, b;
   try {
