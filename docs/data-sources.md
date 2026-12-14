@@ -17,6 +17,8 @@ Every fact on the site must trace to a row here. Types:
 | mledoze/countries via `world-countries` 5.1.0 | Reference | Names, capitals, regions | Bundled, pinned version | Diff reviewed on upgrade | ODbL |
 | Wikisource / Liber Liber / Project Gutenberg | Reference | Italian library texts | Script download, never typed | Two-source match + SHA-256 | Public domain / free license |
 | Wiktionary | Reference | Definitions | API at lookup, cached | Entry link stored | CC BY-SA |
+| Gulpease index (Lucisano & Piemontese, 1988) | Reference | Difficulty of each library chapter | Computed from the verified text: 89 + (300 × sentences − 10 × letters) / words | Formula unit-tested | Formula only |
+| Project Gutenberg #52484 and #19517 | Reference | *Le avventure di Pinocchio* (two independent transcriptions) | `tools/library/fetch.mjs` in the “Build library” GitHub Action | Chapter published only if normalised letters match exactly; SHA-256 stored | Public domain (Collodi † 1890) |
 | DeepL API Free | Reference | Translations | Edge Function call | Marked as machine translation | 500,000 chars/month free |
 | IMSLP | Reference | Composer, key, year | MediaWiki API | Work page link stored | Metadata; scores licensed separately |
 | Henle / ABRSM / RCM | Reference | Difficulty levels, exam listings | Entered by Stefan with link or syllabus page | No source → "not checked" | Copyrighted; only facts stored |

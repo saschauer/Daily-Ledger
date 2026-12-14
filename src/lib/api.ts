@@ -278,3 +278,51 @@ export async function saveRatings(rows: PianoRating[]) {
   const { error } = await db().from('piano_ratings').upsert(rows, { onConflict: 'user_id,day,skill' });
   fail(error);
 }
+
+// ---------- Italian ----------
+export interface Vocab { id: string; word: string; meaning: string | null; meaning_source: string | null; context: string | null; work: string | null; fsrs: unknown; due: string; created_at: string }
+export interface Reading { work: string; chapter: number; finished_on: string | null }
+
+export async function loadVocab(): Promise<Vocab[]> {
+  const { data, error } = await db().from('vocab').select('*').order('due');
+  fail(error);
+  return data as Vocab[];
+}
+export async function saveVocab(v: Partial<Vocab>): Promise<Vocab> {
+  const q = v.id ? db().from('vocab').update(v).eq('id', v.id) : db().from('vocab').upsert(v, { onConflict: 'user_id,word' });
+  const { data, error } = await q.select('*').single();
+  fail(error);
+  return data as Vocab;
+}
+export async function deleteVocab(id: string) { const { error } = await db().from('vocab').delete().eq('id', id); fail(error); }
+export async function loadReading(): Promise<Reading[]> {
+  const { data, error } = await db().from('reading').select('work, chapter, finished_on');
+  fail(error);
+  return data as Reading[];
+}
+export async function markRead(work: string, chapter: number, day: DayKey) {
+  const { error } = await db().from('reading').upsert({ work, chapter, finished_on: day, updated_at: new Date().toISOString() }, { onConflict: 'user_id,work,chapter' });
+  fail(error);
+}
+export async function translate(text: string): Promise<{ translation: string; provider: string }> {
+  const { data, error } = await db().functions.invoke('translate', { body: { text } });
+  if (error) {
+    let msg = error.message;
+    try { msg = (await (error as { context?: Response }).context?.json())?.error ?? msg; } catch { /* keep */ }
+    throw new Error(msg);
+  }
+  return data;
+}
+
+/** Wiktionary (CC BY-SA): Italian definitions of a word, straight from the public REST API. */
+export async function wiktionary(word: string): Promise<{ pos: string; defs: string[] }[] | null> {
+  const r = await fetch(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(word)}`);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`Wiktionary answered ${r.status}`);
+  const j = await r.json();
+  // DOMParser never runs scripts or loads images, so the HTML from Wiktionary is only read as text.
+  const strip = (h: string) => (new DOMParser().parseFromString(h, 'text/html').body.textContent ?? '').trim();
+  return (j.it ?? []).map((e: { partOfSpeech: string; definitions: { definition: string }[] }) => ({
+    pos: e.partOfSpeech, defs: e.definitions.map((d) => strip(d.definition)).filter(Boolean).slice(0, 4),
+  }));
+}

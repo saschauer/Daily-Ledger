@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 const MENU: { group: string; items: [string, string, boolean][] }[] = [
   { group: 'Daily', items: [['/', 'Today', true], ['/history', 'History', true], ['/analytics', 'Analytics', false]] },
   { group: 'Training', items: [['/sport', 'Sport', true], ['/piano', 'Piano', true], ['/math', 'Mental math', true], ['/maps', 'Map quiz', true]] },
-  { group: 'Language', items: [['/library', 'Italian library', false], ['/vocab', 'Vocabulary', false]] },
+  { group: 'Language', items: [['/library', 'Italian library', true], ['/vocab', 'Vocabulary', true]] },
   { group: 'System', items: [['/settings', 'Settings', true], ['/sources', 'Sources', false]] },
 ];
 
@@ -15,7 +15,7 @@ const TITLES: Record<string, string> = Object.fromEntries(MENU.flatMap((g) => g.
 export default function Nav({ streak, initials, isAdmin = false }: { streak: number | null; initials?: string; isAdmin?: boolean }) {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  const title = TITLES[pathname] ?? EXTRA[pathname] ?? 'Today';
+  const title = TITLES[pathname] ?? EXTRA[pathname] ?? (pathname.startsWith('/library/') ? 'Reader' : 'Today');
   const menu = isAdmin ? [...MENU, { group: 'Admin', items: [['/admin', 'Admin', true] as [string, string, boolean]] }] : MENU;
 
   return (

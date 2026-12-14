@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 (night, v1.6 Italian)
+- Library pipeline (`tools/library/`): downloads each work from two transcriptions, publishes only chapters that match letter for letter, stores SHA-256 and the Gulpease readability index. Runs as the manual GitHub Action “Build library” and pushes to branch `library-update` for review. First work: Pinocchio (Gutenberg #52484 vs #19517).
+- Reader: tap a word for Wiktionary definitions (CC BY-SA, linked), save it with its sentence; paragraph translation through the `translate` Edge Function (DeepL, needs `DEEPL_API_KEY`), marked as machine translation; mark chapters read.
+- Vocabulary: FSRS flashcards (Again/Hard/Good/Easy) with context sentence.
+- Migration `20261215000000_italian.sql`. Reading or reviewing ticks tasks linked to "italian".
+
 ## 2026-12-14 (night, v1.5 Piano)
 - Piano area: Practice (log minutes and focus, FSRS reviews of repertoire pieces with Again/Hard/Good/Easy), Repertoire (Henle / ABRSM / RCM levels saved only with a source link, else "not checked"; IMSLP link or search), Skills (own 1–5 self-assessment with history; ABRSM linked, not copied), Metronome (Web Audio, accent, tap tempo).
 - `ts-fsrs` added for spaced repetition (shared with vocabulary).
