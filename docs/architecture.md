@@ -33,6 +33,9 @@ Texts are fetched once, verified and stored. They are not fetched live from Wiki
 | VexFlow | Draws generated sight-reading exercises as sheet music |
 | tonal | Music theory helpers (keys, scales, intervals) |
 | Web Audio API (browser) | Metronome |
+| @fontsource-variable/inter, @fontsource/newsreader | Fonts bundled with the site (no Google Fonts requests) |
+| Vitest | Unit tests for the day and streak logic |
+| supabase (CLI, dev only) | Links the project and applies `supabase/migrations/` |
 
 ## Backend (Supabase)
 | Part | What it does |

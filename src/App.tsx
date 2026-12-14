@@ -1,26 +1,38 @@
-import { Link, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { useAuth } from './auth';
+import Nav from './components/Nav';
+import { useLedger } from './lib/useLedger';
+import History from './pages/History';
+import Login from './pages/Login';
 import Placeholder from './pages/Placeholder';
+import Settings from './pages/Settings';
+import Today from './pages/Today';
 
-// Routes mirror the design canvas. Each page is a placeholder until it is built.
-const pages = [
-  ['/', 'Today'], ['/history', 'History'], ['/analytics', 'Analytics'],
-  ['/sport', 'Sport'], ['/sport/plan', 'Training plan'], ['/piano', 'Piano'],
-  ['/math', 'Mental math'], ['/maps', 'Map quiz'], ['/library', 'Italian library'],
-  ['/vocab', 'Vocabulary'], ['/sources', 'Sources'], ['/settings', 'Settings'],
-] as const;
+const SOON = [['/analytics', 'Analytics'], ['/sport', 'Sport'], ['/piano', 'Piano'], ['/math', 'Mental math'], ['/maps', 'Map quiz'], ['/library', 'Italian library'], ['/vocab', 'Vocabulary'], ['/sources', 'Sources']];
 
 export default function App() {
+  const { session, ready } = useAuth();
+  if (!ready) return <div className="center muted">Loading…</div>;
+  if (!session) return <Login />;
+  return <SignedIn />;
+}
+
+/** Everything behind the login. Data is loaded once here and shared by the pages. */
+function SignedIn() {
+  const ledger = useLedger();
   return (
-    <div className="shell">
-      <header className="top">
-        <strong>Daily Ledger</strong>
-        <nav>{pages.map(([path, name]) => <Link key={path} to={path}>{name}</Link>)}</nav>
-      </header>
-      <main>
+    <>
+      <Nav streak={ledger.loading ? null : ledger.streaks.allCore} />
+      {ledger.error && <div className="banner">Could not load your data: {ledger.error}</div>}
+      {ledger.loading ? <div className="center muted">Loading your day…</div> : (
         <Routes>
-          {pages.map(([path, name]) => <Route key={path} path={path} element={<Placeholder title={name} />} />)}
+          <Route path="/" element={<Today ledger={ledger} />} />
+          <Route path="/history" element={<History ledger={ledger} />} />
+          <Route path="/settings" element={<Settings ledger={ledger} />} />
+          {SOON.map(([p, n]) => <Route key={p} path={p} element={<Placeholder title={n} />} />)}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </main>
-    </div>
+      )}
+    </>
   );
 }

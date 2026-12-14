@@ -1,0 +1,60 @@
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+
+const MENU: { group: string; items: [string, string, boolean][] }[] = [
+  { group: 'Daily', items: [['/', 'Today', true], ['/history', 'History', true], ['/analytics', 'Analytics', false]] },
+  { group: 'Training', items: [['/sport', 'Sport', false], ['/piano', 'Piano', false], ['/math', 'Mental math', false], ['/maps', 'Map quiz', false]] },
+  { group: 'Language', items: [['/library', 'Italian library', false], ['/vocab', 'Vocabulary', false]] },
+  { group: 'System', items: [['/settings', 'Settings', true], ['/sources', 'Sources', false]] },
+];
+
+const TITLES: Record<string, string> = Object.fromEntries(MENU.flatMap((g) => g.items.map(([p, n]) => [p, n])));
+
+/** Header with burger menu, breadcrumb and the all-core streak. */
+export default function Nav({ streak }: { streak: number | null }) {
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const title = TITLES[pathname] ?? 'Today';
+
+  return (
+    <>
+      <header className="nav">
+        <div className="nav-left">
+          <button className="icon-btn" aria-label="Open menu" onClick={() => setOpen(true)}>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+          <div className="nav-titles">
+            <nav aria-label="Breadcrumb" className="crumbs"><Link to="/">Ledger</Link> › <span>{title}</span></nav>
+            <div className="serif nav-title">Daily Ledger</div>
+          </div>
+        </div>
+        {streak !== null && (
+          <div className="pill" title="Days in a row with every core task done">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4.5 2-7.5 2 1.2 3 3 3 5" /></svg>
+            <span className="pill-long">All-core streak · </span>{streak} {streak === 1 ? 'day' : 'days'}
+          </div>
+        )}
+      </header>
+      {open && (
+        <div className="drawer-backdrop" onClick={() => setOpen(false)}>
+          <nav className="drawer" aria-label="Main menu" onClick={(e) => e.stopPropagation()}>
+            <div className="drawer-head">
+              <span className="serif">Daily Ledger</span>
+              <button className="icon-btn" aria-label="Close menu" onClick={() => setOpen(false)}>✕</button>
+            </div>
+            {MENU.map((g) => (
+              <div key={g.group}>
+                <div className="drawer-group">{g.group}</div>
+                {g.items.map(([path, name, built]) => (
+                  <Link key={path} to={path} onClick={() => setOpen(false)} className={'drawer-item' + (path === pathname ? ' active' : '')}>
+                    <span>{name}</span>{!built && <span className="muted small">soon</span>}
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </nav>
+        </div>
+      )}
+    </>
+  );
+}

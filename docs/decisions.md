@@ -3,6 +3,10 @@
 Newest first. Each entry: date, decision, reason.
 
 ## 2026-12-14
+- **Accounts are open**: anyone can sign up. Login with Google, GitHub or email (password or emailed link). Each user's data is separated by Row Level Security; new accounts get a starter task list they can edit.
+- **Publishable key** (`sb_publishable_…`) instead of the legacy anon key.
+- **Self-hosted fonts** (`@fontsource`) instead of Google Fonts, so no visitor data goes to Google when the page loads.
+- **Version one = Today, History, Settings, login, streaks, phone install.** Built on branch `v1-ledger`; merged to `main` after Stefan's review.
 - **Widgets:** one Scriptable loader script, installed once by copy-paste (Scriptable's URL scheme can open a new script but not fill it). The loader fetches the widget code from the site, so updates need no reinstall. Each widget type = same script, different Parameter (`streak`, `today`, `sport`, `vocab`, `piano`). Placing a widget on the Home Screen is always done by hand; iOS gives apps no way to do it. Widgets read a read-only personal token, never the account password.
 - **Sport "Today" picks the place first** (home gym: Bodycraft Elite + treadmill, gym: FITINN, bodyweight); exercises swap per place. Steps come from free-exercise-db (public domain) and are reviewed; pictures only from wger with license shown; videos linked after review.
 - **Treadmill:** logged manually (time, distance, speed, incline); model not needed unless we want to cap speed/incline to its limits.
