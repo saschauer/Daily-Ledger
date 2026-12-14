@@ -243,3 +243,38 @@ export async function saveMapRound(r: Omit<MapRound, 'id' | 'created_at'>) {
   const { error } = await db().from('map_rounds').insert(r);
   fail(error);
 }
+
+// ---------- piano ----------
+export interface Piece {
+  id: string; title: string; composer: string; catalogue: string | null; status: 'wishlist' | 'learning' | 'polishing' | 'repertoire';
+  henle_level: number | null; henle_source: string | null; abrsm_grade: number | null; abrsm_source: string | null;
+  rcm_level: string | null; rcm_source: string | null; imslp_url: string | null; note: string | null; fsrs: unknown; due: string | null;
+}
+export interface PianoSession { id: string; day: DayKey; minutes: number; focus: string[]; note: string | null }
+export interface PianoRating { day: DayKey; skill: string; rating: number }
+
+export async function loadPiano() {
+  const [p, s, r] = await Promise.all([
+    db().from('pieces').select('*').order('composer').order('title'),
+    db().from('piano_sessions').select('id, day, minutes, focus, note').order('day', { ascending: false }).limit(400),
+    db().from('piano_ratings').select('day, skill, rating').order('day'),
+  ]);
+  fail(p.error); fail(s.error); fail(r.error);
+  return { pieces: p.data as Piece[], sessions: s.data as PianoSession[], ratings: r.data as PianoRating[] };
+}
+export async function savePiece(p: Partial<Piece>): Promise<Piece> {
+  const q = p.id ? db().from('pieces').update(p).eq('id', p.id) : db().from('pieces').insert(p);
+  const { data, error } = await q.select('*').single();
+  fail(error);
+  return data as Piece;
+}
+export async function deletePiece(id: string) { const { error } = await db().from('pieces').delete().eq('id', id); fail(error); }
+export async function addPianoSession(s: Omit<PianoSession, 'id'>): Promise<PianoSession> {
+  const { data, error } = await db().from('piano_sessions').insert(s).select('id, day, minutes, focus, note').single();
+  fail(error);
+  return data as PianoSession;
+}
+export async function saveRatings(rows: PianoRating[]) {
+  const { error } = await db().from('piano_ratings').upsert(rows, { onConflict: 'user_id,day,skill' });
+  fail(error);
+}

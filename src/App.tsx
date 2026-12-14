@@ -11,11 +11,12 @@ import Admin from './pages/Admin';
 import Sport from './pages/Sport';
 import MentalMath from './pages/MentalMath';
 import MapQuiz from './pages/MapQuiz';
+import Piano from './pages/Piano';
 import { Toasts } from './lib/toast';
 import Settings from './pages/Settings';
 import Today from './pages/Today';
 
-const SOON = [['/analytics', 'Analytics'], ['/piano', 'Piano'], ['/library', 'Italian library'], ['/vocab', 'Vocabulary'], ['/sources', 'Sources']];
+const SOON = [['/analytics', 'Analytics'], ['/library', 'Italian library'], ['/vocab', 'Vocabulary'], ['/sources', 'Sources']];
 
 export default function App() {
   const { session, ready, recovery, endRecovery } = useAuth();
@@ -46,6 +47,7 @@ function SignedIn() {
           <Route path="/history" element={<History ledger={ledger} />} />
           <Route path="/settings" element={<Settings ledger={ledger} />} />
           <Route path="/privacy" element={<Privacy />} />
+          {['/piano', '/piano/repertoire', '/piano/skills', '/piano/metronome'].map((p) => <Route key={p} path={p} element={<Piano ledger={ledger} />} />)}
           <Route path="/math" element={<MentalMath ledger={ledger} />} />
           <Route path="/maps" element={<MapQuiz ledger={ledger} />} />
           {['/sport', '/sport/plan', '/sport/history', '/sport/exercises'].map((p) => <Route key={p} path={p} element={<Sport ledger={ledger} />} />)}

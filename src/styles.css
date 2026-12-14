@@ -308,3 +308,17 @@ h2.day-title { font-size: 28px; font-weight: 500; margin: 0 0 14px; }
 .country { cursor: pointer; transition: fill .15s ease; }
 .prompt { font-size: 22px; }
 .map-prompt { flex-wrap: wrap; }
+
+/* Piano */
+.grade-row { margin-top: 8px; }
+.small-chips { gap: 6px; margin-top: 6px; }
+a.badge { text-decoration: none; }
+.spark { display: flex; align-items: flex-end; gap: 3px; height: 22px; margin-top: 4px; }
+.spark i { width: 6px; background: var(--accent-soft); border-radius: 2px; display: block; }
+.metronome { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.bpm { font-size: 56px; text-align: center; }
+.beats { display: flex; justify-content: center; gap: 12px; }
+.beats span { width: 18px; height: 18px; border-radius: 50%; background: #E7E3DA; transition: background .05s; }
+.beats span.on { background: var(--accent-soft); } .beats span.on.accent { background: var(--accent); }
+label.inline { flex-direction: row; align-items: center; gap: 8px; }
+input[type=range] { width: 100%; min-height: 0; accent-color: var(--accent); padding: 0; border: 0; background: transparent; }

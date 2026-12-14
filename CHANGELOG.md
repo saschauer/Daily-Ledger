@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14 (night, v1.5 Piano)
+- Piano area: Practice (log minutes and focus, FSRS reviews of repertoire pieces with Again/Hard/Good/Easy), Repertoire (Henle / ABRSM / RCM levels saved only with a source link, else "not checked"; IMSLP link or search), Skills (own 1–5 self-assessment with history; ABRSM linked, not copied), Metronome (Web Audio, accent, tap tempo).
+- `ts-fsrs` added for spaced repetition (shared with vocabulary).
+- Migration `20261214235000_piano.sql` (database refuses a level without its source).
+
 ## 2026-12-14 (night, v1.4 Trainers)
 - Mental math: timed rounds (fractions, ×, ÷, percent, sequences, squares), equivalent answers accepted, solution + hint on mistakes, best score per setting. Generators checked by 2,000-round unit tests.
 - Map quiz (Europe, 45 countries): click / type name / type capital, Seterra colours, small countries as circles, round history and most-missed countries.
