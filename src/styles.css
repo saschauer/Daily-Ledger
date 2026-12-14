@@ -273,3 +273,27 @@ h2.day-title { font-size: 28px; font-weight: 500; margin: 0 0 14px; }
 .prose .card { display: flex; flex-direction: column; gap: 8px; }
 .prose p, .prose ul { margin: 0; } .prose li { margin-bottom: 6px; }
 @media (max-width: 640px) { .danger-zone { flex-wrap: wrap; } }
+
+/* Sport */
+.tabs { display: flex; gap: 4px; background: var(--sand); padding: 4px; border-radius: 10px; flex-wrap: wrap; }
+.tab { padding: 8px 14px; border-radius: 8px; text-decoration: none; color: var(--ink); font-weight: 500; min-height: 36px; display: inline-flex; align-items: center; }
+.tab.on { background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.ex-card { display: flex; flex-direction: column; gap: 10px; }
+.ex-card.done { border-color: var(--accent); }
+.ex-name { margin: 0; font-size: 18px; }
+.set-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.set-pill { display: inline-flex; align-items: center; gap: 6px; background: #E3EDE8; color: var(--accent); border-radius: 999px; padding: 4px 6px 4px 12px; font-size: 14px; font-weight: 500; }
+.set-pill button { border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 16px; width: 26px; height: 26px; border-radius: 50%; }
+.set-pill button:hover { background: rgba(31,77,63,.12); }
+.set-entry { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.set-entry label { width: 96px; }
+.steps { margin: 0; padding-left: 20px; color: #3A3732; display: flex; flex-direction: column; gap: 6px; }
+.pick-row { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid #F0EDE6; padding: 10px 2px; cursor: pointer; }
+.pick-row:hover { background: var(--surface-2); }
+.vol-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; }
+.vol { border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; font-size: 13px; background: #F1EEE7; }
+.vol.good { background: #E3EDE8; color: var(--accent); } .vol.low { background: #F6EBDD; color: #7A3E12; } .vol.none { color: #8A847A; }
+.plan-day { font-size: 20px; margin: 0; }
+.plan-item { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; padding: 8px 0; border-top: 1px solid #F0EDE6; }
+.plan-item > .strong { flex: 1 1 200px; align-self: center; }
+.plan-item label { width: 84px; }

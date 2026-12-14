@@ -115,6 +115,11 @@ export default function Settings({ ledger }: { ledger: Ledger }) {
               </select>
             </label>
             <label>Minimum version (optional)<input value={draft.minimum ?? ''} maxLength={200} placeholder="e.g. 15 minutes" onChange={(e) => setDraft({ ...draft, minimum: e.target.value })} /></label>
+            <label>Ticks itself when you log in (optional)
+              <select value={draft.area ?? ''} onChange={(e) => setDraft({ ...draft, area: (e.target.value || null) as api.Area | null })}>
+                <option value="">— nothing, tick by hand —</option><option value="sport">Sport</option><option value="piano">Piano</option><option value="math">Mental math</option><option value="maps">Map quiz</option><option value="italian">Italian</option>
+              </select>
+            </label>
           </div>
           <div className="chips" role="group" aria-label="Days">
             {DAYS.map((d, i) => {

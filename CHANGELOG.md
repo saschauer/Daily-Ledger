@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 (night, v1.3 Sport)
+- Sport area: Today (pick place, plan for today, log sets, treadmill), Plan (weekly plan builder with plan check: sets and days per muscle), History (sets per muscle last 7 days, best sets, sessions), Exercises (887 from free-exercise-db, filters, steps, flagged items).
+- Progression hint from ACSM 2009 (+2–10 % when 1–2 reps above target on every set).
+- Tasks can be linked to an area; logging sport ticks the Sport task automatically.
+- Migration `20261214220000_sport.sql`; `tools/exercises/build.mjs` with pinned commit and flag list.
+
 ## 2026-12-14 (night, v1.2)
 - Admin page (scope a): accounts with block/unblock/delete, starter list for new accounts, machine and gym catalogue with sources.
 - Training places in Settings (home / gym / bodyweight) built from the catalogue; Bodycraft Elite added as a "not checked" catalogue row.

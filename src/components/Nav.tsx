@@ -3,12 +3,12 @@ import { Link, useLocation } from 'react-router-dom';
 
 const MENU: { group: string; items: [string, string, boolean][] }[] = [
   { group: 'Daily', items: [['/', 'Today', true], ['/history', 'History', true], ['/analytics', 'Analytics', false]] },
-  { group: 'Training', items: [['/sport', 'Sport', false], ['/piano', 'Piano', false], ['/math', 'Mental math', false], ['/maps', 'Map quiz', false]] },
+  { group: 'Training', items: [['/sport', 'Sport', true], ['/piano', 'Piano', false], ['/math', 'Mental math', false], ['/maps', 'Map quiz', false]] },
   { group: 'Language', items: [['/library', 'Italian library', false], ['/vocab', 'Vocabulary', false]] },
   { group: 'System', items: [['/settings', 'Settings', true], ['/sources', 'Sources', false]] },
 ];
 
-const EXTRA: Record<string, string> = { '/admin': 'Admin', '/privacy': 'Privacy' };
+const EXTRA: Record<string, string> = { '/admin': 'Admin', '/privacy': 'Privacy', '/sport/plan': 'Sport › Plan', '/sport/history': 'Sport › History', '/sport/exercises': 'Sport › Exercises' };
 const TITLES: Record<string, string> = Object.fromEntries(MENU.flatMap((g) => g.items.map(([p, n]) => [p, n])));
 
 /** Header with burger menu, breadcrumb and the all-core streak. */

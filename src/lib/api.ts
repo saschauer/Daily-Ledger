@@ -2,6 +2,7 @@ import { supabase } from './supabase';
 import type { DayKey } from './day';
 
 export type Tier = 'core' | 'rotation' | 'optional';
+export type Area = 'sport' | 'piano' | 'math' | 'maps' | 'italian';
 
 export interface Task {
   id: string;
@@ -12,6 +13,7 @@ export interface Task {
   minimum: string | null;
   position: number;
   archived: boolean;
+  area?: Area | null;
 }
 
 export interface Settings {
@@ -44,7 +46,7 @@ export async function saveSettings(patch: Partial<Settings>) {
 
 export async function loadTasks(): Promise<Task[]> {
   const { data, error } = await db().from('tasks')
-    .select('id, name, url, tier, weekdays, minimum, position, archived')
+    .select('id, name, url, tier, weekdays, minimum, position, archived, area')
     .eq('archived', false).order('position');
   fail(error);
   return data as Task[];
@@ -177,4 +179,44 @@ export async function accountAction(action: 'delete_self' | 'ban' | 'unban' | 'd
     throw new Error(msg);
   }
   return data;
+}
+
+// ---------- sport ----------
+export interface PlanItem { ex: string; sets: number; min: number; max: number }
+export interface PlanDay { weekday: number; title: string; items: PlanItem[] }
+export interface Workout { id: string; day: DayKey; place_id: string | null; note: string | null; cardio_minutes: number | null; cardio_km: number | null; cardio_kmh: number | null; cardio_incline: number | null }
+export interface WorkoutSet { id: string; workout_id: string; exercise: string; set_no: number; reps: number; kg: number | null; created_at: string }
+
+export async function loadPlan(): Promise<PlanDay[]> {
+  const { data, error } = await db().from('plan_days').select('weekday, title, items').order('weekday');
+  fail(error);
+  return data as PlanDay[];
+}
+export async function savePlanDay(d: PlanDay) {
+  const { error } = await db().from('plan_days').upsert(d, { onConflict: 'user_id,weekday' });
+  fail(error);
+}
+export async function loadWorkouts(since: DayKey): Promise<{ workouts: Workout[]; sets: WorkoutSet[] }> {
+  const w = await db().from('workouts').select('id, day, place_id, note, cardio_minutes, cardio_km, cardio_kmh, cardio_incline').gte('day', since).order('day');
+  fail(w.error);
+  const ids = (w.data ?? []).map((x) => x.id);
+  if (!ids.length) return { workouts: [], sets: [] };
+  const s = await db().from('workout_sets').select('id, workout_id, exercise, set_no, reps, kg, created_at').in('workout_id', ids).order('created_at');
+  fail(s.error);
+  return { workouts: w.data as Workout[], sets: s.data as WorkoutSet[] };
+}
+export async function saveWorkout(w: Partial<Workout>): Promise<Workout> {
+  const q = w.id ? db().from('workouts').update(w).eq('id', w.id) : db().from('workouts').insert(w);
+  const { data, error } = await q.select('id, day, place_id, note, cardio_minutes, cardio_km, cardio_kmh, cardio_incline').single();
+  fail(error);
+  return data as Workout;
+}
+export async function addSet(s: Omit<WorkoutSet, 'id' | 'created_at'>): Promise<WorkoutSet> {
+  const { data, error } = await db().from('workout_sets').insert(s).select('id, workout_id, exercise, set_no, reps, kg, created_at').single();
+  fail(error);
+  return data as WorkoutSet;
+}
+export async function deleteSet(id: string) {
+  const { error } = await db().from('workout_sets').delete().eq('id', id);
+  fail(error);
 }
