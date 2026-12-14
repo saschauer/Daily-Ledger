@@ -6,3 +6,4 @@ supabase/.temp/
 .DS_Store
 tools/map/europe.json
 !.env.example
+*.tsbuildinfo

@@ -6,7 +6,7 @@ Read this file first in every session. Then read `docs/decisions.md` and `docs/r
 
 A personal website for Stefan Aschauer (GitHub: `saschauer`) that lists the things he wants to do every day, tracks them, and contains its own trainers. Areas: daily ledger with streaks, sport (training plan + logging), piano (repertoire, reviews, exam-style self-assessment), Italian (graded public-domain library, reader, vocabulary), mental math, map quiz, analytics.
 
-Status: **design phase + app shell.** The design canvas lives in `design/canvas/` (exported) and on claude.ai (link in `design/README.md`). The app is an empty shell (routes + deploy) at https://ledger.saschauer.com; features are built only after the design is agreed.
+Status: **design phase + app shell.** The design canvas lives in `design/canvas/` (exported) and on claude.ai (link in `design/README.md`). Version one (login, Today, History, Settings, streaks, phone install) is on branch `v1-ledger`; other areas are placeholders. Features are built only after the design is agreed.
 
 ## How to work with Stefan
 
@@ -36,4 +36,5 @@ Vite + React + TypeScript, hosted on GitHub Pages under Stefan's own domain; Sup
 - `docs/` — vision, architecture, data sources, integrity rules, decisions, roadmap, open questions
 - `design/canvas/` — exported design artboards (`.dc.html`, need the claude.ai Design runtime to render)
 - `tools/map/` — script that builds map-quiz data from Natural Earth
-- `supabase/migrations/` — database schema (added once the schema is agreed)
+- `supabase/migrations/` — database schema with Row Level Security
+- `src/lib/` — Supabase client, data access, day/streak logic (tested: `npm test`)

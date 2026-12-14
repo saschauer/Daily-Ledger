@@ -13,7 +13,7 @@
 <style>
 body{margin:0;background:#F5F3EE}
 a{color:#1F4D3F}a:hover{color:#123329}
-button{font-family:inherit}.tip{position:relative;cursor:help}.tip:hover::after{content:attr(data-tip);position:absolute;right:0;top:130%;z-index:20;width:240px;background:#1F2421;color:#F5F3EE;font-size:12px;font-weight:400;line-height:1.4;padding:8px 10px;border-radius:8px;text-transform:none;letter-spacing:0}
+button{font-family:inherit}.hcell{transition:transform .12s ease}.hcell:hover,.hcell:focus-visible{transform:scale(1.45);outline:none}.tip{position:relative;cursor:help}.tip:hover::after{content:attr(data-tip);position:absolute;right:0;top:130%;z-index:20;width:240px;background:#1F2421;color:#F5F3EE;font-size:12px;font-weight:400;line-height:1.4;padding:8px 10px;border-radius:8px;text-transform:none;letter-spacing:0}
 </style>
 </helmet>
 <div style="min-height: 100vh; background: #F5F3EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
@@ -59,10 +59,11 @@ button{font-family:inherit}.tip{position:relative;cursor:help}.tip:hover::after{
       <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A52; margin-bottom: 10px">Last 16 weeks · core</div>
       <div style="display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(7, 11px); gap: 3px">
         <sc-for list="{{heat}}" as="c" hint-placeholder-count="112">
-          <div style="border-radius: 2px; background: {{c.bg}}"></div>
+          <button class="hcell" aria-label="{{c.label}}" onMouseEnter="{{c.hover}}" onFocus="{{c.hover}}" onClick="{{c.hover}}" style="padding: 0; border: {{c.ring}}; border-radius: 2px; background: {{c.bg}}; opacity: {{c.op}}; cursor: pointer"></button>
         </sc-for>
       </div>
-      <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5E5A52; margin-top: 10px">
+      <div style="font-size: 13px; margin-top: 10px; min-height: 18px; font-variant-numeric: tabular-nums">{{heatInfo}}</div>
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5E5A52; margin-top: 4px">
         <span>Best: 23 days</span><span>Rest day: 1/week</span>
       </div>
     </section></sc-if>
@@ -190,7 +191,7 @@ button{font-family:inherit}.tip{position:relative;cursor:help}.tip:hover::after{
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1F4D3F","options":["#1F4D3F","#7A3E12","#1E3A5F","#1A1A1A"]},"$preview":{"width":1440,"height":1000}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { edit: false, show: { opened: true, synced: true, heat: true, train: true, smart: true }, done: { usaco: false, news: true, piano: false, sport: false } }; }
+  constructor(p) { super(p); this.state = { hv: 105, edit: false, show: { opened: true, synced: true, heat: true, train: true, smart: true }, done: { usaco: false, news: true, piano: false, sport: false } }; }
   renderVals() {
     const accent = this.props.accent ?? '#1F4D3F';
     const done = this.state.done;
@@ -211,9 +212,20 @@ class Component extends DCLogic {
     const week = days.map((d, i) => ({ day: d[0], what: d[1], bg: i === 0 ? accent : '#F1EEE7', color: i === 0 ? '#FFFFFF' : '#1A1A1A' }));
     const shades = ['#E7E3DA', '#C8D6CF', '#8FB1A2', '#4F826D', '#1F4D3F'];
     const heat = [];
-    for (let i = 0; i < 112; i++) { const lv = i > 104 ? 4 : ((i * 7 + (i % 5) * 3) % 11) < 3 ? 0 : ((i * 13) % 4) + 1; heat.push({ bg: shades[lv] }); }
+    const DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const start = Date.UTC(2026, 7, 31);
+    const dayText = (i) => { const d = new Date(start + i * 86400000); return DN[i % 7] + ' ' + d.getUTCDate() + ' ' + MN[d.getUTCMonth()]; };
+    const levelOf = (i) => i === 105 ? Math.min(4, doneCount) : ((i * 7 + (i % 5) * 3) % 11) < 3 ? 0 : ((i * 13) % 4) + 1;
+    for (let i = 0; i < 112; i++) {
+      const fut = i > 105;
+      const lv = fut ? 0 : levelOf(i);
+      const label = fut ? dayText(i) + ' · upcoming' : dayText(i) + ' · ' + lv + ' of 4 core tasks' + (i === 105 ? ' (today)' : '');
+      heat.push({ bg: shades[lv], op: fut ? '0.35' : '1', label, ring: this.state.hv === i ? '1.5px solid #1A1A1A' : '0', hover: () => this.setState({ hv: i }) });
+    }
+    const heatInfo = heat[this.state.hv].label;
     return {
-      accent, core, doneCount, pct: (doneCount / 4 * 100) + '%', week, heat,
+      accent, core, doneCount, pct: (doneCount / 4 * 100) + '%', week, heat, heatInfo,
       w: this.state.show,
       edit: this.state.edit, editStr: this.state.edit ? 'true' : 'false', editLabel: this.state.edit ? 'Done customizing' : 'Customize', editBg: this.state.edit ? '#1A1A1A' : '#FFFFFF', editFg: this.state.edit ? '#FFFFFF' : '#1A1A1A',
       toggleEdit: () => this.setState({ edit: !this.state.edit }),
