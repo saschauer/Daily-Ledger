@@ -1,0 +1,6 @@
+:root { color: #1A1A1A; background: #F5F3EE; font-family: Inter, system-ui, sans-serif; }
+body { margin: 0; }
+.top { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 14px 20px; border-bottom: 1px solid #E2DED5; background: #FBFAF7; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.top a { color: #1F4D3F; text-decoration: none; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
