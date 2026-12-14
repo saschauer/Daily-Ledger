@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily Ledger — sources and connections</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F5F3EE}button{font-family:inherit}</style>
+</helmet>
+<div style="min-height: 100vh; background: #F5F3EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<dc-import name="Nav" crumb="Sources" hint-size="100%,73px"></dc-import>
+
+<div style="max-width: 1440px; margin: 0 auto; padding: 26px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+  <section>
+    <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 40px; font-weight: 500; letter-spacing: -0.015em">Sources &amp; connections</h1>
+    <div style="color: #5E5A52">Everything the site reads from, how, and how it is checked. Nothing on the site may show a fact without one of these rows behind it.</div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+    <sc-for list="{{kinds}}" as="k" hint-placeholder-count="4">
+      <button aria-pressed="{{k.sel}}" onClick="{{k.pick}}" style="text-align: left; padding: 14px 16px; border-radius: 12px; border: 2px solid {{k.border}}; background: #FFFFFF; cursor: pointer; color: #1A1A1A">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 600">{{k.name}}</span><span style="font-family: Newsreader, Georgia, serif; font-size: 24px">{{k.count}}</span></div>
+        <div style="font-size: 12px; color: #5E5A52">{{k.desc}}</div>
+      </button>
+    </sc-for>
+  </section>
+
+  <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 6px 18px 12px">
+    <div style="overflow-x: auto">
+      <table style="width: 100%; border-collapse: collapse; min-width: 1000px">
+        <thead><tr style="text-align: left; font-size: 12px; color: #5E5A52">
+          <th style="padding: 12px 6px; font-weight: 500">Source</th><th style="padding: 12px 6px; font-weight: 500">Type</th><th style="padding: 12px 6px; font-weight: 500">What the site gets</th><th style="padding: 12px 6px; font-weight: 500">How</th><th style="padding: 12px 6px; font-weight: 500">How it is checked</th><th style="padding: 12px 6px; font-weight: 500">License / terms</th>
+        </tr></thead>
+        <tbody>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+            <tr style="border-top: 1px solid #F0EDE6">
+              <td style="padding: 10px 6px; font-weight: 600">{{r.name}}</td>
+              <td style="padding: 10px 6px"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: {{r.bg}}; color: {{r.fg}}; white-space: nowrap">{{r.kind}}</span></td>
+              <td style="padding: 10px 6px">{{r.gets}}</td>
+              <td style="padding: 10px 6px; color: #3A3732">{{r.how}}</td>
+              <td style="padding: 10px 6px; color: #3A3732">{{r.check}}</td>
+              <td style="padding: 10px 6px; color: #5E5A52">{{r.lic}}</td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { k: 'All' }; }
+  renderVals() {
+    const K = { Synced: ['#1F4D3F', '#FFFFFF'], 'Built in': ['#C8D6CF', '#1A1A1A'], Reference: ['#E8E1F0', '#1A1A1A'], 'Link only': ['#F1EEE7', '#1A1A1A'] };
+    const R = (name, kind, gets, how, check, lic) => ({ name, kind, gets, how, check, lic, bg: K[kind][0], fg: K[kind][1] });
+    const all = [
+      R('Calendar (iCal feed)', 'Synced', 'Busy days, events tagged #busy', 'Private iCal URL, read hourly', 'Events shown with their calendar name', 'Your own data'),
+      R('Codeforces', 'Synced', 'Contests, solved problems, rating', 'Official public API', 'Matched by handle; raw response stored', 'Codeforces API terms'),
+      R('LeetCode', 'Synced', 'Solved problems per day', 'Unofficial GraphQL endpoint', 'Can break without notice; shown as "last synced"', 'Unofficial, personal use'),
+      R('Duolingo', 'Synced', 'Spanish streak and XP', 'Unofficial public profile endpoint', 'Can break without notice', 'Unofficial, personal use'),
+      R('Sport log', 'Built in', 'Sessions, sets, records', 'You log it', '—', 'Your data'),
+      R('Piano log', 'Built in', 'Practice, reviews, ratings', 'You log it', '—', 'Your data'),
+      R('Mental math & map quiz', 'Built in', 'Every answer and its time', 'Recorded by the trainers', '—', 'Your data'),
+      R('Natural Earth (world-atlas)', 'Reference', 'Country shapes for the map quiz', 'Bundled file, version 4.1.0', 'Version pinned in the repo', 'Public domain'),
+      R('mledoze/countries', 'Reference', 'Country names, capitals, regions', 'Bundled file', 'Version pinned; differences flagged on update', 'ODbL'),
+      R('Wikisource / Liber Liber / Project Gutenberg', 'Reference', 'Italian texts for the library', 'Downloaded by a script, never typed', 'Stored text must match the source byte for byte (SHA-256)', 'Public domain or free license'),
+      R('Wiktionary', 'Reference', 'Word definitions', 'API at lookup time, cached', 'Link to the entry saved with each word', 'CC BY-SA'),
+      R('DeepL API', 'Reference', 'Translations of words and sentences', 'API call from the server', 'Marked as machine translation', '500 000 chars/month free'),
+      R('IMSLP', 'Reference', 'Composer, key, year of pieces', 'MediaWiki API lookup', 'Link to the work page saved', 'Metadata; scores have their own licenses'),
+      R('Henle, ABRSM, RCM', 'Reference', 'Difficulty levels and exam listings', 'Entered by you with a link or page number', 'No source, no grade: shown as "not checked"', 'Copyrighted; only the facts are stored'),
+      R('Training science', 'Reference', 'Rules in the plan check', 'Written into the plan rules with citations', 'Each rule shows its paper on hover', 'Cited, not copied'),
+      R('USACO Guide', 'Link only', 'Nothing; opens the site', 'Link, visit logged', 'You mark it done', '—'),
+      R('FT FirstFT · Economist · Der Standard · Morning Brew', 'Link only', 'Nothing; opens the briefing', 'Link, visit logged', 'You mark it done', 'Your subscriptions'),
+      R('Britannica · Il Post', 'Link only', 'Nothing; opens the article', 'Link, visit logged', '—', 'Copyrighted; not copied')
+    ];
+    const kinds = ['All', 'Synced', 'Built in', 'Reference', 'Link only'].map((k) => {
+      const n = k === 'All' ? all.length : all.filter((r) => r.kind === k).length;
+      const desc = { All: 'Every source', Synced: 'Data flows in automatically', 'Built in': 'Created on the site', Reference: 'Fixed data, checked against its source', 'Link only': 'Opened from here, nothing comes back' }[k];
+      const on = this.state.k === k;
+      return { name: k, count: n, desc, sel: on ? 'true' : 'false', border: on ? '#1F4D3F' : '#E2DED5', pick: () => this.setState({ k }) };
+    });
+    const rows = this.state.k === 'All' ? all : all.filter((r) => r.kind === this.state.k);
+    return { kinds, rows };
+  }
+}
+</script>
+</body>
+</html>

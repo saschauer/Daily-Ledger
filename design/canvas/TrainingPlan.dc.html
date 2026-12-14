@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily Ledger — training plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F5F3EE}button,select{font-family:inherit}.tip{position:relative;border-bottom:1px dotted #8A847A;cursor:help}.tip:hover::after{content:attr(data-tip);position:absolute;left:0;top:130%;z-index:20;width:260px;background:#1F2421;color:#F5F3EE;font-size:12px;font-weight:400;line-height:1.4;padding:8px 10px;border-radius:8px}</style>
+</helmet>
+<div style="min-height: 100vh; background: #F5F3EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<dc-import name="Nav" crumb="Sport" sub="Training plan" hint-size="100%,73px"></dc-import>
+
+<div style="max-width: 1440px; margin: 0 auto; padding: 26px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+  <section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+    <div>
+      <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 40px; font-weight: 500; letter-spacing: -0.015em">Training plan</h1>
+      <div style="color: #5E5A52">Built from movement patterns, so every session works at home, in the gym or with no equipment · saved automatically, every change kept in history</div>
+    </div>
+    <a href="Sport.dc.html" style="padding: 12px 18px; border-radius: 8px; border: 1px solid #D6D1C6; background: #FFFFFF; color: #1A1A1A; text-decoration: none">Back to sport</a>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+    <sc-for list="{{templates}}" as="t" hint-placeholder-count="3">
+      <button aria-pressed="{{t.sel}}" onClick="{{t.pick}}" style="text-align: left; padding: 16px; border-radius: 12px; border: 2px solid {{t.border}}; background: #FFFFFF; cursor: pointer; color: #1A1A1A; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">{{t.name}}</span>
+        <span style="font-size: 13px; color: #3A3732">{{t.desc}}</span>
+        <span style="font-size: 12px; color: #5E5A52">{{t.fit}}</span>
+      </button>
+    </sc-for>
+  </section>
+
+  <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px">
+      <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Your week</h2>
+      <span style="font-size: 12px; color: #5E5A52">Tap a place to switch; exercises swap to what that place has</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+        <div style="border: 1px solid {{d.border}}; background: {{d.bg}}; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; justify-content: space-between; font-weight: 600"><span>{{d.day}}</span><span style="font-size: 12px; color: #5E5A52; font-weight: 400">{{d.len}}</span></div>
+          <div style="font-size: 13px; font-weight: 500">{{d.session}}</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 4px">
+            <sc-for list="{{d.places}}" as="p" hint-placeholder-count="3">
+              <button onClick="{{p.pick}}" aria-pressed="{{p.sel}}" style="min-height: 32px; padding: 0 8px; border-radius: 999px; font-size: 12px; border: 1px solid {{p.border}}; background: {{p.bg}}; color: {{p.color}}; cursor: pointer">{{p.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 22px">
+    <section style="flex: 999 1 600px; min-width: 0; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+      <h2 style="margin: 0 0 4px; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Exercise library by movement</h2>
+      <div style="font-size: 12px; color: #5E5A52; margin-bottom: 10px">Each session asks for movements; the place decides the exercise. Edit any cell to match your machine.</div>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse; min-width: 640px">
+          <thead><tr style="text-align: left; font-size: 12px; color: #5E5A52"><th style="padding: 8px 6px; font-weight: 500">Movement</th><th style="padding: 8px 6px; font-weight: 500">Home cable station</th><th style="padding: 8px 6px; font-weight: 500">Gym</th><th style="padding: 8px 6px; font-weight: 500">No equipment</th></tr></thead>
+          <tbody>
+            <sc-for list="{{lib}}" as="l" hint-placeholder-count="8">
+              <tr style="border-top: 1px solid #F0EDE6"><td style="padding: 9px 6px; font-weight: 600">{{l.m}}</td><td style="padding: 9px 6px">{{l.h}}</td><td style="padding: 9px 6px">{{l.g}}</td><td style="padding: 9px 6px">{{l.b}}</td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 22px">
+      <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+        <h2 style="margin: 0 0 10px; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Plan check</h2>
+        <sc-for list="{{checks}}" as="c" hint-placeholder-count="4">
+          <div style="display: flex; gap: 10px; padding: 9px 0; border-top: 1px solid #F0EDE6">
+            <span style="flex: 0 0 22px; height: 22px; border-radius: 50%; background: {{c.bg}}; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{c.mark}}</span>
+            <div><div style="font-weight: 500"><span class="tip" data-tip="{{c.src}}">{{c.rule}}</span></div><div style="font-size: 12px; color: #5E5A52">{{c.state}}</div></div>
+          </div>
+        </sc-for>
+        <div style="font-size: 12px; color: #5E5A52; margin-top: 8px">Hover a rule to see its source.</div>
+      </section>
+      <section style="background: #1F2421; color: #F5F3EE; border-radius: 12px; padding: 18px">
+        <h2 style="margin: 0 0 8px; font-family: Newsreader, Georgia, serif; font-size: 20px; font-weight: 600">How the plan progresses</h2>
+        <div style="font-size: 13px; color: #D8D3C8">Each exercise has a rep target (for example 8–12). When you beat the top of it by one or two reps, the next session suggests a little more weight. On the cable station that means one plate step.</div>
+      </section>
+    </aside>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { t: 0, place: { Mon: 'Home', Wed: 'Gym', Fri: 'Home' } }; }
+  renderVals() {
+    const G = '#1F4D3F';
+    const T = [
+      { name: 'Full body · 3 days', desc: 'Every major muscle group three times a week, about 45 minutes each', fit: 'Fits weeks where the gym is not always possible', days: { Mon: 'Full body A', Wed: 'Full body B', Fri: 'Full body A' } },
+      { name: 'Upper / lower · 4 days', desc: 'Each muscle group twice a week, shorter sessions', fit: 'Needs four free slots per week', days: { Mon: 'Upper A', Tue: 'Lower A', Thu: 'Upper B', Sat: 'Lower B' } },
+      { name: 'Minimum · 2 days', desc: 'Two full-body sessions plus treadmill', fit: 'For exam weeks; still covers each muscle twice', days: { Tue: 'Full body A', Sat: 'Full body B' } }
+    ];
+    const templates = T.map((t, i) => ({ ...t, sel: i === this.state.t ? 'true' : 'false', border: i === this.state.t ? G : '#E2DED5', pick: () => this.setState({ t: i }) }));
+    const cur = T[this.state.t];
+    const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const placeNames = ['Home', 'Gym', 'No equipment'];
+    const days = dayNames.map((d) => {
+      const s = cur.days[d];
+      if (!s) return { day: d, session: d === 'Sun' ? 'Rest' : 'Treadmill or rest (optional)', len: '', places: [], bg: '#FBFAF7', border: '#E2DED5' };
+      const chosen = this.state.place[d] || 'Home';
+      return { day: d, session: s, len: '~45 min', bg: '#FFFFFF', border: '#D6D1C6', places: placeNames.map((p) => ({ label: p, sel: p === chosen ? 'true' : 'false', bg: p === chosen ? G : '#FFFFFF', color: p === chosen ? '#FFFFFF' : '#1A1A1A', border: p === chosen ? G : '#D6D1C6', pick: () => this.setState({ place: { ...this.state.place, [d]: p } }) })) };
+    });
+    const lib = [
+      ['Horizontal push', 'Cable chest press', 'Bench press', 'Push-up'],
+      ['Vertical pull', 'Lat pulldown', 'Lat pulldown / pull-up', 'Inverted row under a table'],
+      ['Horizontal pull', 'Seated cable row', 'Chest-supported row', 'Inverted row'],
+      ['Vertical push', 'Cable shoulder press', 'Dumbbell shoulder press', 'Pike push-up'],
+      ['Knee-dominant', 'Cable squat', 'Leg press / squat', 'Bulgarian split squat'],
+      ['Hip hinge', 'Cable pull-through', 'Romanian deadlift', 'Single-leg hip thrust'],
+      ['Arms', 'Cable curl + pushdown', 'Cable curl + pushdown', 'Close-grip push-up'],
+      ['Core', 'Cable crunch', 'Cable crunch', 'Plank, side plank']
+    ].map((r) => ({ m: r[0], h: r[1], g: r[2], b: r[3] }));
+    const checks = [
+      { rule: 'Each muscle group at least twice a week', state: 'Yes: 3× for all groups', mark: '✓', bg: G, src: 'Schoenfeld, Ogborn & Krieger 2016, Sports Medicine: training a muscle twice a week beat once a week for growth. ACSM 2026 position stand says the same.' },
+      { rule: 'About 10+ hard sets per muscle group per week', state: 'Legs 9 sets: add one set on Friday', mark: '!', bg: '#B5651D', src: 'ACSM 2026 position stand: ~10 sets per muscle group per week for growth. Schoenfeld et al. 2017 dose-response meta-analysis.' },
+      { rule: 'Progressive overload rule set', state: 'Add load after +1–2 reps over target', mark: '✓', bg: G, src: 'ACSM 2009 position stand: raise load 2–10% when you can do 1–2 reps more than the target.' },
+      { rule: 'Plan you can keep', state: 'Works at home on gym-less days', mark: '✓', bg: G, src: 'ACSM 2026: consistency and adherence matter more than program complexity; home and machine training work.' }
+    ];
+    return { templates, days, lib, checks };
+  }
+}
+</script>
+</body>
+</html>

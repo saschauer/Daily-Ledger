@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily Ledger — vocabulary</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F5F3EE}button,input{font-family:inherit}</style>
+</helmet>
+<div style="min-height: 100vh; background: #F5F3EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<dc-import name="Nav" crumb="Vocabulary" hint-size="100%,73px"></dc-import>
+
+<div style="max-width: 1440px; margin: 0 auto; padding: 26px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+  <section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+    <div>
+      <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 40px; font-weight: 500; letter-spacing: -0.015em">Italian vocabulary</h1>
+      <div style="color: #5E5A52">186 words · 12 due today · saved from the reader and the browser extension</div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, auto); gap: 24px; text-align: right">
+      <div><div style="font-size: 12px; color: #5E5A52">Known</div><div style="font-family: Newsreader, Georgia, serif; font-size: 26px">141</div></div>
+      <div><div style="font-size: 12px; color: #5E5A52">Learning</div><div style="font-family: Newsreader, Georgia, serif; font-size: 26px">45</div></div>
+      <div><div style="font-size: 12px; color: #5E5A52">Recall rate</div><div style="font-family: Newsreader, Georgia, serif; font-size: 26px">88%</div></div>
+    </div>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
+    <section style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 26px; display: flex; flex-direction: column; gap: 14px; min-height: 380px">
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5E5A52"><span>Daily refresher</span><span>Card 3 of 12</span></div>
+      <div style="height: 6px; background: #EDE9E0; border-radius: 999px; overflow: hidden"><div style="height: 100%; width: 25%; background: #1F4D3F"></div></div>
+      <div style="font-family: Newsreader, Georgia, serif; font-size: 44px; text-align: center; margin-top: 18px" lang="it">diffidenza</div>
+      <div style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 18px; text-align: center; color: #3A3732" lang="it">«Gli anziani osservano con un misto di curiosità e diffidenza.»</div>
+      <sc-if value="{{shown}}" hint-placeholder-val="{{ false }}">
+        <div style="text-align: center; border-top: 1px solid #F0EDE6; padding-top: 14px">
+          <div style="font-size: 20px; font-weight: 600">distrust, wariness</div>
+          <div style="font-size: 13px; color: #5E5A52">noun, feminine · saved from the reader, 9 Dec</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: auto">
+          <button style="min-height: 48px; border-radius: 8px; border: 1px solid #D6D1C6; background: #FFFFFF; cursor: pointer">Again<br><span style="font-size: 11px; color: #5E5A52">10 min</span></button>
+          <button style="min-height: 48px; border-radius: 8px; border: 1px solid #D6D1C6; background: #FFFFFF; cursor: pointer">Hard<br><span style="font-size: 11px; color: #5E5A52">2 d</span></button>
+          <button style="min-height: 48px; border-radius: 8px; border: none; background: #1F4D3F; color: #FFFFFF; cursor: pointer">Good<br><span style="font-size: 11px; color: #D8E3DD">6 d</span></button>
+          <button style="min-height: 48px; border-radius: 8px; border: 1px solid #D6D1C6; background: #FFFFFF; cursor: pointer">Easy<br><span style="font-size: 11px; color: #5E5A52">14 d</span></button>
+        </div>
+      </sc-if>
+      <sc-if value="{{hidden}}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{reveal}}" style="margin-top: auto; min-height: 48px; border-radius: 8px; border: none; background: #1A1A1A; color: #FFFFFF; font-weight: 600; cursor: pointer">Show meaning</button>
+      </sc-if>
+    </section>
+
+    <section style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px">
+        <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Dictionary</h2>
+        <label style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; color: #5E5A52">Search</span><input placeholder="parola o traduzione" style="height: 40px; width: 220px; border-radius: 8px; border: 1px solid #D6D1C6; padding: 0 10px"></label>
+      </div>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse; min-width: 640px">
+          <thead><tr style="text-align: left; font-size: 12px; color: #5E5A52"><th style="padding: 10px 6px; font-weight: 500">Word</th><th style="padding: 10px 6px; font-weight: 500">Meaning</th><th style="padding: 10px 6px; font-weight: 500">Saved from</th><th style="padding: 10px 6px; font-weight: 500">Status</th><th style="padding: 10px 6px; font-weight: 500">Next</th></tr></thead>
+          <tbody>
+            <sc-for list="{{words}}" as="w" hint-placeholder-count="8">
+              <tr style="border-top: 1px solid #F0EDE6">
+                <td style="padding: 10px 6px"><div style="font-weight: 600" lang="it">{{w.it}}</div><div style="font-size: 12px; color: #5E5A52">{{w.pos}}</div></td>
+                <td style="padding: 10px 6px">{{w.en}}</td>
+                <td style="padding: 10px 6px; color: #5E5A52">{{w.src}}</td>
+                <td style="padding: 10px 6px"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: {{w.bg}}">{{w.status}}</span></td>
+                <td style="padding: 10px 6px; white-space: nowrap">{{w.next}}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { shown: false }; }
+  renderVals() {
+    const W = (it, pos, en, src, status, next) => ({ it, pos, en, src, status, next, bg: status === 'Known' ? '#E6EDE9' : status === 'New' ? '#FCE9C8' : '#F1EEE7' });
+    return {
+      shown: this.state.shown, hidden: !this.state.shown, reveal: () => this.setState({ shown: true }),
+      words: [
+        W('diffidenza', 'noun, f.', 'distrust, wariness', 'Reader · 9 Dec', 'Learning', 'Today'),
+        W('rilevare', 'verb', 'to take over; to notice', 'Reader · 14 Dec', 'New', 'Today'),
+        W('tramandarsi', 'verb', 'to be handed down', 'Reader · 14 Dec', 'New', 'Today'),
+        W('contrattare', 'verb', 'to haggle, bargain', 'Reader · 14 Dec', 'New', 'Today'),
+        W('ormai', 'adverb', 'by now; at this point', 'Extension · ilpost.it', 'Learning', 'Tomorrow'),
+        W('sciopero', 'noun, m.', 'strike (labour)', 'Extension · ansa.it', 'Learning', '17 Dec'),
+        W('banco', 'noun, m.', 'stall; desk; bench', 'Reader · 2 Dec', 'Learning', '18 Dec'),
+        W('infatti', 'adverb', 'indeed; in fact', 'Reader · 20 Nov', 'Known', '9 Jan')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

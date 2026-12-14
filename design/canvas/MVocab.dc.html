@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily Ledger — phone: vocabulary review</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F5F3EE}button{font-family:inherit}</style>
+</helmet>
+<div style="width: 390px; height: 844px; overflow: hidden; background: #F5F3EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; display: flex; flex-direction: column">
+<dc-import name="Nav" crumb="Vocabulary" sub="Review" compact="{{ true }}" hint-size="100%,69px"></dc-import>
+<div style="padding: 14px 16px 0">
+  <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5E5A52"><span>Daily refresher</span><span>{{pos}} of 12</span></div>
+  <div style="height: 6px; background: #E7E3DA; border-radius: 999px; overflow: hidden; margin-top: 6px"><div style="height: 100%; width: {{pct}}; background: #1F4D3F"></div></div>
+</div>
+<div style="flex: 1; margin: 16px; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 16px; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
+  <div style="font-size: 12px; color: #5E5A52; align-self: flex-start">{{card.src}}</div>
+  <div style="font-family: Newsreader, Georgia, serif; font-size: 42px; margin-top: 40px" lang="it">{{card.it}}</div>
+  <div style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 17px; color: #3A3732" lang="it">{{card.ctx}}</div>
+  <sc-if value="{{shown}}" hint-placeholder-val="{{ false }}">
+    <div style="border-top: 1px solid #F0EDE6; padding-top: 14px; width: 100%">
+      <div style="font-size: 20px; font-weight: 600">{{card.en}}</div>
+      <div style="font-size: 13px; color: #5E5A52">{{card.pos}}</div>
+    </div>
+  </sc-if>
+</div>
+<div style="padding: 0 16px 22px">
+  <sc-if value="{{hidden}}" hint-placeholder-val="{{ true }}">
+    <button onClick="{{reveal}}" style="width: 100%; min-height: 54px; border-radius: 12px; border: none; background: #1A1A1A; color: #FFFFFF; font-weight: 600; font-size: 15px; cursor: pointer">Show meaning</button>
+  </sc-if>
+  <sc-if value="{{shown}}" hint-placeholder-val="{{ false }}">
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{rates}}" as="r" hint-placeholder-count="4">
+        <button onClick="{{r.go}}" style="min-height: 58px; border-radius: 10px; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.color}}; cursor: pointer; font-weight: 500">{{r.l}}<br><span style="font-size: 11px; opacity: 0.75">{{r.t}}</span></button>
+      </sc-for>
+    </div>
+  </sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 0, shown: false }; }
+  renderVals() {
+    const cards = [
+      { it: 'sciopero', ctx: '«…annunciato uno sciopero dei trasporti per venerdì.»', en: 'strike (work stoppage)', pos: 'noun, m.', src: 'Saved with the extension · ansa.it' },
+      { it: 'rilevare', ctx: '«…altri sono stati rilevati da giovani…»', en: 'to take over (a business); to notice', pos: 'verb', src: 'Saved in the reader' },
+      { it: 'ormai', ctx: '«Ormai è troppo tardi per cambiare idea.»', en: 'by now; at this point', pos: 'adverb', src: 'Saved with the extension · ilpost.it' }
+    ];
+    const card = cards[this.state.i % cards.length];
+    const rates = [['Again', '10 min'], ['Hard', '2 d'], ['Good', '6 d'], ['Easy', '14 d']].map((r) => ({ l: r[0], t: r[1], bg: r[0] === 'Good' ? '#1F4D3F' : '#FFFFFF', color: r[0] === 'Good' ? '#FFFFFF' : '#1A1A1A', border: r[0] === 'Good' ? '#1F4D3F' : '#D6D1C6', go: () => this.setState({ i: this.state.i + 1, shown: false }) }));
+    return {
+      card, rates, shown: this.state.shown, hidden: !this.state.shown, pos: this.state.i + 4, pct: ((this.state.i + 4) / 12 * 100) + '%',
+      reveal: () => this.setState({ shown: true }), next: () => this.setState({ i: this.state.i + 1, shown: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

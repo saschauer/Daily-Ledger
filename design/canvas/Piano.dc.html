@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily Ledger — piano</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F5F3EE}button{font-family:inherit}</style>
+</helmet>
+<div style="min-height: 100vh; background: #F5F3EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<dc-import name="Nav" crumb="Piano" hint-size="100%,73px"></dc-import>
+
+<div style="max-width: 1440px; margin: 0 auto; padding: 26px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+
+  <section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+    <div>
+      <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 40px; font-weight: 500; letter-spacing: -0.015em">Piano</h1>
+      <div style="color: #5E5A52">Target: ABRSM Grade 6 standard · 3 pieces due · 2 h 10 min this week</div>
+    </div>
+    <nav aria-label="Piano sections" style="display: flex; gap: 4px; flex-wrap: wrap; background: #EDE9E0; padding: 4px; border-radius: 10px">
+      <a href="Piano.dc.html" style="padding: 10px 14px; border-radius: 7px; background: #FFFFFF; font-weight: 600; color: #1A1A1A; text-decoration: none">Overview</a>
+      <a href="PianoRepertoire.dc.html" style="padding: 10px 14px; border-radius: 7px; color: #1A1A1A; text-decoration: none">Repertoire &amp; wishlist</a>
+      <a href="#technique" style="padding: 10px 14px; border-radius: 7px; color: #1A1A1A; text-decoration: none">Technique</a>
+      <a href="#reading" style="padding: 10px 14px; border-radius: 7px; color: #1A1A1A; text-decoration: none">Sight-reading</a>
+    </nav>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 22px">
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+
+      <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px">
+          <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Review today</h2>
+          <div style="font-size: 12px; color: #5E5A52">How well did it hold up? The next date is scheduled from your answer.</div>
+        </div>
+        <sc-for list="{{due}}" as="p" hint-placeholder-count="3">
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #F0EDE6">
+            <div style="flex: 1 1 260px">
+              <div style="font-weight: 600">{{p.title}}</div>
+              <div style="font-size: 13px; color: #5E5A52">{{p.composer}} · {{p.grade}} · last played {{p.last}}</div>
+            </div>
+            <div style="display: flex; gap: 6px">
+              <sc-for list="{{p.rates}}" as="r" hint-placeholder-count="4">
+                <button onClick="{{r.pick}}" style="padding: 8px 10px; min-height: 40px; border-radius: 8px; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.color}}; cursor: pointer; font-size: 13px">{{r.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px">
+          <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Self-assessment by exam criteria</h2>
+          <span style="font-size: 12px; color: #5E5A52">ABRSM marking criteria for pieces · your ratings, latest run-through</span>
+        </div>
+        <div style="overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse; min-width: 620px">
+            <thead><tr style="text-align: left; font-size: 12px; color: #5E5A52">
+              <th style="padding: 8px 6px; font-weight: 500; width: 34%">Criterion · what it covers</th>
+              <th style="padding: 8px 6px; font-weight: 500">Nocturne op. 27/1</th>
+              <th style="padding: 8px 6px; font-weight: 500">Prelude BWV 999</th>
+              <th style="padding: 8px 6px; font-weight: 500">Erster Verlust</th>
+            </tr></thead>
+            <tbody>
+              <sc-for list="{{criteria}}" as="c" hint-placeholder-count="5">
+                <tr style="border-top: 1px solid #F0EDE6">
+                  <td style="padding: 10px 6px"><div style="font-weight: 600">{{c.name}}</div><div style="font-size: 12px; color: #5E5A52">{{c.desc}}</div></td>
+                  <sc-for list="{{c.cells}}" as="x" hint-placeholder-count="3">
+                    <td style="padding: 10px 6px"><span style="display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 6px; background: {{x.bg}}; color: {{x.color}}">{{x.v}}</span></td>
+                  </sc-for>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size: 12px; color: #5E5A52; margin-top: 10px">Pedalling is judged inside Tone and Shape, as ABRSM does. Ratings use ABRSM's bands: Distinction, Merit, Pass, Below pass.</div>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px">
+          <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Your repertoire across the eras</h2>
+          <div style="display: flex; gap: 14px; font-size: 12px; color: #5E5A52">
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #1F4D3F"></span>Can play</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid #B5651D; box-sizing: border-box"></span>Wishlist</span>
+          </div>
+        </div>
+        <div style="position: relative; height: 150px">
+          <div style="position: absolute; left: 0; right: 0; top: 0; display: grid; grid-template-columns: 100fr 70fr 80fr 125fr; gap: 2px; font-size: 12px; font-weight: 600">
+            <div style="background: #EFE8DA; padding: 6px 8px; border-radius: 6px 0 0 6px">Baroque · 1650–1750</div>
+            <div style="background: #E6EDE9; padding: 6px 8px">Classical · –1820</div>
+            <div style="background: #EFE8DA; padding: 6px 8px">Romantic · –1900</div>
+            <div style="background: #E6EDE9; padding: 6px 8px; border-radius: 0 6px 6px 0">20th &amp; 21st century</div>
+          </div>
+          <div style="position: absolute; left: 0; right: 0; top: 92px; height: 2px; background: #D6D1C6"></div>
+          <sc-for list="{{dots}}" as="d" hint-placeholder-count="7">
+            <div style="position: absolute; left: {{d.left}}; top: {{d.top}}; transform: translateX(-50%); display: flex; flex-direction: {{d.dir}}; align-items: center; gap: 4px; width: 110px">
+              <div style="width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; background: {{d.fill}}; border: 2px solid {{d.stroke}}"></div>
+              <div style="height: 28px; font-size: 11px; text-align: center; color: #3A3732; line-height: 1.25">{{d.label}}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size: 12px; color: #5E5A52; margin-top: 8px">Eras follow the RCM syllabus repertoire lists. Composition years come from IMSLP work pages.</div>
+      </section>
+    </div>
+
+    <aside style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 22px">
+
+      <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+        <h2 style="margin: 0 0 4px; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Grade 6 readiness</h2>
+        <div style="font-size: 12px; color: #5E5A52; margin-bottom: 12px">ABRSM exam components and their marks (150 total; Pass 100, Merit 120, Distinction 130)</div>
+        <sc-for list="{{components}}" as="c" hint-placeholder-count="6">
+          <div style="padding: 8px 0; border-top: 1px solid #F0EDE6">
+            <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 500">{{c.name}}</span><span style="color: #5E5A52">{{c.marks}} marks · {{c.state}}</span></div>
+            <div style="height: 6px; background: #EDE9E0; border-radius: 999px; margin-top: 6px; overflow: hidden"><div style="height: 100%; width: {{c.w}}; background: {{c.c}}; border-radius: 999px"></div></div>
+          </div>
+        </sc-for>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+        <h2 style="margin: 0 0 10px; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Your level in three systems</h2>
+        <sc-for list="{{systems}}" as="s" hint-placeholder-count="3">
+          <div style="padding: 9px 0; border-top: 1px solid #F0EDE6">
+            <div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 500">{{s.name}}</span><span style="font-weight: 600">{{s.val}}</span></div>
+            <div style="font-size: 12px; color: #5E5A52">{{s.basis}}</div>
+          </div>
+        </sc-for>
+      </section>
+
+      <section style="background: #1F2421; color: #F5F3EE; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Now studying</h2>
+          <span style="font-size: 12px; color: #C9C4B8">Metronome log</span>
+        </div>
+        <div>
+          <div style="font-weight: 600">Nocturne in C♯ minor, op. 27 no. 1</div>
+          <div style="font-size: 13px; color: #C9C4B8">♩ = 52 now · goal 66 · 11 sessions</div>
+          <div style="height: 8px; background: #3A413C; border-radius: 999px; margin-top: 8px; overflow: hidden"><div style="height: 100%; width: 79%; background: #F5F3EE; border-radius: 999px"></div></div>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <button aria-label="Slower by 2" style="flex: 1; min-height: 44px; border-radius: 8px; border: 1px solid #4A524C; background: transparent; color: #F5F3EE; cursor: pointer">− 2</button>
+          <button style="flex: 2; min-height: 44px; border-radius: 8px; border: none; background: #F5F3EE; color: #1F2421; font-weight: 600; cursor: pointer">Start metronome</button>
+          <button aria-label="Faster by 2" style="flex: 1; min-height: 44px; border-radius: 8px; border: 1px solid #4A524C; background: transparent; color: #F5F3EE; cursor: pointer">+ 2</button>
+        </div>
+      </section>
+
+      <section id="technique" style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px">
+          <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Scales &amp; arpeggios</h2>
+          <span style="font-size: 12px; color: #5E5A52">All 24 keys</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px">
+          <sc-for list="{{keys}}" as="k" hint-placeholder-count="24">
+            <div style="text-align: center; padding: 7px 0; border-radius: 6px; font-size: 12px; font-weight: 500; background: {{k.bg}}; color: {{k.color}}">{{k.name}}</div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 12px; font-size: 11px; color: #5E5A52; margin-top: 10px"><span>Dark: hands together at grade speed</span><span>Light: hands separate</span></div>
+      </section>
+
+      <section id="reading" style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+        <h2 style="margin: 0 0 10px; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Sight-reading</h2>
+        <svg role="img" aria-label="Generated exercise preview on a grand staff" width="100%" height="70" viewBox="0 0 300 70" preserveAspectRatio="none" style="display: block">
+          <g stroke="#B8B2A6" stroke-width="1"><line x1="0" y1="6" x2="300" y2="6"></line><line x1="0" y1="12" x2="300" y2="12"></line><line x1="0" y1="18" x2="300" y2="18"></line><line x1="0" y1="24" x2="300" y2="24"></line><line x1="0" y1="30" x2="300" y2="30"></line><line x1="0" y1="42" x2="300" y2="42"></line><line x1="0" y1="48" x2="300" y2="48"></line><line x1="0" y1="54" x2="300" y2="54"></line><line x1="0" y1="60" x2="300" y2="60"></line><line x1="0" y1="66" x2="300" y2="66"></line></g>
+          <g fill="#1A1A1A"><ellipse cx="40" cy="21" rx="4" ry="3"></ellipse><ellipse cx="90" cy="15" rx="4" ry="3"></ellipse><ellipse cx="140" cy="18" rx="4" ry="3"></ellipse><ellipse cx="190" cy="24" rx="4" ry="3"></ellipse><ellipse cx="240" cy="12" rx="4" ry="3"></ellipse><ellipse cx="40" cy="57" rx="4" ry="3"></ellipse><ellipse cx="140" cy="51" rx="4" ry="3"></ellipse><ellipse cx="240" cy="60" rx="4" ry="3"></ellipse></g>
+        </svg>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; font-size: 12px">
+          <span style="padding: 4px 10px; border-radius: 999px; background: #1A1A1A; color: #FFFFFF">Grade 5 parameters</span>
+          <span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #D6D1C6">B♭ major</span>
+          <span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #D6D1C6">3/4</span>
+          <span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #D6D1C6">12 bars</span>
+        </div>
+        <button style="width: 100%; min-height: 44px; border-radius: 8px; border: none; background: #1F4D3F; color: #FFFFFF; font-weight: 600; cursor: pointer">New exercise</button>
+        <div style="font-size: 12px; color: #5E5A52; margin-top: 8px">Keys, metres and length per grade follow the syllabus's published sight-reading parameters.</div>
+      </section>
+    </aside>
+  </div>
+
+  <section style="background: #FBFAF7; border: 1px solid #E2DED5; border-radius: 12px; padding: 16px 18px">
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A52; margin-bottom: 8px">Sources used on this page</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 20px; font-size: 13px">
+      <div>ABRSM Piano Syllabus 2025–2026: components, marks, sight-reading parameters</div>
+      <div>ABRSM marking criteria: Pitch, Time, Tone, Shape, Performance</div>
+      <div>RCM Piano Syllabus, 2022 Edition: levels, era lists, technical tests</div>
+      <div>G. Henle Verlag levels of difficulty 1–9 (piano)</div>
+      <div>KOMU Lehrplan / Musikschulen Steiermark Prüfungsrichtlinie Klavier</div>
+      <div>IMSLP work pages: composer, key, year</div>
+    </div>
+  </section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1780}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { rated: {} }; }
+  renderVals() {
+    const G = '#1F4D3F';
+    const rateLabels = ['Forgot', 'Shaky', 'Solid', 'Effortless'];
+    const pieces = [
+      { id: 'a', title: 'Prelude in C minor, BWV 999', composer: 'J. S. Bach', grade: 'ABRSM Gr. 4 list', last: '12 days ago' },
+      { id: 'b', title: 'Erster Verlust, op. 68 no. 16', composer: 'Schumann', grade: 'ABRSM Gr. 4 list', last: '3 weeks ago' },
+      { id: 'c', title: 'Venetianisches Gondellied, op. 19b no. 6', composer: 'Mendelssohn', grade: 'ABRSM Gr. 6 list', last: '9 days ago' }
+    ];
+    const due = pieces.map((p) => ({ ...p, rates: rateLabels.map((r) => {
+      const on = this.state.rated[p.id] === r;
+      return { label: r, bg: on ? G : '#FFFFFF', color: on ? '#FFFFFF' : '#1A1A1A', border: on ? G : '#D6D1C6', pick: () => this.setState({ rated: { ...this.state.rated, [p.id]: r } }) };
+    }) }));
+    const band = { D: ['Distinction', '#1F4D3F', '#FFFFFF'], M: ['Merit', '#C8D6CF', '#1A1A1A'], P: ['Pass', '#F1EEE7', '#1A1A1A'], B: ['Below pass', '#F6E0CC', '#7A3E12'] };
+    const crit = [
+      ['Pitch', 'Accurate, clear, reliable notes', ['M', 'D', 'D']],
+      ['Time', 'Fitting tempo, steady pulse, rhythm', ['P', 'M', 'D']],
+      ['Tone', 'Control and projection of sound', ['M', 'M', 'M']],
+      ['Shape', 'Phrasing, dynamics, musical line', ['P', 'M', 'M']],
+      ['Performance', 'Overall command and character', ['P', 'M', 'D']]
+    ];
+    const criteria = crit.map((c) => ({ name: c[0], desc: c[1], cells: c[2].map((k) => ({ v: band[k][0], bg: band[k][1], color: band[k][2] })) }));
+    const pos = (y) => ((y - 1650) / 375 * 100).toFixed(1) + '%';
+    const dots = [
+      { y: 1720, label: 'Bach · BWV 999', known: true, row: 0 },
+      { y: 1773, label: 'Haydn · Hob. XVI:23', known: false, row: 1 },
+      { y: 1798, label: 'Beethoven op. 10/3', known: false, row: 0 },
+      { y: 1835, label: 'Chopin op. 27/1', known: true, row: 1 },
+      { y: 1848, label: 'Schumann op. 68/16', known: true, row: 0 },
+      { y: 1899, label: 'Joplin · Maple Leaf Rag', known: true, row: 1 },
+      { y: 2004, label: 'Hisaishi · Howl (arr.)', known: true, row: 0 }
+    ].map((d) => ({ label: d.label, left: pos(d.y), top: d.row === 0 ? '86px' : '54px', dir: d.row === 0 ? 'column' : 'column-reverse', fill: d.known ? G : '#FFFFFF', stroke: d.known ? G : '#B5651D' }));
+    const components = [
+      ['Piece 1 · list A', 30, 'learning', 0.7], ['Piece 2 · list B', 30, 'ready', 0.9], ['Piece 3 · list C', 30, 'not chosen', 0.1],
+      ['Scales & arpeggios', 21, '9 of 14 keys', 0.64], ['Sight-reading', 21, 'weak', 0.35], ['Aural tests', 18, 'not started', 0.05]
+    ].map((c) => ({ name: c[0], marks: c[1], state: c[2], w: Math.round(c[3] * 100) + '%', c: c[3] < 0.4 ? '#B5651D' : G }));
+    const systems = [
+      { name: 'Henle level of your repertoire', val: '4–6', basis: 'Median of the 6 pieces with a verified Henle grade' },
+      { name: 'ABRSM grade', val: 'Grade 6 target', basis: 'Self-set; pieces chosen from the Grade 6 lists' },
+      { name: 'Austrian music school', val: 'Mittelstufe', basis: 'Next step: Übertrittsprüfung to Oberstufe, min. 12 min programme (Steiermark guideline)' }
+    ];
+    const names = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F', 'a', 'e', 'b', 'f♯', 'c♯', 'g♯', 'e♭', 'b♭', 'f', 'c', 'g', 'd'];
+    const st = [2, 2, 2, 1, 1, 0, 0, 0, 0, 1, 1, 2, 2, 2, 1, 0, 1, 0, 0, 0, 0, 1, 1, 2];
+    const keys = names.map((n, i) => ({ name: n, bg: st[i] === 2 ? G : st[i] === 1 ? '#C8D6CF' : '#F1EEE7', color: st[i] === 2 ? '#FFFFFF' : '#1A1A1A' }));
+    return { due, criteria, dots, components, systems, keys };
+  }
+}
+</script>
+</body>
+</html>

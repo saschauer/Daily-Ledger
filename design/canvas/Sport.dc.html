@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily Ledger — sport</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F5F3EE}button{font-family:inherit}</style>
+</helmet>
+<div style="min-height: 100vh; background: #F5F3EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<dc-import name="Nav" crumb="Sport" hint-size="100%,73px"></dc-import>
+
+<div style="max-width: 1440px; margin: 0 auto; padding: 26px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+
+  <section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+    <div>
+      <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 40px; font-weight: 500; letter-spacing: -0.015em">Sport</h1>
+      <div style="color: #5E5A52">Week 51 · 3 of 4 planned sessions · next: Strength B tomorrow</div>
+    </div>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap">
+      <a href="MSport.dc.html" style="padding: 12px 18px; border-radius: 8px; background: #1F4D3F; color: #FFFFFF; text-decoration: none; font-weight: 600">Start session</a>
+      <button style="padding: 12px 18px; min-height: 44px; border-radius: 8px; border: 1px solid #D6D1C6; background: #FFFFFF; font-weight: 500; cursor: pointer">Log past session</button>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
+    <sc-for list="{{kpis}}" as="k" hint-placeholder-count="5">
+      <div style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 14px 16px">
+        <div style="font-size: 12px; color: #5E5A52">{{k.label}}</div>
+        <div style="font-family: Newsreader, Georgia, serif; font-size: 30px">{{k.value}}</div>
+        <div style="font-size: 12px; color: {{k.trendColor}}">{{k.trend}}</div>
+      </div>
+    </sc-for>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 22px">
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+
+      <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px">
+          <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">This week</h2>
+          <span style="font-size: 12px; color: #5E5A52">Plan from your template · calendar checked</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+            <div style="border-radius: 10px; padding: 10px; background: {{d.bg}}; border: 1px solid {{d.border}}; min-height: 96px; display: flex; flex-direction: column; gap: 4px">
+              <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600"><span>{{d.day}}</span><span style="color: {{d.markColor}}">{{d.mark}}</span></div>
+              <div style="font-weight: 600; font-size: 13px">{{d.plan}}</div>
+              <div style="font-size: 12px; color: #5E5A52">{{d.note}}</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px">
+          <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Recent sessions</h2>
+          <a href="History.dc.html" style="font-size: 13px; color: #1F4D3F">All sessions</a>
+        </div>
+        <div style="overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse; min-width: 560px">
+            <thead><tr style="text-align: left; font-size: 12px; color: #5E5A52">
+              <th style="padding: 8px 6px; font-weight: 500">Date</th><th style="padding: 8px 6px; font-weight: 500">Session</th><th style="padding: 8px 6px; font-weight: 500">Duration</th><th style="padding: 8px 6px; font-weight: 500">Volume / distance</th><th style="padding: 8px 6px; font-weight: 500">Effort (RPE)</th><th style="padding: 8px 6px; font-weight: 500">Note</th>
+            </tr></thead>
+            <tbody>
+              <sc-for list="{{sessions}}" as="s" hint-placeholder-count="5">
+                <tr style="border-top: 1px solid #F0EDE6">
+                  <td style="padding: 10px 6px; color: #5E5A52; white-space: nowrap">{{s.date}}</td>
+                  <td style="padding: 10px 6px; font-weight: 600">{{s.name}}</td>
+                  <td style="padding: 10px 6px">{{s.dur}}</td>
+                  <td style="padding: 10px 6px">{{s.vol}}</td>
+                  <td style="padding: 10px 6px">{{s.rpe}}</td>
+                  <td style="padding: 10px 6px; color: #5E5A52">{{s.note}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px">
+          <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Exercise progress</h2>
+          <div role="tablist" style="display: flex; gap: 4px; background: #EDE9E0; padding: 4px; border-radius: 8px">
+            <sc-for list="{{exTabs}}" as="t" hint-placeholder-count="3">
+              <button role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="padding: 7px 12px; min-height: 36px; border: none; border-radius: 6px; background: {{t.bg}}; font-weight: {{t.weight}}; cursor: pointer; color: #1A1A1A">{{t.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: 8px; height: 150px; border-bottom: 1px solid #E2DED5; padding: 0 4px">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="10">
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%">
+              <div style="font-size: 11px; color: #5E5A52">{{b.v}}</div>
+              <div style="width: 100%; max-width: 38px; height: {{b.h}}; background: {{b.c}}; border-radius: 4px 4px 0 0"></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 11px; color: #5E5A52; padding: 6px 4px 0"><span>Oct</span><span>Nov</span><span>Dec</span></div>
+        <div style="font-size: 12px; color: #5E5A52; margin-top: 10px">{{exNote}}</div>
+      </section>
+    </div>
+
+    <aside style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 22px">
+      <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+        <h2 style="margin: 0 0 4px; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Sets per muscle group</h2>
+        <div style="font-size: 12px; color: #5E5A52; margin-bottom: 12px">Hard sets this week, counted from your logged exercises</div>
+        <sc-for list="{{muscles}}" as="m" hint-placeholder-count="7">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 9px">
+            <div style="width: 84px; font-size: 13px">{{m.name}}</div>
+            <div style="flex: 1; height: 8px; background: #EDE9E0; border-radius: 999px; overflow: hidden"><div style="height: 100%; width: {{m.w}}; background: {{m.c}}; border-radius: 999px"></div></div>
+            <div style="width: 24px; text-align: right; font-size: 12px; font-variant-numeric: tabular-nums">{{m.n}}</div>
+          </div>
+        </sc-for>
+        <div style="font-size: 12px; color: #8A4B12; margin-top: 4px">Legs and shoulders are lowest this week</div>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+        <h2 style="margin: 0 0 10px; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Personal records</h2>
+        <sc-for list="{{prs}}" as="r" hint-placeholder-count="4">
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid #F0EDE6">
+            <div><div style="font-weight: 500">{{r.ex}}</div><div style="font-size: 12px; color: #5E5A52">{{r.when}}</div></div>
+            <div style="font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">{{r.val}}</div>
+          </div>
+        </sc-for>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+        <h2 style="margin: 0 0 10px; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Templates</h2>
+        <sc-for list="{{templates}}" as="t" hint-placeholder-count="4">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid #F0EDE6">
+            <div><div style="font-weight: 500">{{t.name}}</div><div style="font-size: 12px; color: #5E5A52">{{t.desc}}</div></div>
+            <span style="font-size: 12px; color: #5E5A52; white-space: nowrap">{{t.min}}</span>
+          </div>
+        </sc-for>
+      </section>
+
+      <section style="background: #1F2421; color: #F5F3EE; border-radius: 12px; padding: 18px">
+        <h2 style="margin: 0 0 8px; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Streak rules</h2>
+        <div style="font-size: 13px; color: #D8D3C8">A planned session keeps the streak. A day your calendar marks as busy only needs the 15-minute minimum. Rest days on the plan count as done.</div>
+      </section>
+    </aside>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1440}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { ex: 0 }; }
+  renderVals() {
+    const G = '#1F4D3F';
+    const kpis = [
+      { label: 'Sessions this week', value: '3 / 4', trend: 'On plan', trendColor: G },
+      { label: 'Training time', value: '1 h 35', trend: '+20 min vs last week', trendColor: G },
+      { label: 'Sport streak', value: '3 days', trend: 'Best: 18 days', trendColor: '#5E5A52' },
+      { label: 'Body weight', value: '— kg', trend: 'Optional · weekly average', trendColor: '#5E5A52' },
+      { label: 'Rower 2 000 m', value: '8:12', trend: '−9 s this month', trendColor: G }
+    ];
+    const week = [
+      ['Mon', 'Strength A', 'Done · 32 min', '✓', 'done'], ['Tue', 'Rower intervals', 'Busy day: 15 min', '', 'busy'], ['Wed', 'Rest', 'Mobility optional', '', 'rest'],
+      ['Thu', 'Strength B', 'Planned', '', 'plan'], ['Fri', 'Treadmill', '25 min easy', '', 'plan'], ['Sat', 'Full body', '45 min', '', 'plan'], ['Sun', 'Rest', '', '', 'rest']
+    ].map((d) => ({ day: d[0], plan: d[1], note: d[2], mark: d[3],
+      bg: d[4] === 'done' ? '#E6EDE9' : d[4] === 'busy' ? '#F6EBDD' : d[4] === 'rest' ? '#F5F3EE' : '#FFFFFF',
+      border: d[4] === 'done' ? G : d[4] === 'busy' ? '#D9B48A' : '#E2DED5', markColor: G }));
+    const sessions = [
+      ['Mon 14 Dec', 'Strength A', '32 min', '6 840 kg', '7', 'Lat pulldown felt easy'],
+      ['Sat 12 Dec', 'Full body', '46 min', '8 120 kg', '8', ''],
+      ['Fri 11 Dec', 'Treadmill', '25 min', '4.1 km', '5', 'Easy pace'],
+      ['Thu 10 Dec', 'Strength B', '30 min', '5 960 kg', '7', ''],
+      ['Tue 8 Dec', 'Rower intervals', '20 min', '4 200 m', '9', '6 × 500 m']
+    ].map((s) => ({ date: s[0], name: s[1], dur: s[2], vol: s[3], rpe: s[4], note: s[5] }));
+    const exNames = ['Lat pulldown', 'Chest press', 'Rower 2 000 m'];
+    const exData = [[40, 40, 42.5, 42.5, 45, 45, 45, 47.5, 47.5, 50], [30, 32.5, 32.5, 35, 35, 35, 37.5, 37.5, 40, 40], [8.52, 8.47, 8.41, 8.40, 8.33, 8.30, 8.26, 8.21, 8.19, 8.12]];
+    const exUnit = ['kg', 'kg', ''];
+    const exTabs = exNames.map((n, i) => ({ label: n, sel: i === this.state.ex ? 'true' : 'false', bg: i === this.state.ex ? '#FFFFFF' : 'transparent', weight: i === this.state.ex ? '600' : '400', pick: () => this.setState({ ex: i }) }));
+    const data = exData[this.state.ex];
+    const inv = this.state.ex === 2;
+    const mn = Math.min(...data), mx = Math.max(...data);
+    const bars = data.map((v, i) => {
+      const t = inv ? (mx - v) / (mx - mn) : (v - mn) / (mx - mn);
+      return { v: inv ? (Math.floor(v) + ':' + String(Math.round((v % 1) * 100)).padStart(2, '0')) : v + ' ' + exUnit[this.state.ex], h: (30 + t * 70).toFixed(0) + '%', c: i === data.length - 1 ? G : '#8FB1A2' };
+    });
+    const exNote = inv ? 'Best 2 000 m time per week; lower is better.' : 'Heaviest working set (8+ reps) per week.';
+    const muscles = [['Back', 12], ['Chest', 10], ['Arms', 8], ['Core', 6], ['Legs', 5], ['Shoulders', 4], ['Cardio', 3]]
+      .map((m) => ({ name: m[0], n: m[1], w: (m[1] / 14 * 100).toFixed(0) + '%', c: m[1] <= 5 ? '#B5651D' : G }));
+    const prs = [
+      { ex: 'Lat pulldown', when: '14 Dec', val: '50 kg × 8' },
+      { ex: 'Chest press', when: '12 Dec', val: '40 kg × 8' },
+      { ex: 'Rower 2 000 m', when: '8 Dec', val: '8:12' },
+      { ex: 'Plank', when: '29 Nov', val: '2:40' }
+    ];
+    const templates = [
+      { name: 'Strength A', desc: 'Lat pulldown, chest press, goblet squat, plank', min: '30 min' },
+      { name: 'Strength B', desc: 'Seated row, shoulder press, lunges, Bosu balance', min: '30 min' },
+      { name: 'Rower intervals', desc: '6 × 500 m, 90 s rest', min: '20 min' },
+      { name: 'Minimum day', desc: 'Mobility + 1 strength circuit', min: '15 min' }
+    ];
+    return { kpis, week, sessions, exTabs, bars, exNote, muscles, prs, templates };
+  }
+}
+</script>
+</body>
+</html>

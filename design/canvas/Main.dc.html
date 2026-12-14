@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily Ledger — today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F3EE}
+a{color:#1F4D3F}a:hover{color:#123329}
+button{font-family:inherit}.tip{position:relative;cursor:help}.tip:hover::after{content:attr(data-tip);position:absolute;right:0;top:130%;z-index:20;width:240px;background:#1F2421;color:#F5F3EE;font-size:12px;font-weight:400;line-height:1.4;padding:8px 10px;border-radius:8px;text-transform:none;letter-spacing:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F5F3EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+
+<dc-import name="Nav" crumb="Today" hint-size="100%,73px"></dc-import>
+
+<div style="display: flex; flex-wrap: wrap; gap: 28px; padding: 28px 32px; max-width: 1440px; box-sizing: border-box; margin: 0 auto">
+
+  <aside style="flex: 1 1 240px; max-width: 290px; display: flex; flex-direction: column; gap: 20px">
+<sc-if value="{{w.opened}}" hint-placeholder-val="{{ true }}">    <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A52; margin-bottom: 10px">Opened today</div>
+      <sc-for list="{{opened}}" as="o" hint-placeholder-count="4">
+        <div style="display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid #F0EDE6">
+          <div style="width: 44px; color: #5E5A52; font-variant-numeric: tabular-nums">{{o.time}}</div>
+          <div style="flex: 1">
+            <div style="font-weight: 500">{{o.name}}</div>
+            <div style="font-size: 12px; color: #5E5A52">{{o.note}}</div>
+          </div>
+        </div>
+      </sc-for>
+      <div style="font-size: 12px; color: #5E5A52; margin-top: 8px">Clears at 04:00. Older days: menu › History.</div>
+    </section></sc-if>
+
+<sc-if value="{{w.synced}}" hint-placeholder-val="{{ true }}">    <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A52; margin-bottom: 10px">Synced today</div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; gap: 10px; align-items: flex-start">
+          <span style="flex: 0 0 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #B5651D"></span>
+          <div><div style="font-weight: 500">Calendar</div><div style="font-size: 12px; color: #5E5A52">Labor until 18:00 — sport moved to a short session</div></div>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: flex-start">
+          <span style="flex: 0 0 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: {{accent}}"></span>
+          <div><div style="font-weight: 500">Duolingo</div><div style="font-size: 12px; color: #5E5A52">Spanish · streak extended, 30 XP</div></div>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: flex-start">
+          <span style="flex: 0 0 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #C9C4B8"></span>
+          <div><div style="font-weight: 500">Codeforces</div><div style="font-size: 12px; color: #5E5A52">No contest today</div></div>
+        </div>
+      </div>
+    </section></sc-if>
+
+<sc-if value="{{w.heat}}" hint-placeholder-val="{{ true }}">    <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A52; margin-bottom: 10px">Last 16 weeks · core</div>
+      <div style="display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(7, 11px); gap: 3px">
+        <sc-for list="{{heat}}" as="c" hint-placeholder-count="112">
+          <div style="border-radius: 2px; background: {{c.bg}}"></div>
+        </sc-for>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5E5A52; margin-top: 10px">
+        <span>Best: 23 days</span><span>Rest day: 1/week</span>
+      </div>
+    </section></sc-if>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+
+    <section style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between">
+      <div>
+        <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 40px; font-weight: 500; letter-spacing: -0.015em">{{doneCount}} of 4 core done</h1>
+        <div style="color: #5E5A52; margin-top: 4px">About 1 h 45 min. Everything below the core is optional.</div>
+      </div>
+      <div style="flex: 0 1 320px; min-width: 220px">
+        <div style="height: 10px; background: #E7E3DA; border-radius: 999px; overflow: hidden">
+          <div style="height: 100%; width: {{pct}}; background: {{accent}}; border-radius: 999px"></div>
+        </div>
+      </div>
+    </section>
+    <div style="display: flex; justify-content: flex-end; margin-top: -12px">
+      <button onClick="{{toggleEdit}}" aria-pressed="{{editStr}}" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #D6D1C6; background: {{editBg}}; color: {{editFg}}; cursor: pointer; font-weight: 500">{{editLabel}}</button>
+    </div>
+    <sc-if value="{{edit}}" hint-placeholder-val="{{ false }}">
+      <section style="background: #FBFAF7; border: 2px dashed #B8B2A6; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px"><span style="font-weight: 600">Customize this page</span><span style="font-size: 12px; color: #5E5A52">Show or hide blocks; drag to reorder; saved to your account and used on every device</span></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{widgets}}" as="g" hint-placeholder-count="6">
+            <button onClick="{{g.toggle}}" aria-pressed="{{g.on}}" style="display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid {{g.border}}; background: {{g.bg}}; color: {{g.fg}}; cursor: pointer">
+              <svg aria-hidden="true" width="12" height="16" viewBox="0 0 12 16" fill="currentColor"><circle cx="3" cy="3" r="1.4"></circle><circle cx="9" cy="3" r="1.4"></circle><circle cx="3" cy="8" r="1.4"></circle><circle cx="9" cy="8" r="1.4"></circle><circle cx="3" cy="13" r="1.4"></circle><circle cx="9" cy="13" r="1.4"></circle></svg>{{g.label}}
+            </button>
+          </sc-for>
+        </div>
+        <div style="font-size: 12px; color: #5E5A52">Tasks, tiers and minimum versions are edited in <a href="Settings.dc.html">Settings</a>.</div>
+      </section>
+    </sc-if>
+
+    <section>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px">
+        <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Core</h2>
+        <div style="font-size: 12px; color: #5E5A52">Counts for the big streak</div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px">
+        <sc-for list="{{core}}" as="t" hint-placeholder-count="4">
+          <article style="background: #FFFFFF; border: 1px solid {{t.border}}; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #5E5A52; background: #F1EEE7; padding: 3px 8px; border-radius: 6px">{{t.tag}}</span>
+              <span class="tip" data-tip="{{t.tip}}" style="display: flex; align-items: center; gap: 4px; font-weight: 600; color: #8A4B12">
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4.5 2-7.5 2 1.2 3 3 3 5"></path></svg>
+                {{t.streak}}
+              </span>
+            </div>
+            <div>
+              <div style="font-size: 17px; font-weight: 600">{{t.name}}</div>
+              <div style="color: #5E5A52">{{t.sub}}</div>
+              <div style="font-size: 12px; color: #8A4B12; margin-top: 4px">{{t.flag}}</div>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center; margin-top: auto">
+              <a href="{{t.url}}" style="flex: 1; text-align: center; padding: 10px; border: 1px solid #D6D1C6; border-radius: 8px; text-decoration: none; color: #1A1A1A; font-weight: 500">{{t.open}}</a>
+              <button aria-pressed="{{t.done}}" onClick="{{t.toggle}}" style="padding: 10px 14px; border-radius: 8px; border: 1px solid {{t.btnBorder}}; background: {{t.btnBg}}; color: {{t.btnColor}}; font-weight: 600; cursor: pointer; min-width: 78px">{{t.label}}</button>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+
+<sc-if value="{{w.train}}" hint-placeholder-val="{{ true }}">    <section style="display: flex; flex-wrap: wrap; gap: 14px">
+      <div style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Rotation</h2>
+          <div style="font-size: 12px; color: #5E5A52">Optional · no streak</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 14px 0">
+          <sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+            <div style="text-align: center; padding: 8px 4px; border-radius: 8px; background: {{d.bg}}; color: {{d.color}}">
+              <div style="font-size: 12px; font-weight: 600">{{d.day}}</div>
+              <div style="font-size: 11px">{{d.what}}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid #F0EDE6">
+          <div>
+            <div style="font-weight: 600">Today: LeetCode daily problem</div>
+            <div style="color: #5E5A52">Skip it freely if the core took long.</div>
+          </div>
+          <a href="https://leetcode.com/problemset/" target="_blank" style="padding: 10px 14px; border-radius: 8px; background: #1A1A1A; color: #FFFFFF; text-decoration: none; font-weight: 500; white-space: nowrap">Open</a>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 300px; background: #1F2421; color: #F5F3EE; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Mental math</h2>
+          <a href="MentalMath.dc.html" style="font-size: 12px; color: #C9C4B8">Optional · best 64 · open trainer</a>
+        </div>
+        <div style="font-family: Newsreader, Georgia, serif; font-size: 40px; text-align: center; padding: 6px 0">3/8 + 5/12 = ?</div>
+        <label for="ans" style="font-size: 12px; color: #C9C4B8">Answer (as a fraction)</label>
+        <input id="ans" placeholder="19/24" style="padding: 12px; border-radius: 8px; border: 1px solid #4A524C; background: #2A302C; color: #F5F3EE; font-size: 16px">
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px">
+          <span style="padding: 4px 10px; border-radius: 999px; background: #F5F3EE; color: #1F2421">Fractions</span>
+          <span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #4A524C">× ÷ 2-digit</span>
+          <span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #4A524C">Percent</span>
+          <span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #4A524C">Sequences</span>
+        </div>
+      </div>
+    </section></sc-if>
+
+    <sc-if value="{{w.smart}}" hint-placeholder-val="{{ true }}">
+    <section>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px">
+        <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Get smarter</h2>
+        <div style="font-size: 12px; color: #5E5A52">Optional — for when you are bored</div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px">
+        <sc-for list="{{optional}}" as="x" hint-placeholder-count="4">
+          <a href="{{x.url}}" target="_blank" style="display: block; text-decoration: none; color: #1A1A1A; background: #FBFAF7; border: 1px dashed #D6D1C6; border-radius: 12px; padding: 14px">
+            <div style="font-weight: 600">{{x.name}}</div>
+            <div style="color: #5E5A52; font-size: 13px">{{x.sub}}</div>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+    </sc-if>
+
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1F4D3F","options":["#1F4D3F","#7A3E12","#1E3A5F","#1A1A1A"]},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { edit: false, show: { opened: true, synced: true, heat: true, train: true, smart: true }, done: { usaco: false, news: true, piano: false, sport: false } }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#1F4D3F';
+    const done = this.state.done;
+    const base = [
+      { id: 'usaco', tag: 'Comp. programming', name: 'USACO Guide', sub: '1 problem · Silver › Prefix Sums', flag: '', open: 'Open · 45 min', streak: 9, url: 'https://usaco.guide' },
+      { id: 'news', tag: 'News', name: 'Morning briefing', sub: 'One English + Der Standard Morgen-Update', flag: '', open: 'Read · 20 min', streak: 4, url: 'https://www.derstandard.at' },
+      { id: 'piano', tag: 'Piano', name: 'Practice', sub: '3 pieces due for review', flag: '', open: 'Piano dashboard', streak: 6, url: 'Piano.dc.html' },
+      { id: 'sport', tag: 'Sport', name: 'Home workout', sub: 'Full body · 30 min', flag: 'Calendar: busy day → 15 min counts', open: 'Log session', streak: 3, url: 'Sport.dc.html' }
+    ];
+    const core = base.map((t) => {
+      const d = !!done[t.id];
+      return { ...t, tip: t.streak + ' days in a row. A rest day pauses the streak instead of breaking it.', done: d ? 'true' : 'false', label: d ? 'Done' : 'Mark',
+        border: d ? accent : '#E2DED5', btnBg: d ? accent : '#FFFFFF', btnColor: d ? '#FFFFFF' : '#1A1A1A', btnBorder: d ? accent : '#D6D1C6',
+        toggle: () => this.setState({ done: { ...this.state.done, [t.id]: !this.state.done[t.id] } }) };
+    });
+    const doneCount = core.filter((t) => t.done === 'true').length;
+    const days = [['Mon','LeetCode'],['Tue','Quant puzzle'],['Wed','LeetCode'],['Thu','Quant puzzle'],['Fri','LeetCode'],['Sat','CF virtual'],['Sun','AI + review']];
+    const week = days.map((d, i) => ({ day: d[0], what: d[1], bg: i === 0 ? accent : '#F1EEE7', color: i === 0 ? '#FFFFFF' : '#1A1A1A' }));
+    const shades = ['#E7E3DA', '#C8D6CF', '#8FB1A2', '#4F826D', '#1F4D3F'];
+    const heat = [];
+    for (let i = 0; i < 112; i++) { const lv = i > 104 ? 4 : ((i * 7 + (i % 5) * 3) % 11) < 3 ? 0 : ((i * 13) % 4) + 1; heat.push({ bg: shades[lv] }); }
+    return {
+      accent, core, doneCount, pct: (doneCount / 4 * 100) + '%', week, heat,
+      w: this.state.show,
+      edit: this.state.edit, editStr: this.state.edit ? 'true' : 'false', editLabel: this.state.edit ? 'Done customizing' : 'Customize', editBg: this.state.edit ? '#1A1A1A' : '#FFFFFF', editFg: this.state.edit ? '#FFFFFF' : '#1A1A1A',
+      toggleEdit: () => this.setState({ edit: !this.state.edit }),
+      widgets: [['opened', 'Opened today'], ['synced', 'Synced today'], ['heat', 'Heatmap'], ['train', 'Rotation & mental math'], ['smart', 'Get smarter']].map((g) => { const on = this.state.show[g[0]]; return { label: g[1], on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : '#EDE9E0', fg: on ? '#1A1A1A' : '#8A847A', border: on ? '#1F4D3F' : '#D6D1C6', toggle: () => this.setState({ show: { ...this.state.show, [g[0]]: !this.state.show[g[0]] } }) }; }),
+      opened: [
+        { time: '07:08', name: 'FirstFT', note: 'Briefing marked done' },
+        { time: '07:40', name: 'Mental math', note: 'Score 61' },
+        { time: '16:05', name: 'USACO Guide', note: 'Opened, not done yet' }
+      ],
+      optional: [
+        { name: 'Italian reader', sub: 'Today: one article from Il Post', url: 'Reader.dc.html' },
+        { name: 'Vocabulary', sub: '12 Italian words due', url: 'Vocab.dc.html' },
+        { name: 'Britannica', sub: 'One article, logged to history', url: 'https://www.britannica.com' },
+        { name: 'Map quiz', sub: 'Built in · own stats', url: 'MapQuiz.dc.html' },
+        { name: 'Morning Brew', sub: 'Light second briefing', url: 'https://www.morningbrew.com' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

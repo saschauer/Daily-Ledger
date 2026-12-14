@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Daily Ledger — Italian reader</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F5F3EE}button{font-family:inherit}</style>
+</helmet>
+<div style="min-height: 100vh; background: #F5F3EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<dc-import name="Nav" crumb="Italian reader" hint-size="100%,73px"></dc-import>
+
+<div style="max-width: 1440px; margin: 0 auto; padding: 26px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
+
+  <aside style="flex: 1 1 240px; max-width: 280px; display: flex; flex-direction: column; gap: 14px">
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A52" lang="en">Today's picks</div>
+    <sc-for list="{{articles}}" as="a" hint-placeholder-count="4">
+      <a href="#" style="display: block; text-decoration: none; color: #1A1A1A; background: {{a.bg}}; border: 1px solid {{a.border}}; border-radius: 10px; padding: 12px">
+        <div style="font-size: 12px; color: #5E5A52">{{a.src}}</div>
+        <div style="font-family: Newsreader, Georgia, serif; font-size: 17px; font-weight: 500; line-height: 1.25">{{a.title}}</div>
+        <div style="font-size: 12px; color: #8A4B12; margin-top: 4px" lang="en">{{a.meta}}</div>
+      </a>
+    </sc-for>
+    <div style="font-size: 12px; color: #5E5A52" lang="en">Sample titles. In the app, articles come from Il Post and Internazionale; harder articles unlock as your known-word count grows.</div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; max-width: 760px; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 36px 44px">
+    <div style="font-size: 12px; color: #5E5A52; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap" lang="en"><span>Sample article · 6 min read</span><a href="#" style="color: #1F4D3F">Open original</a></div>
+    <h1 style="font-family: Newsreader, Georgia, serif; font-size: 38px; font-weight: 500; line-height: 1.15; margin: 10px 0 6px">Il mercato rionale che non vuole chiudere</h1>
+    <div style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 19px; color: #3A3732; margin-bottom: 22px">Tra vecchi banchi e nuovi caffè, un quartiere cerca di restare sé stesso</div>
+    <sc-for list="{{paras}}" as="p" hint-placeholder-count="3">
+      <p style="font-family: Newsreader, Georgia, serif; font-size: 20px; line-height: 1.6; margin: 0 0 18px"><sc-for list="{{p.segs}}" as="s" hint-placeholder-count="5"><sc-if value="{{s.plain}}" hint-placeholder-val="{{ true }}">{{s.t}}</sc-if><sc-if value="{{s.word}}" hint-placeholder-val="{{ false }}"><button onClick="{{s.pick}}" style="font: inherit; color: inherit; padding: 0 2px; margin: 0; border: none; border-bottom: {{s.line}}; border-radius: 3px; background: {{s.bg}}; cursor: pointer">{{s.t}}</button></sc-if></sc-for></p>
+    </sc-for>
+    <div style="font-size: 12px; color: #5E5A52; border-top: 1px solid #F0EDE6; padding-top: 12px; display: flex; gap: 16px; flex-wrap: wrap" lang="en">
+      <span><span style="background: #FCE9C8; padding: 0 4px; border-radius: 3px">new</span> not saved yet</span>
+      <span><span style="border-bottom: 2px dotted #1F4D3F">learning</span> in your dictionary</span>
+      <span>plain = known</span>
+      <span style="margin-left: auto">Sample text written for this mockup</span>
+    </div>
+  </main>
+
+  <aside style="flex: 1 1 280px; max-width: 320px; display: flex; flex-direction: column; gap: 16px" lang="en">
+    <section style="background: #1F2421; color: #F5F3EE; border-radius: 12px; padding: 18px">
+      <div style="font-size: 12px; color: #C9C4B8">Selected word</div>
+      <div style="font-family: Newsreader, Georgia, serif; font-size: 30px" lang="it">{{w.form}}</div>
+      <div style="font-size: 13px; color: #C9C4B8" lang="it">{{w.lemma}} · {{w.pos}}</div>
+      <div style="font-size: 17px; font-weight: 600; margin: 10px 0 4px">{{w.en}}</div>
+      <div style="font-size: 13px; color: #D8D3C8">{{w.note}}</div>
+      <div style="font-size: 12px; color: #C9C4B8; margin-top: 10px">Translation: DeepL · Definition: Wiktionary</div>
+      <button style="width: 100%; margin-top: 14px; min-height: 44px; border-radius: 8px; border: none; background: #F5F3EE; color: #1F2421; font-weight: 600; cursor: pointer">{{w.action}}</button>
+    </section>
+    <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px">
+        <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 20px; font-weight: 600">This article</h2>
+        <span style="font-size: 12px; color: #5E5A52">94% known</span>
+      </div>
+      <sc-for list="{{saved}}" as="v" hint-placeholder-count="4">
+        <div style="display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-top: 1px solid #F0EDE6; font-size: 13px">
+          <span style="font-weight: 500" lang="it">{{v.it}}</span><span style="color: #5E5A52">{{v.en}}</span>
+        </div>
+      </sc-for>
+      <a href="Vocab.dc.html" style="display: block; margin-top: 10px; font-size: 13px; color: #1F4D3F">Open dictionary · 12 due</a>
+    </section>
+  </aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 'rilevati' }; }
+  renderVals() {
+    const dict = {
+      contrattano: { form: 'contrattano', lemma: 'contrattare', pos: 'verb', en: 'they haggle, bargain', note: 'Here: customers bargain over the price of artichokes.', kind: 'new' },
+      tramanda: { form: 'si tramanda', lemma: 'tramandarsi', pos: 'reflexive verb', en: 'is handed down', note: 'Passed on from one generation to the next.', kind: 'new' },
+      banchi: { form: 'banchi', lemma: 'banco', pos: 'noun, m.', en: 'market stalls', note: 'Also: school desk, bench, bank (of sand).', kind: 'learning' },
+      rilevati: { form: 'rilevati', lemma: 'rilevare', pos: 'verb, past participle', en: 'taken over (a business)', note: 'Other meaning: to notice, to detect. Context decides.', kind: 'new' },
+      diffidenza: { form: 'diffidenza', lemma: 'diffidenza', pos: 'noun, f.', en: 'distrust, wariness', note: 'con un misto di curiosità e diffidenza: with a mix of curiosity and wariness.', kind: 'learning' }
+    };
+    const W = (key) => ({ word: true, plain: false, t: dict[key].form, bg: this.state.sel === key ? '#1F4D3F22' : dict[key].kind === 'new' ? '#FCE9C8' : 'transparent', line: dict[key].kind === 'learning' ? '2px dotted #1F4D3F' : '0', pick: () => this.setState({ sel: key }) });
+    const T = (t) => ({ plain: true, word: false, t });
+    const paras = [
+      { segs: [T('Ogni mattina, prima che la città si svegli, il mercato rionale si riempie di voci. I venditori sistemano le cassette di arance, il fornaio porta il pane ancora caldo e i primi clienti '), W('contrattano'), T(' sul prezzo dei carciofi. Per molti abitanti del quartiere non è soltanto un posto dove fare la spesa: è un’abitudine che '), W('tramanda'), T(' da generazioni.')] },
+      { segs: [T('Negli ultimi anni, però, qualcosa è cambiato. Alcuni '), W('banchi'), T(' hanno chiuso, altri sono stati '), W('rilevati'), T(' da giovani che vendono cibo da strada e caffè di qualità. Gli anziani osservano con un misto di curiosità e '), W('diffidenza'), T('.')] },
+      { segs: [T('Il comune ha promesso nuovi investimenti, ma i commercianti chiedono soprattutto una cosa: che il mercato resti un luogo per chi ci vive, e non solo per chi passa a scattare una fotografia.')] }
+    ];
+    const sel = dict[this.state.sel];
+    const w = { ...sel, action: sel.kind === 'new' ? 'Save to dictionary' : 'In dictionary · review 16 Dec' };
+    return {
+      paras, w,
+      articles: [
+        { src: 'Sample', title: 'Il mercato rionale che non vuole chiudere', meta: '6% new words · reading now', bg: '#FFFFFF', border: '#1F4D3F' },
+        { src: 'Sample', title: 'Perché i treni regionali sono sempre in ritardo', meta: '9% new words', bg: '#FBFAF7', border: '#E2DED5' },
+        { src: 'Sample', title: 'La lunga storia del caffè espresso', meta: '12% new words', bg: '#FBFAF7', border: '#E2DED5' },
+        { src: 'Sample', title: 'Come funziona il voto dei fuorisede', meta: '15% new words', bg: '#FBFAF7', border: '#E2DED5' }
+      ],
+      saved: [{ it: 'contrattare', en: 'to haggle' }, { it: 'tramandarsi', en: 'to be handed down' }, { it: 'rilevare', en: 'to take over' }, { it: 'diffidenza', en: 'distrust' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily Ledger — history</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F5F3EE}button{font-family:inherit}</style>
+</helmet>
+<div style="min-height: 100vh; background: #F5F3EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<dc-import name="Nav" crumb="History" hint-size="100%,73px"></dc-import>
+
+<div style="max-width: 1440px; margin: 0 auto; padding: 26px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
+  <section style="flex: 1 1 520px; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 20px">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px">
+      <button aria-label="Previous month" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid #D6D1C6; background: #FFFFFF; cursor: pointer">‹</button>
+      <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 30px; font-weight: 500">December 2026</h1>
+      <button aria-label="Next month" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid #D6D1C6; background: #FFFFFF; cursor: pointer">›</button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; font-size: 12px; color: #5E5A52; text-align: center; margin-bottom: 6px">
+      <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+        <button onClick="{{c.pick}}" aria-label="{{c.aria}}" style="aspect-ratio: 1 / 1; min-height: 44px; border-radius: 8px; border: 2px solid {{c.ring}}; background: {{c.bg}}; color: {{c.color}}; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 6px; font-weight: 500">
+          <span>{{c.d}}</span><span style="font-size: 11px; opacity: 0.85">{{c.n}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: #5E5A52; margin-top: 14px; align-items: center">
+      <span>Core tasks done:</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #EDE9E0"></span>0–1</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #C8D6CF"></span>2–3</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #1F4D3F"></span>All 4</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #F6EBDD"></span>Rest day</span>
+    </div>
+  </section>
+
+  <section style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 20px">
+    <div style="font-size: 12px; color: #5E5A52">Selected day</div>
+    <h2 style="margin: 0 0 14px; font-family: Newsreader, Georgia, serif; font-size: 28px; font-weight: 500">{{dayTitle}}</h2>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A52; margin-bottom: 6px">Core</div>
+    <sc-for list="{{tasks}}" as="t" hint-placeholder-count="4">
+      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid #F0EDE6">
+        <span style="font-weight: 500">{{t.n}}</span><span style="color: {{t.c}}; font-weight: 500">{{t.s}}</span>
+      </div>
+    </sc-for>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A52; margin: 18px 0 6px">Opened</div>
+    <sc-for list="{{opened}}" as="o" hint-placeholder-count="5">
+      <div style="display: flex; gap: 12px; padding: 7px 0; border-top: 1px solid #F0EDE6"><span style="width: 44px; color: #5E5A52; font-variant-numeric: tabular-nums">{{o.t}}</span><span>{{o.n}}</span></div>
+    </sc-for>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A52; margin: 18px 0 6px">Logged</div>
+    <div style="font-size: 13px; color: #3A3732">{{logged}}</div>
+  </section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 12 }; }
+  renderVals() {
+    const G = '#1F4D3F';
+    const score = { 1: 4, 2: 3, 3: 4, 4: 2, 5: 4, 6: -1, 7: 4, 8: 3, 9: 4, 10: 4, 11: 4, 12: 4, 13: -1, 14: 1 };
+    const cells = [];
+    cells.push({ d: '', n: '', bg: 'transparent', color: '#1A1A1A', ring: 'transparent', aria: 'empty', pick: () => {} });
+    for (let d = 1; d <= 31; d++) {
+      const s = score[d];
+      const fut = s === undefined;
+      const on = this.state.sel === d;
+      const bg = fut ? '#FBFAF7' : s === -1 ? '#F6EBDD' : s === 4 ? G : s >= 2 ? '#C8D6CF' : '#EDE9E0';
+      cells.push({ d, n: fut ? '' : s === -1 ? 'rest' : s + '/4', bg, color: s === 4 ? '#FFFFFF' : fut ? '#B8B2A6' : '#1A1A1A', ring: on ? '#B5651D' : 'transparent', aria: 'December ' + d, pick: fut ? () => {} : () => this.setState({ sel: d }) });
+    }
+    while (cells.length % 7) cells.push({ d: '', n: '', bg: 'transparent', color: '#1A1A1A', ring: 'transparent', aria: 'empty', pick: () => {} });
+    const d = this.state.sel;
+    const wd = ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'Monday'][(d - 1) % 7];
+    const s = score[d] ?? 0;
+    const names = ['USACO Guide', 'Morning briefing', 'Piano', 'Sport'];
+    const tasks = names.map((n, i) => { const done = s === -1 ? false : i < s; return { n, s: s === -1 ? 'rest day' : done ? 'Done' : 'Missed', c: s === -1 ? '#5E5A52' : done ? G : '#8A4B12' }; });
+    return {
+      cells, tasks, dayTitle: wd + ', ' + d + ' December',
+      opened: [{ t: '07:12', n: 'Economist · World in Brief' }, { t: '07:30', n: 'Der Standard · Morgen-Update' }, { t: '15:48', n: 'USACO Guide · Silver › Sorting' }, { t: '18:05', n: 'Sport · Full body session' }, { t: '21:10', n: 'Italian reader · 1 article, 4 words saved' }],
+      logged: 'Full body, 46 min, RPE 8 · Piano 35 min (Nocturne op. 27/1 at ♩ = 50) · Mental math 58'
+    };
+  }
+}
+</script>
+</body>
+</html>

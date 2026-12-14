@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily Ledger — mental math</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F5F3EE}button,input{font-family:inherit}</style>
+</helmet>
+<div style="min-height: 100vh; background: #F5F3EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<dc-import name="Nav" crumb="Mental math" hint-size="100%,73px"></dc-import>
+
+<div style="max-width: 1440px; margin: 0 auto; padding: 26px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 22px">
+  <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 16px">
+    <div>
+      <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 40px; font-weight: 500; letter-spacing: -0.015em">Mental math</h1>
+      <div style="color: #5E5A52">Score = correct answers per minute, minus wrong ones</div>
+    </div>
+    <section style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{modes}}" as="m" hint-placeholder-count="6">
+        <button aria-pressed="{{m.sel}}" onClick="{{m.pick}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{m.border}}; background: {{m.bg}}; color: {{m.color}}; cursor: pointer">{{m.label}}</button>
+      </sc-for>
+    </section>
+    <section style="background: #1F2421; color: #F5F3EE; border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 16px; min-height: 360px">
+      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #C9C4B8"><span>{{modeName}} · 2 min</span><span style="font-variant-numeric: tabular-nums">1:24 left · 17 correct · 1 wrong</span></div>
+      <div style="font-family: Newsreader, Georgia, serif; font-size: 60px; text-align: center; margin: 28px 0 8px">{{question}}</div>
+      <label for="ans" style="font-size: 12px; color: #C9C4B8; text-align: center">{{hint}}</label>
+      <input id="ans" placeholder="{{placeholder}}" inputmode="decimal" style="align-self: center; width: 240px; text-align: center; padding: 14px; border-radius: 10px; border: 1px solid #4A524C; background: #2A302C; color: #F5F3EE; font-size: 24px">
+      <div style="text-align: center; font-size: 12px; color: #C9C4B8; margin-top: auto">Enter submits · wrong answers cost one point</div>
+    </section>
+    <section style="display: flex; gap: 10px; flex-wrap: wrap">
+      <button style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #D6D1C6; background: #FFFFFF; cursor: pointer">Duration: 2 min</button>
+      <button style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #D6D1C6; background: #FFFFFF; cursor: pointer">Numbers up to 2 digits × 2 digits</button>
+      <button style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: none; background: #1F4D3F; color: #FFFFFF; font-weight: 600; cursor: pointer">Restart</button>
+    </section>
+  </div>
+
+  <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 22px">
+    <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px">
+        <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Score, last 14 sessions</h2>
+        <span style="font-size: 12px; color: #5E5A52">Arithmetic, 2 min</span>
+      </div>
+      <div style="display: flex; align-items: flex-end; gap: 6px; height: 140px; border-bottom: 1px solid #E2DED5">
+        <sc-for list="{{trend}}" as="t" hint-placeholder-count="14">
+          <div style="flex: 1; height: {{t.h}}; background: {{t.c}}; border-radius: 3px 3px 0 0"></div>
+        </sc-for>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5E5A52; margin-top: 6px"><span>17 Nov</span><span>Best 64 · now 61</span><span>Today</span></div>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+      <h2 style="margin: 0 0 12px; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">By question type</h2>
+      <table style="width: 100%; border-collapse: collapse">
+        <thead><tr style="text-align: left; font-size: 12px; color: #5E5A52"><th style="padding: 6px; font-weight: 500">Type</th><th style="padding: 6px; font-weight: 500">Accuracy</th><th style="padding: 6px; font-weight: 500">Avg. time</th></tr></thead>
+        <tbody>
+          <sc-for list="{{types}}" as="t" hint-placeholder-count="6">
+            <tr style="border-top: 1px solid #F0EDE6"><td style="padding: 8px 6px">{{t.n}}</td><td style="padding: 8px 6px">{{t.a}}</td><td style="padding: 8px 6px; color: {{t.c}}; font-weight: {{t.w}}">{{t.s}}</td></tr>
+          </sc-for>
+        </tbody>
+      </table>
+      <div style="font-size: 12px; color: #8A4B12; margin-top: 10px">Slowest: dividing by 7 and fractions with unlike denominators. These come up more often next session.</div>
+    </section>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { m: 1 }; }
+  renderVals() {
+    const M = [
+      ['Arithmetic', '47 × 23', 'Answer', '1081'], ['Fractions', '3/8 + 5/12', 'Answer as a fraction', '19/24'], ['Percentages', '17.5% of 640', 'Answer', '112'],
+      ['Fraction → decimal', '5/16', 'Decimal, 4 places', '0.3125'], ['Sequences', '2, 6, 12, 20, 30, ?', 'Next number', '42'], ['Estimation', '√850', 'Within 2%', '29.15']
+    ];
+    const modes = M.map((m, i) => { const on = i === this.state.m; return { label: m[0], sel: on ? 'true' : 'false', bg: on ? '#1A1A1A' : '#FFFFFF', color: on ? '#FFFFFF' : '#1A1A1A', border: on ? '#1A1A1A' : '#D6D1C6', pick: () => this.setState({ m: i }) }; });
+    const cur = M[this.state.m];
+    const scores = [38, 41, 40, 44, 46, 45, 49, 52, 51, 55, 58, 64, 60, 61];
+    const trend = scores.map((v, i) => ({ h: (v / 70 * 100).toFixed(0) + '%', c: i === scores.length - 1 ? '#1F4D3F' : v === 64 ? '#B5651D' : '#8FB1A2' }));
+    const types = [['Addition', '99%', '1.1 s'], ['Subtraction', '98%', '1.4 s'], ['Multiplication 2×2', '93%', '3.8 s'], ['Division by 7', '86%', '5.2 s'], ['Fractions, unlike denominators', '81%', '6.9 s'], ['Percentages', '95%', '2.9 s']]
+      .map((t) => { const slow = parseFloat(t[2]) > 5; return { n: t[0], a: t[1], s: t[2], c: slow ? '#8A4B12' : '#1A1A1A', w: slow ? '600' : '400' }; });
+    return { modes, modeName: cur[0], question: cur[1], hint: cur[2], placeholder: cur[3], trend, types };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily Ledger — analytics</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F5F3EE}button{font-family:inherit}</style>
+</helmet>
+<div style="min-height: 100vh; background: #F5F3EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<dc-import name="Nav" crumb="Analytics" hint-size="100%,73px"></dc-import>
+
+<div style="max-width: 1440px; margin: 0 auto; padding: 26px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+  <section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+    <div>
+      <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 40px; font-weight: 500; letter-spacing: -0.015em">Analytics</h1>
+      <div style="color: #5E5A52">Last 8 weeks · 19 Oct – 14 Dec</div>
+    </div>
+    <div role="tablist" style="display: flex; gap: 4px; background: #EDE9E0; padding: 4px; border-radius: 10px">
+      <sc-for list="{{ranges}}" as="r" hint-placeholder-count="3">
+        <button role="tab" aria-selected="{{r.sel}}" onClick="{{r.pick}}" style="min-height: 40px; padding: 0 14px; border: none; border-radius: 7px; background: {{r.bg}}; font-weight: {{r.w}}; cursor: pointer; color: #1A1A1A">{{r.l}}</button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+    <sc-for list="{{rates}}" as="t" hint-placeholder-count="4">
+      <div style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 14px 16px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 600">{{t.n}}</span><span style="font-family: Newsreader, Georgia, serif; font-size: 26px">{{t.p}}</span></div>
+        <div style="font-size: 12px; color: #5E5A52; margin-bottom: 10px">days done · {{t.d}}</div>
+        <div style="display: flex; align-items: flex-end; gap: 4px; height: 56px">
+          <sc-for list="{{t.bars}}" as="b" hint-placeholder-count="8"><div style="flex: 1; height: {{b.h}}; background: {{b.c}}; border-radius: 2px 2px 0 0"></div></sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 22px">
+    <section style="flex: 1 1 460px; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+      <h2 style="margin: 0 0 4px; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Where your time went</h2>
+      <div style="font-size: 12px; color: #5E5A52; margin-bottom: 14px">Average per week, from logged sessions and timed trainers</div>
+      <sc-for list="{{time}}" as="t" hint-placeholder-count="6">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px">
+          <div style="width: 150px; font-size: 13px">{{t.n}}</div>
+          <div style="flex: 1; height: 14px; background: #F1EEE7; border-radius: 4px; overflow: hidden"><div style="height: 100%; width: {{t.w}}; background: {{t.c}}"></div></div>
+          <div style="width: 64px; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums">{{t.v}}</div>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="flex: 1 1 460px; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+      <h2 style="margin: 0 0 4px; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Trainer scores</h2>
+      <div style="display: flex; gap: 16px; font-size: 12px; color: #5E5A52; margin-bottom: 10px">
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 3px; background: #1F4D3F"></span>Mental math (per min)</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 3px; background: #B5651D"></span>Map quiz accuracy (%)</span>
+      </div>
+      <svg role="img" aria-label="Mental math score rose from 38 to 61; map quiz accuracy rose from 62 to 74 percent" width="100%" height="190" viewBox="0 0 500 190" preserveAspectRatio="none">
+        <g stroke="#EDE9E0" stroke-width="1"><line x1="0" y1="10" x2="500" y2="10"></line><line x1="0" y1="70" x2="500" y2="70"></line><line x1="0" y1="130" x2="500" y2="130"></line><line x1="0" y1="185" x2="500" y2="185"></line></g>
+        <polyline fill="none" stroke="#1F4D3F" stroke-width="3" points="0,140 71,128 142,118 214,104 285,92 357,78 428,62 500,58"></polyline>
+        <polyline fill="none" stroke="#B5651D" stroke-width="3" points="0,96 71,92 142,94 214,84 285,80 357,74 428,70 500,66"></polyline>
+      </svg>
+      <div style="display: flex; justify-content: space-between; font-size: 11px; color: #5E5A52"><span>Week 43</span><span>Week 47</span><span>Week 51</span></div>
+    </section>
+  </div>
+
+  <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+    <h2 style="margin: 0 0 4px; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Patterns</h2>
+    <div style="font-size: 12px; color: #5E5A52; margin-bottom: 12px">Computed from your data. These are correlations, not causes.</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px">
+      <sc-for list="{{patterns}}" as="p" hint-placeholder-count="3">
+        <div style="border: 1px solid #E2DED5; border-radius: 10px; padding: 14px">
+          <div style="font-family: Newsreader, Georgia, serif; font-size: 26px">{{p.big}}</div>
+          <div style="font-size: 13px; color: #3A3732">{{p.text}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { r: 0 }; }
+  renderVals() {
+    const G = '#1F4D3F';
+    const ranges = ['8 weeks', '6 months', 'Year'].map((l, i) => ({ l, sel: i === this.state.r ? 'true' : 'false', bg: i === this.state.r ? '#FFFFFF' : 'transparent', w: i === this.state.r ? '600' : '400', pick: () => this.setState({ r: i }) }));
+    const R = (n, d, wk) => { const avg = Math.round(wk.reduce((a, b) => a + b, 0) / wk.length / 7 * 100); return { n, d, p: avg + '%', bars: wk.map((v, i) => ({ h: (v / 7 * 100).toFixed(0) + '%', c: i === wk.length - 1 ? G : '#8FB1A2' })) }; };
+    const rates = [R('USACO Guide', '~45 min', [4, 5, 5, 6, 5, 6, 6, 5]), R('Morning briefing', '~20 min', [6, 7, 6, 7, 7, 6, 7, 7]), R('Piano', '~30 min', [5, 5, 4, 6, 6, 5, 6, 6]), R('Sport', '~30 min', [3, 4, 4, 3, 5, 4, 5, 4])];
+    const T = [['Competitive programming', 290], ['Piano', 205], ['Sport', 150], ['News', 140], ['Italian', 55], ['Mental math & maps', 45]];
+    const time = T.map((t) => ({ n: t[0], v: Math.floor(t[1] / 60) + ' h ' + String(t[1] % 60).padStart(2, '0'), w: (t[1] / 300 * 100).toFixed(0) + '%', c: G }));
+    const patterns = [
+      { big: '84% vs 62%', text: 'USACO done on days with a morning workout, compared with days without one' },
+      { big: '91% vs 58%', text: 'Pieces rated solid or better when reviewed on time, compared with more than a week overdue' },
+      { big: 'Thursday', text: 'Your weakest weekday: 2.4 of 4 core tasks on average' }
+    ];
+    return { ranges, rates, time, patterns };
+  }
+}
+</script>
+</body>
+</html>

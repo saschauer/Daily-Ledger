@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily Ledger — phone: workout</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F5F3EE}button{font-family:inherit}input{font-family:inherit}</style>
+</helmet>
+<div style="width: 390px; height: 844px; overflow: hidden; background: #F5F3EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; display: flex; flex-direction: column">
+<dc-import name="Nav" crumb="Sport" sub="Session" compact="{{ true }}" hint-size="100%,69px"></dc-import>
+
+<div style="padding: 14px 16px 8px; display: flex; justify-content: space-between; align-items: center">
+  <div>
+    <div style="font-size: 12px; color: #5E5A52">Strength B · started 17:42</div>
+    <div style="font-family: Newsreader, Georgia, serif; font-size: 30px; font-variant-numeric: tabular-nums">18:24</div>
+  </div>
+  <div style="text-align: right">
+    <div style="font-size: 12px; color: #5E5A52">Rest</div>
+    <div style="font-size: 22px; font-weight: 600; color: #8A4B12; font-variant-numeric: tabular-nums">0:54</div>
+  </div>
+</div>
+
+<div style="flex: 1; overflow-y: auto; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 12px">
+  <sc-for list="{{exercises}}" as="e" hint-placeholder-count="3">
+    <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <div style="font-weight: 600; font-size: 16px">{{e.name}}</div>
+        <div style="font-size: 12px; color: #5E5A52">{{e.last}}</div>
+      </div>
+      <div style="display: grid; grid-template-columns: 28px 1fr 1fr 52px; gap: 8px; align-items: center; font-size: 12px; color: #5E5A52; margin: 10px 0 6px">
+        <span>Set</span><span>kg</span><span>Reps</span><span></span>
+      </div>
+      <sc-for list="{{e.sets}}" as="s" hint-placeholder-count="3">
+        <div style="display: grid; grid-template-columns: 28px 1fr 1fr 52px; gap: 8px; align-items: center; margin-bottom: 6px">
+          <span style="font-weight: 600">{{s.n}}</span>
+          <input aria-label="Weight in kg" value="{{s.kg}}" inputmode="decimal" style="height: 44px; border-radius: 8px; border: 1px solid #D6D1C6; padding: 0 10px; font-size: 16px; background: {{s.fieldBg}}; min-width: 0">
+          <input aria-label="Repetitions" value="{{s.reps}}" inputmode="numeric" style="height: 44px; border-radius: 8px; border: 1px solid #D6D1C6; padding: 0 10px; font-size: 16px; background: {{s.fieldBg}}; min-width: 0">
+          <button aria-label="Mark set done" aria-pressed="{{s.done}}" onClick="{{s.toggle}}" style="height: 44px; border-radius: 8px; border: 1px solid {{s.border}}; background: {{s.bg}}; color: {{s.color}}; cursor: pointer; display: flex; align-items: center; justify-content: center">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+          </button>
+        </div>
+      </sc-for>
+    </section>
+  </sc-for>
+  <button style="min-height: 44px; border-radius: 10px; border: 1px dashed #B8B2A6; background: transparent; color: #1A1A1A; font-weight: 500; cursor: pointer">Add exercise</button>
+</div>
+
+<div style="padding: 12px 16px 20px; border-top: 1px solid #E2DED5; background: #FBFAF7; display: flex; gap: 10px">
+  <button style="flex: 1; min-height: 50px; border-radius: 10px; border: 1px solid #D6D1C6; background: #FFFFFF; font-weight: 500; cursor: pointer">Effort: 7</button>
+  <button style="flex: 2; min-height: 50px; border-radius: 10px; border: none; background: #1F4D3F; color: #FFFFFF; font-weight: 600; font-size: 15px; cursor: pointer">Finish · {{doneSets}} sets</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { done: { 'a1': true, 'a2': true, 'a3': true, 'b1': true } }; }
+  renderVals() {
+    const G = '#1F4D3F';
+    const base = [
+      { id: 'a', name: 'Seated row', last: 'Last: 3 × 10 @ 45 kg', sets: [['45', '10'], ['45', '10'], ['47.5', '8']] },
+      { id: 'b', name: 'Shoulder press', last: 'Last: 3 × 10 @ 20 kg', sets: [['20', '10'], ['20', '10'], ['22.5', '8']] },
+      { id: 'c', name: 'Reverse lunges', last: 'Last: 3 × 12 @ 8 kg', sets: [['8', '12'], ['8', '12']] }
+    ];
+    let doneSets = 0;
+    const exercises = base.map((e) => ({ name: e.name, last: e.last, sets: e.sets.map((s, i) => {
+      const id = e.id + (i + 1); const d = !!this.state.done[id]; if (d) doneSets++;
+      return { n: i + 1, kg: s[0], reps: s[1], done: d ? 'true' : 'false', bg: d ? G : '#FFFFFF', color: d ? '#FFFFFF' : '#1A1A1A', border: d ? G : '#D6D1C6', fieldBg: d ? '#F1F5F3' : '#FFFFFF',
+        toggle: () => this.setState({ done: { ...this.state.done, [id]: !this.state.done[id] } }) };
+    }) }));
+    return { exercises, doneSets };
+  }
+}
+</script>
+</body>
+</html>

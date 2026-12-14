@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily Ledger — navigation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #1A1A1A; line-height: 1.45">
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px {{pad}}; border-bottom: 1px solid #E2DED5; background: #FBFAF7">
+  <div style="display: flex; align-items: center; gap: 14px; min-width: 0">
+    <button aria-label="Open menu" onClick="{{toggle}}" style="flex: 0 0 44px; width: 44px; height: 44px; border-radius: 8px; border: 1px solid #D6D1C6; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #1A1A1A">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+    <div style="min-width: 0">
+      <nav aria-label="Breadcrumb" style="font-size: 12px; color: #5E5A52; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">
+        <a href="Main.dc.html" style="color: #5E5A52; text-decoration: none">Ledger</a>
+        <sc-for list="{{crumbs}}" as="c" hint-placeholder-count="1"><span aria-hidden="true"> › </span><span style="color: {{c.color}}; font-weight: {{c.weight}}">{{c.label}}</span></sc-for>
+      </nav>
+      <div style="display: flex; align-items: baseline; gap: 12px">
+        <div style="font-family: Newsreader, Georgia, serif; font-size: {{titleSize}}; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap">{{title}}</div>
+        <sc-if value="{{showDate}}" hint-placeholder-val="{{ true }}"><div style="color: #5E5A52; white-space: nowrap">Monday, 14 December 2026</div></sc-if>
+      </div>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px">
+    <div title="All-core streak" style="display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; background: #1F4D3F; color: #FFFFFF; font-weight: 600; white-space: nowrap">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4.5 2-7.5 2 1.2 3 3 3 5"></path></svg>
+      {{streakText}}
+    </div>
+    <sc-if value="{{showDate}}" hint-placeholder-val="{{ true }}">
+      <a href="Settings.dc.html" aria-label="Account and settings" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; border: 1px solid #D6D1C6; background: #EDE9E0; font-weight: 600; color: #1A1A1A; display: flex; align-items: center; justify-content: center; text-decoration: none">SA</a>
+    </sc-if>
+  </div>
+</header>
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+  <div style="position: fixed; inset: 0; background: rgba(26,26,26,0.32); z-index: 50">
+    <nav aria-label="Main menu" style="width: 300px; max-width: 86vw; height: 100%; overflow-y: auto; background: #FBFAF7; border-right: 1px solid #E2DED5; padding: 16px 18px; box-sizing: border-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
+        <div style="font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Daily Ledger</div>
+        <button aria-label="Close menu" onClick="{{toggle}}" style="width: 44px; height: 44px; border: none; background: transparent; cursor: pointer; color: #1A1A1A">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <sc-for list="{{menu}}" as="m" hint-placeholder-count="18">
+        <sc-if value="{{m.head}}" hint-placeholder-val="{{ false }}">
+          <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5A52; padding: 16px 12px 6px">{{m.label}}</div>
+        </sc-if>
+        <sc-if value="{{m.link}}" hint-placeholder-val="{{ true }}">
+          <a href="{{m.href}}" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #1A1A1A; background: {{m.bg}}; font-weight: {{m.weight}}">
+            <span>{{m.label}}</span><span style="color: #5E5A52; font-size: 12px">{{m.hint}}</span>
+          </a>
+        </sc-if>
+      </sc-for>
+    </nav>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"crumb":{"editor":"text","default":"Today"},"sub":{"editor":"text","default":""},"compact":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":72}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { open: false }; }
+  renderVals() {
+    const crumb = this.props.crumb ?? 'Today';
+    const sub = this.props.sub ?? '';
+    const compact = !!this.props.compact;
+    const crumbs = [{ label: crumb, color: sub ? '#5E5A52' : '#1A1A1A', weight: sub ? '400' : '500' }];
+    if (sub) crumbs.push({ label: sub, color: '#1A1A1A', weight: '500' });
+    const items = [
+      ['Daily', null], ['Today', 'Main.dc.html', ''], ['History', 'History.dc.html', ''], ['Analytics', 'Analytics.dc.html', ''],
+      ['Training', null], ['Sport', 'Sport.dc.html', ''], ['Training plan', 'TrainingPlan.dc.html', 'sport'], ['Piano', 'Piano.dc.html', ''], ['Repertoire', 'PianoRepertoire.dc.html', 'piano'], ['Mental math', 'MentalMath.dc.html', ''], ['Map quiz', 'MapQuiz.dc.html', ''],
+      ['Language', null], ['Library', 'Library.dc.html', 'Italian'], ['Italian reader', 'Reader.dc.html', ''], ['Vocabulary', 'Vocab.dc.html', '12 due'],
+      ['System', null], ['Sources', 'Sources.dc.html', ''], ['Settings', 'Settings.dc.html', '']
+    ];
+    const here = sub || crumb;
+    const menu = items.map((m) => {
+      const head = m[1] === null;
+      const on = !head && m[0] === here;
+      return { label: m[0], href: m[1] || '#', hint: m[2] || '', head, link: !head, bg: on ? '#EDE9E0' : 'transparent', weight: on ? '600' : '400' };
+    });
+    return {
+      crumbs, menu, open: this.state.open, toggle: () => this.setState({ open: !this.state.open }),
+      title: compact ? (sub || crumb) : 'Daily Ledger', titleSize: compact ? '20px' : '24px',
+      showDate: !compact, pad: compact ? '16px' : '32px', streakText: compact ? '4' : 'All-core streak · 4 days'
+    };
+  }
+}
+</script>
+</body>
+</html>

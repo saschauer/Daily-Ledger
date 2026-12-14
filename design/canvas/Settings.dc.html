@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily Ledger — settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F5F3EE}button,input,select{font-family:inherit}</style>
+</helmet>
+<div style="min-height: 100vh; background: #F5F3EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<dc-import name="Nav" crumb="Settings" hint-size="100%,73px"></dc-import>
+
+<div style="max-width: 1100px; margin: 0 auto; padding: 26px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+  <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 40px; font-weight: 500; letter-spacing: -0.015em">Settings</h1>
+
+  <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px">
+      <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Daily list</h2>
+      <button style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #D6D1C6; background: #FFFFFF; cursor: pointer">Add task</button>
+    </div>
+    <div style="overflow-x: auto">
+      <table style="width: 100%; border-collapse: collapse; min-width: 760px">
+        <thead><tr style="text-align: left; font-size: 12px; color: #5E5A52"><th style="padding: 10px 6px; font-weight: 500">Task</th><th style="padding: 10px 6px; font-weight: 500">Tier</th><th style="padding: 10px 6px; font-weight: 500">Days</th><th style="padding: 10px 6px; font-weight: 500">Minimum version (still counts)</th><th style="padding: 10px 6px; font-weight: 500">Done when</th></tr></thead>
+        <tbody>
+          <sc-for list="{{tasks}}" as="t" hint-placeholder-count="8">
+            <tr style="border-top: 1px solid #F0EDE6">
+              <td style="padding: 9px 6px; font-weight: 600">{{t.n}}</td>
+              <td style="padding: 9px 6px"><span style="font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 6px; background: {{t.bg}}; color: {{t.fg}}">{{t.tier}}</span></td>
+              <td style="padding: 9px 6px">{{t.days}}</td>
+              <td style="padding: 9px 6px; color: #3A3732">{{t.min}}</td>
+              <td style="padding: 9px 6px; color: #5E5A52">{{t.done}}</td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 22px">
+    <section style="flex: 1 1 380px; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Streak rules</h2>
+      <sc-for list="{{rules}}" as="r" hint-placeholder-count="4">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; border-top: 1px solid #F0EDE6">
+          <div><div style="font-weight: 500">{{r.n}}</div><div style="font-size: 12px; color: #5E5A52">{{r.d}}</div></div>
+          <span style="font-weight: 600; white-space: nowrap">{{r.v}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+      <h2 style="margin: 0 0 10px; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Connections</h2>
+      <sc-for list="{{conns}}" as="c" hint-placeholder-count="6">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #F0EDE6">
+          <div><div style="font-weight: 500">{{c.n}}</div><div style="font-size: 12px; color: #5E5A52">{{c.d}}</div></div>
+          <span style="font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 6px; background: {{c.bg}}; white-space: nowrap">{{c.s}}</span>
+        </div>
+      </sc-for>
+    </section>
+  </div>
+
+  <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px">
+    <div>
+      <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600">Account &amp; data</h2>
+      <div style="font-size: 13px; color: #5E5A52">Signed in with GitHub as saschauer · sign-ups closed · data stored in Supabase (EU region)</div>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+      <button style="min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #D6D1C6; background: #FFFFFF; cursor: pointer">Export all data (CSV)</button>
+      <button style="min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #D6D1C6; background: #FFFFFF; cursor: pointer">Sign out</button>
+    </div>
+  </section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tier = { Core: ['#1F4D3F', '#FFFFFF'], Rotation: ['#C8D6CF', '#1A1A1A'], Optional: ['#F1EEE7', '#1A1A1A'] };
+    const T = (n, t, days, min, done) => ({ n, tier: t, days, min, done, bg: tier[t][0], fg: tier[t][1] });
+    const tasks = [
+      T('USACO Guide', 'Core', 'Every day', 'Read the module section, no problem', 'Marked by you'),
+      T('Morning briefing', 'Core', 'Every day', 'One briefing instead of two', 'Marked by you'),
+      T('Piano', 'Core', 'Every day', '10 min: due reviews only', 'Practice log saved'),
+      T('Sport', 'Core', 'Planned days', '15 min minimum day', 'Session logged'),
+      T('LeetCode', 'Rotation', 'Mon · Wed · Fri', '—', 'Synced (unofficial API)'),
+      T('Quant puzzle', 'Rotation', 'Tue · Thu', '—', 'Marked by you'),
+      T('Codeforces virtual', 'Rotation', 'Sat', '—', 'Synced (official API)'),
+      T('Italian reader', 'Optional', 'Any day', '—', 'Article finished'),
+      T('Mental math', 'Optional', 'Any day', '—', 'Sprint finished')
+    ];
+    const rules = [
+      { n: 'Day starts at', d: 'Late nights count for the day before', v: '04:00' },
+      { n: 'Rest days', d: 'Pause all streaks instead of breaking them', v: '1 per week' },
+      { n: 'Busy days from calendar', d: 'Events tagged #busy switch tasks to their minimum', v: 'On' },
+      { n: 'Big streak counts', d: 'Only when every core task is done', v: 'Core only' }
+    ];
+    const conns = [
+      { n: 'Calendar', d: 'Private iCal feed URL · checked every hour', s: 'Connected', bg: '#E6EDE9' },
+      { n: 'Duolingo', d: 'Username · Spanish course · unofficial endpoint', s: 'Connected', bg: '#E6EDE9' },
+      { n: 'Codeforces', d: 'Handle · official API', s: 'Connected', bg: '#E6EDE9' },
+      { n: 'LeetCode', d: 'Username · unofficial API, may break', s: 'Connected', bg: '#E6EDE9' },
+      { n: 'DeepL', d: 'API key kept on the server · 500 000 chars/month free', s: 'Key saved', bg: '#E6EDE9' },
+      { n: 'Browser extension', d: 'Desktop Brave · pairs with your account', s: 'Not paired', bg: '#F6EBDD' }
+    ];
+    return { tasks, rules, conns };
+  }
+}
+</script>
+</body>
+</html>

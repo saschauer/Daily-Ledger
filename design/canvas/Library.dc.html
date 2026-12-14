@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily Ledger — Italian library</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F5F3EE}button{font-family:inherit}.tip{position:relative;border-bottom:1px dotted #8A847A;cursor:help}.tip:hover::after{content:attr(data-tip);position:absolute;left:0;top:130%;z-index:20;width:280px;background:#1F2421;color:#F5F3EE;font-size:12px;font-weight:400;line-height:1.4;padding:8px 10px;border-radius:8px}</style>
+</helmet>
+<div style="min-height: 100vh; background: #F5F3EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<dc-import name="Nav" crumb="Library" hint-size="100%,73px"></dc-import>
+
+<div style="max-width: 1440px; margin: 0 auto; padding: 26px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+  <section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+    <div>
+      <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 40px; font-weight: 500; letter-spacing: -0.015em">Italian library</h1>
+      <div style="color: #5E5A52">Public-domain texts, ordered from easy to hard. Each text is downloaded from its source and checked, never retyped.</div>
+    </div>
+    <div style="display: flex; gap: 22px; text-align: right">
+      <div><div style="font-size: 12px; color: #5E5A52">Words you know</div><div style="font-family: Newsreader, Georgia, serif; font-size: 26px">1 840</div></div>
+      <div><div style="font-size: 12px; color: #5E5A52">Your level (estimate)</div><div style="font-family: Newsreader, Georgia, serif; font-size: 26px">B1</div></div>
+    </div>
+  </section>
+
+  <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{levels}}" as="l" hint-placeholder-count="5">
+        <button onClick="{{l.pick}}" aria-pressed="{{l.sel}}" style="padding: 12px; border-radius: 8px; border: 2px solid {{l.border}}; background: {{l.bg}}; color: {{l.color}}; cursor: pointer; text-align: left">
+          <div style="font-weight: 700; font-size: 18px">{{l.code}}</div>
+          <div style="font-size: 12px; opacity: 0.85">{{l.desc}}</div>
+        </button>
+      </sc-for>
+    </div>
+    <div style="font-size: 12px; color: #5E5A52; margin-top: 10px"><span class="tip" data-tip="Each text gets a difficulty score from its word-frequency profile, sentence length and the grammar it uses. Your coverage is the share of its words already in your dictionary. Reading research (Hu &amp; Nation, 2000) puts comfortable reading at about 98% known words; 95% works with look-ups.">How levels are computed</span> · texts move up the list as your known words grow</div>
+  </section>
+
+  <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 6px 18px 12px">
+    <div style="overflow-x: auto">
+      <table style="width: 100%; border-collapse: collapse; min-width: 1040px">
+        <thead><tr style="text-align: left; font-size: 12px; color: #5E5A52">
+          <th style="padding: 12px 6px; font-weight: 500">Text</th><th style="padding: 12px 6px; font-weight: 500">Author</th><th style="padding: 12px 6px; font-weight: 500">Level</th><th style="padding: 12px 6px; font-weight: 500">Your coverage</th><th style="padding: 12px 6px; font-weight: 500">New grammar</th><th style="padding: 12px 6px; font-weight: 500">Source</th><th style="padding: 12px 6px; font-weight: 500">Verified</th><th style="padding: 12px 6px; font-weight: 500"></th>
+        </tr></thead>
+        <tbody>
+          <sc-for list="{{texts}}" as="t" hint-placeholder-count="8">
+            <tr style="border-top: 1px solid #F0EDE6">
+              <td style="padding: 10px 6px"><div style="font-family: Newsreader, Georgia, serif; font-size: 17px; font-weight: 500" lang="it">{{t.title}}</div><div style="font-size: 12px; color: #5E5A52">{{t.meta}}</div></td>
+              <td style="padding: 10px 6px">{{t.author}}</td>
+              <td style="padding: 10px 6px; font-weight: 600">{{t.level}}</td>
+              <td style="padding: 10px 6px"><div style="display: flex; align-items: center; gap: 8px"><div style="width: 70px; height: 6px; background: #EDE9E0; border-radius: 999px; overflow: hidden"><div style="height: 100%; width: {{t.cov}}; background: {{t.covC}}"></div></div><span style="font-size: 12px">{{t.cov}}</span></div></td>
+              <td style="padding: 10px 6px; color: #3A3732">{{t.gram}}</td>
+              <td style="padding: 10px 6px; color: #5E5A52">{{t.src}}</td>
+              <td style="padding: 10px 6px"><span class="tip" data-tip="{{t.vtip}}" style="font-size: 12px; font-weight: 600; color: {{t.vc}}">{{t.v}}</span></td>
+              <td style="padding: 10px 6px"><a href="Reader.dc.html" style="font-size: 13px; color: #1F4D3F; white-space: nowrap">{{t.action}}</a></td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px">
+    <div style="background: #1F2421; color: #F5F3EE; border-radius: 12px; padding: 18px">
+      <div style="font-weight: 600; margin-bottom: 6px">How a text gets in</div>
+      <div style="font-size: 13px; color: #D8D3C8">1. A script downloads it from Wikisource. 2. It downloads the same work again from a second source. 3. Both are normalised (spacing, quotes) and compared. 4. Only a match is stored, with its SHA-256 hash and the source link. No AI writes or edits the text.</div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 18px">
+      <div style="font-weight: 600; margin-bottom: 6px">Modern writing</div>
+      <div style="font-size: 13px; color: #3A3732">Current articles (Il Post, Internazionale) are copyrighted, so they stay links. The reader can still look up words while you read them on the original site.</div>
+    </div>
+  </section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { lv: 'B1' }; }
+  renderVals() {
+    const G = '#1F4D3F';
+    const L = [['A2', 'Fairy tales, short chapters'], ['B1', 'Children’s classics'], ['B2', 'Short stories'], ['C1', 'Novels'], ['C2', 'Classics and essays']];
+    const levels = L.map((l) => { const on = l[0] === this.state.lv; return { code: l[0], desc: l[1], sel: on ? 'true' : 'false', bg: on ? G : '#FFFFFF', color: on ? '#FFFFFF' : '#1A1A1A', border: on ? G : '#E2DED5', pick: () => this.setState({ lv: l[0] }) }; });
+    const T = (title, meta, author, level, cov, gram, src, v, action) => ({ title, meta, author, level, cov: cov + '%', covC: cov >= 95 ? G : cov >= 90 ? '#8FB1A2' : '#B5651D', gram, src, v: v ? '✓ match' : 'pending', vc: v ? G : '#8A4B12',
+      vtip: v ? 'Wikisource and Liber Liber editions compared after normalising; identical. Hash stored with the text.' : 'Downloaded once; waiting for the second-source comparison.', action });
+    const all = [
+      T('C’era una volta…', 'Fiabe, 1882 · 12 tales', 'Luigi Capuana (d. 1915)', 'A2', 97, 'passato prossimo, imperfetto', 'Wikisource', true, 'Done'),
+      T('Le avventure di Pinocchio', '1883 · 36 chapters', 'Carlo Collodi (d. 1890)', 'B1', 94, 'passato remoto (narration)', 'Wikisource', true, 'Continue · ch. 12'),
+      T('Cuore', '1886 · diary + monthly stories', 'Edmondo De Amicis (d. 1908)', 'B1', 92, 'congiuntivo presente', 'Wikisource', true, 'Start'),
+      T('Rosso Malpelo', '1878 · short story', 'Giovanni Verga (d. 1922)', 'B2', 88, 'discorso indiretto libero', 'Wikisource', true, 'Start'),
+      T('La giara', '1909 · short story', 'Luigi Pirandello (d. 1936)', 'B2', 89, 'congiuntivo imperfetto', 'Wikisource', false, 'Start'),
+      T('Il fu Mattia Pascal', '1904 · novel', 'Luigi Pirandello (d. 1936)', 'C1', 85, 'periodo ipotetico', 'Liber Liber', false, 'Start'),
+      T('La coscienza di Zeno', '1923 · novel', 'Italo Svevo (d. 1928)', 'C1', 84, 'trapassato remoto', 'Wikisource', true, 'Start'),
+      T('I promessi sposi', '1840 edition · novel', 'Alessandro Manzoni (d. 1873)', 'C2', 79, 'literary forms, enclitics', 'Wikisource', true, 'Start')
+    ];
+    return { levels, texts: all };
+  }
+}
+</script>
+</body>
+</html>
