@@ -20,12 +20,16 @@ for (const f of fc.features) {
   if (!d) continue;
   const rd = round(d);
   if (c && c.region === 'Europe' && c.independent) {
-    quiz.push({ id: c.cca3, name: c.name.common, capital: (c.capital || [])[0] || '', d: rd });
+    // Tiny countries get a clickable circle at their centre (like Seterra).
+    const area = path.area(f), [cx, cy] = path.centroid(f);
+    quiz.push({ id: c.cca3, name: c.name.common, capital: (c.capital || [])[0] || '', d: rd,
+      ...(area < 40 ? { dot: [Math.round(cx), Math.round(cy)] } : {}) });
   } else {
     context.push(rd);
   }
 }
 quiz.sort((a, b) => a.name.localeCompare(b.name));
-writeFileSync('europe.json', JSON.stringify({ quiz, context }));
+const meta = { source: 'Natural Earth via world-atlas 2.0.2 (public domain); names and capitals: mledoze/countries via world-countries 5.1.0 (ODbL)', width: W, height: H };
+writeFileSync('../../public/data/europe.json', JSON.stringify({ meta, quiz, context }));
 console.log('quiz', quiz.length, 'context', context.length, 'bytes', JSON.stringify({ quiz, context }).length);
 console.log(quiz.map((q) => q.name + ':' + q.capital).join(', '));

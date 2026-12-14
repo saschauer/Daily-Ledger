@@ -8,3 +8,7 @@
 5. **Italian** — text import + verification pipeline, library, reader (DeepL + Wiktionary), vocabulary (FSRS).
 6. **Piano** — repertoire with sources, IMSLP lookup, FSRS reviews, ABRSM self-assessment, metronome, sight-reading (VexFlow).
 7. **Widgets** — Scriptable scripts for small/medium widgets.
+
+## Status 2026-12-15
+Built (in review): 1 Ledger, 2 Sport, 3 Trainers, 4 Analytics + Sources + Codeforces, 5 Italian (pipeline, reader, vocabulary), 6 Piano (repertoire, reviews, self-assessment, metronome), 7 Widgets.
+Not built yet: calendar (iCal) sync, LeetCode and Duolingo sync (unofficial endpoints), scheduled syncs with pg_cron, sight-reading generator (VexFlow), composer timeline, exercise pictures from wger, more map regions, more library works.

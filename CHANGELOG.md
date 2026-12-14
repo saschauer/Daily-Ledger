@@ -1,5 +1,42 @@
 # Changelog
 
+## 2026-12-15 (v1.7 Analytics, widgets, Codeforces)
+- Analytics: core completion per week, per-task streaks, sport sets, piano minutes, math and map best per week, words saved, Codeforces solved per week.
+- Sources page listing every outside source and how it is checked.
+- iPhone widgets: per-user widget link (only its SHA-256 stored, can be turned off), Scriptable script with "streak" (small) and "today" (medium) layouts, step-by-step guide. Edge Function `widget` (no login, token only).
+- Codeforces sync from the official API (Edge Function `codeforces`, "Sync now" in Analytics).
+- Migration `20261215010000_widgets_codeforces.sql`. All menu items are now built; placeholder page removed.
+
+## 2026-12-14 (night, v1.6 Italian)
+- Library pipeline (`tools/library/`): downloads each work from two transcriptions, publishes only chapters that match letter for letter, stores SHA-256 and the Gulpease readability index. Runs as the manual GitHub Action “Build library” and pushes to branch `library-update` for review. First work: Pinocchio (Gutenberg #52484 vs #19517).
+- Reader: tap a word for Wiktionary definitions (CC BY-SA, linked), save it with its sentence; paragraph translation through the `translate` Edge Function (DeepL, needs `DEEPL_API_KEY`), marked as machine translation; mark chapters read.
+- Vocabulary: FSRS flashcards (Again/Hard/Good/Easy) with context sentence.
+- Migration `20261215000000_italian.sql`. Reading or reviewing ticks tasks linked to "italian".
+
+## 2026-12-14 (night, v1.5 Piano)
+- Piano area: Practice (log minutes and focus, FSRS reviews of repertoire pieces with Again/Hard/Good/Easy), Repertoire (Henle / ABRSM / RCM levels saved only with a source link, else "not checked"; IMSLP link or search), Skills (own 1–5 self-assessment with history; ABRSM linked, not copied), Metronome (Web Audio, accent, tap tempo).
+- `ts-fsrs` added for spaced repetition (shared with vocabulary).
+- Migration `20261214235000_piano.sql` (database refuses a level without its source).
+
+## 2026-12-14 (night, v1.4 Trainers)
+- Mental math: timed rounds (fractions, ×, ÷, percent, sequences, squares), equivalent answers accepted, solution + hint on mistakes, best score per setting. Generators checked by 2,000-round unit tests.
+- Map quiz (Europe, 45 countries): click / type name / type capital, Seterra colours, small countries as circles, round history and most-missed countries.
+- Map data now built into `public/data/europe.json` by `tools/map/gen.mjs` (pinned packages).
+- Migration `20261214230000_trainers.sql`. Logging a round ticks tasks linked to "math" / "maps".
+
+## 2026-12-14 (night, v1.3 Sport)
+- Sport area: Today (pick place, plan for today, log sets, treadmill), Plan (weekly plan builder with plan check: sets and days per muscle), History (sets per muscle last 7 days, best sets, sessions), Exercises (887 from free-exercise-db, filters, steps, flagged items).
+- Progression hint from ACSM 2009 (+2–10 % when 1–2 reps above target on every set).
+- Tasks can be linked to an area; logging sport ticks the Sport task automatically.
+- Migration `20261214220000_sport.sql`; `tools/exercises/build.mjs` with pinned commit and flag list.
+
+## 2026-12-14 (night, v1.2)
+- Admin page (scope a): accounts with block/unblock/delete, starter list for new accounts, machine and gym catalogue with sources.
+- Training places in Settings (home / gym / bodyweight) built from the catalogue; Bodycraft Elite added as a "not checked" catalogue row.
+- Delete my account (Settings), Edge Function `account`.
+- Privacy & legal notice page, readable without login.
+- Migration `20261214210000_admin_and_gym_catalogue.sql`.
+
 ## 2026-12-14 (late night, v1.1)
 - Stefan: set up Resend (domain verified, SMTP in Supabase), created the GitHub OAuth app and the Google OAuth client, enabled both providers.
 - Buttons react instantly (optimistic updates) with "Saved" / "Couldn't save" messages; failed saves roll back.

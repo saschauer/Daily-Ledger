@@ -5,6 +5,9 @@ import { useAuth } from '../auth';
 import type { useLedger } from '../lib/useLedger';
 import { toast } from '../lib/toast';
 import SetPassword from './SetPassword';
+import Places from '../components/Places';
+import * as apiCalls from '../lib/api';
+import { Link } from 'react-router-dom';
 
 type Ledger = ReturnType<typeof useLedger>;
 const DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
@@ -64,6 +67,13 @@ export default function Settings({ ledger }: { ledger: Ledger }) {
     toast('Exported 4 CSV files');
   }
 
+  async function deleteAccount() {
+    if (!confirm('Delete your account and all its data? This cannot be undone.')) return;
+    if (prompt('Type DELETE to confirm') !== 'DELETE') return;
+    try { await apiCalls.accountAction('delete_self'); await supabase?.auth.signOut(); }
+    catch (e) { toast(`Couldn't delete: ${(e as Error).message}`, 'error'); }
+  }
+
   return (
     <div className="page single">
       <h1 className="serif big">Settings</h1>
@@ -105,6 +115,11 @@ export default function Settings({ ledger }: { ledger: Ledger }) {
               </select>
             </label>
             <label>Minimum version (optional)<input value={draft.minimum ?? ''} maxLength={200} placeholder="e.g. 15 minutes" onChange={(e) => setDraft({ ...draft, minimum: e.target.value })} /></label>
+            <label>Ticks itself when you log in (optional)
+              <select value={draft.area ?? ''} onChange={(e) => setDraft({ ...draft, area: (e.target.value || null) as api.Area | null })}>
+                <option value="">— nothing, tick by hand —</option><option value="sport">Sport</option><option value="piano">Piano</option><option value="math">Mental math</option><option value="maps">Map quiz</option><option value="italian">Italian</option>
+              </select>
+            </label>
           </div>
           <div className="chips" role="group" aria-label="Days">
             {DAYS.map((d, i) => {
@@ -155,6 +170,8 @@ export default function Settings({ ledger }: { ledger: Ledger }) {
         </section>
       </div>
 
+      <Places />
+
       <section className="card">
         <div className="row-between">
           <div>
@@ -168,6 +185,10 @@ export default function Settings({ ledger }: { ledger: Ledger }) {
           </div>
         </div>
         {changingPw && <SetPassword embedded onDone={() => setChangingPw(false)} />}
+        <div className="row-between danger-zone">
+          <p className="muted small">Deleting your account removes all your tasks, history and settings immediately. Export first if you want a copy. <Link to="/privacy">Privacy &amp; legal notice</Link></p>
+          <button className="btn danger" onClick={() => void deleteAccount()}>Delete my account</button>
+        </div>
       </section>
     </div>
   );

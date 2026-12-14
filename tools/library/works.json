@@ -1,0 +1,16 @@
+{
+  "note": "Each work is downloaded from two independent transcriptions. Only chapters whose normalised text is identical are published. Nothing here is typed by hand or by an AI.",
+  "works": [
+    {
+      "id": "pinocchio",
+      "title": "Le avventure di Pinocchio",
+      "author": "Carlo Collodi",
+      "died": 1890,
+      "chapters": "^\\s*CAPITOLO\\s+[IVXLC]+\\.?\\s*$",
+      "sources": [
+        { "name": "Project Gutenberg #52484", "url": "https://www.gutenberg.org/cache/epub/52484/pg52484.txt", "page": "https://www.gutenberg.org/ebooks/52484" },
+        { "name": "Project Gutenberg #19517", "url": "https://www.gutenberg.org/cache/epub/19517/pg19517.txt", "page": "https://www.gutenberg.org/ebooks/19517" }
+      ]
+    }
+  ]
+}

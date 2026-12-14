@@ -1,0 +1,25 @@
+# Builds the Italian library: downloads each work from two sources, publishes only
+# chapters whose text matches, and pushes the result to the branch "library-update"
+# for review. Start it by hand: Actions → Build library → Run workflow.
+name: Build library
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/library/fetch.mjs
+      - name: Push to library-update
+        run: |
+          git config user.name "library-bot"
+          git config user.email "library-bot@users.noreply.github.com"
+          git checkout -B library-update
+          git add public/library
+          git commit -m "Library: rebuild from sources ($(date -u +%F))" || echo "no changes"
+          git push -f origin library-update
+          echo "Open a pull request from library-update to review the texts." >> "$GITHUB_STEP_SUMMARY"
+          cat public/library/report.json | head -c 60000 >> "$GITHUB_STEP_SUMMARY"
