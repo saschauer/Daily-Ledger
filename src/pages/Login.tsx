@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { supabase } from '../lib/supabase';
+import ProviderIcon from '../components/ProviderIcon';
 
 type Mode = 'signin' | 'signup' | 'link' | 'forgot';
 
@@ -80,9 +81,11 @@ export default function Login() {
           <>
             <div className="stack">
               <button className="btn wide provider" onClick={() => void oauth('google')}>
+                <ProviderIcon provider="google" />
                 Continue with Google
               </button>
               <button className="btn wide provider" onClick={() => void oauth('github')}>
+                <ProviderIcon provider="github" />
                 Continue with GitHub
               </button>
             </div>

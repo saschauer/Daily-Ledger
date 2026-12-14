@@ -254,7 +254,7 @@ h2.day-title { font-size: 28px; font-weight: 500; margin: 0 0 14px; }
 .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--sand); color: var(--ink); display: grid; place-items: center; font-weight: 600; text-decoration: none; flex: 0 0 44px; }
 .avatar:hover { background: #E2DDD2; }
 @media (max-width: 900px) { .nav-date { display: none; } }
-@media (max-width: 640px) { .avatar { display: none; } }
+
 @media (max-width: 640px) { .hero-right { flex-basis: 100%; } }
 .side .heat-foot { flex-direction: row; flex-wrap: nowrap; }
 
@@ -346,3 +346,28 @@ a.btn.primary { color: #fff; }
 .bar:focus { outline: none; } .bar:focus rect, .bar:hover rect { fill: #1F4D3F; }
 textarea.code { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; border: 1px solid var(--line-2); border-radius: 8px; padding: 10px; background: var(--surface-2); margin: 8px 0; }
 .big-steps { gap: 10px; }
+
+/* ---- v1.8 interaction polish ---- */
+.btn, .chip, .icon-btn, .tab, .check, .avatar, .cal-day, .chapter, a.badge { transition: transform .12s ease, background-color .12s ease, border-color .12s ease, box-shadow .12s ease; }
+@media (hover: hover) {
+  .btn:hover:not(:disabled), .chip:hover:not(:disabled), .icon-btn:hover, .tab:hover, .avatar:hover, .chapter:hover, a.badge:hover { transform: scale(1.04); box-shadow: 0 2px 8px rgba(26,26,26,.08); }
+  .task:hover, .opt:hover, .ex-card:hover { transform: translateY(-1px); }
+}
+.btn:active:not(:disabled), .chip:active:not(:disabled), .icon-btn:active, .avatar:active { transform: scale(.96); }
+.task, .opt, .ex-card { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.title-link { color: inherit; text-decoration: none; }
+.title-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.title-link .ext { font-size: .8em; color: var(--muted); }
+.home-link { color: var(--ink); text-decoration: none; }
+.home-link:hover { color: var(--accent); }
+/* Avatar menu */
+.user-menu { position: relative; }
+.avatar { border: 0; cursor: pointer; padding: 0; overflow: hidden; font: inherit; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; min-width: 240px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(26,26,26,.14); padding: 6px; display: flex; flex-direction: column; animation: toast-in .14s ease; }
+.menu-head { padding: 10px 12px; border-bottom: 1px solid #F0EDE6; margin-bottom: 4px; }
+.menu a, .menu button { display: flex; align-items: center; min-height: 42px; padding: 0 12px; border-radius: 8px; color: var(--ink); text-decoration: none; background: none; border: 0; font: inherit; text-align: left; cursor: pointer; }
+.menu a:hover, .menu button:hover, .menu a:focus-visible, .menu button:focus-visible { background: var(--sand); outline: none; }
+.menu-danger { color: #A23B2A !important; }
+.provider { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+@media (max-width: 640px) { .avatar { display: grid; width: 40px; height: 40px; flex-basis: 40px; } }

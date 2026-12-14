@@ -498,6 +498,7 @@
 
   // Edge Functions. "widget" is called by the iPhone widget with a token, not a login.
   "functions": {
-    "widget": { "verify_jwt": false }
+    "widget": { "verify_jwt": false },
+    "latest": { "verify_jwt": false }
   }
 }
