@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily Ledger — phone: widgets</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F5F3EE}button{font-family:inherit}</style>
+</helmet>
+<div style="width: 390px; height: 844px; overflow: hidden; background: #F5F3EE; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; display: flex; flex-direction: column">
+<dc-import name="Nav" crumb="Settings" sub="Widgets" compact="{{ true }}" hint-size="100%,69px"></dc-import>
+
+<div style="flex: 1; overflow-y: auto; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 14px">
+  <section>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5E5A52; margin-bottom: 8px">Choose a widget</div>
+    <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px">
+      <sc-for list="{{widgets}}" as="w" hint-placeholder-count="5">
+        <button onClick="{{w.pick}}" aria-pressed="{{w.sel}}" style="flex: 0 0 auto; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid {{w.border}}; background: {{w.bg}}; color: {{w.fg}}; cursor: pointer; white-space: nowrap">{{w.label}}</button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="background: #D9D4CA; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+    <sc-if value="{{isSmall}}" hint-placeholder-val="{{ true }}">
+      <div style="width: 158px; height: 158px; box-sizing: border-box; border-radius: 22px; background: #1F2421; color: #F5F3EE; padding: 14px; display: flex; flex-direction: column; justify-content: space-between">
+        <div style="font-size: 11px; color: #C9C4B8">{{cur.title}}</div>
+        <div><div style="font-size: 40px; font-weight: 700; line-height: 1">{{cur.big}}</div><div style="font-size: 11px; color: #C9C4B8">{{cur.small}}</div></div>
+        <div style="height: 6px; border-radius: 3px; background: #4A524C; overflow: hidden"><div style="height: 100%; width: {{cur.bar}}; background: #8FB1A2"></div></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{isMedium}}" hint-placeholder-val="{{ false }}">
+      <div style="width: 338px; height: 158px; box-sizing: border-box; border-radius: 22px; background: #FBFAF7; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px">
+        <div style="display: flex; justify-content: space-between; font-size: 11px; color: #5E5A52"><span style="font-weight: 600; color: #1A1A1A">{{cur.title}}</span><span>updated 16:10</span></div>
+        <sc-for list="{{cur.rows}}" as="r" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; border: 2px solid {{r.ring}}; background: {{r.fill}}"></span><span style="flex: 1">{{r.n}}</span><span style="font-size: 12px; color: #8A4B12; font-weight: 600">{{r.v}}</span></div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <div style="font-size: 12px; color: #3A3732">{{cur.size}} · {{cur.desc}}</div>
+  </section>
+
+  <section style="background: #FFFFFF; border: 1px solid #E2DED5; border-radius: 12px; padding: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <div style="font-weight: 600">Add it to your Home Screen</div>
+      <div style="font-size: 12px; color: #5E5A52">Step {{stepNo}} of 5</div>
+    </div>
+    <div style="display: flex; gap: 4px; margin: 10px 0 12px">
+      <sc-for list="{{dots}}" as="d" hint-placeholder-count="5"><span style="flex: 1; height: 4px; border-radius: 2px; background: {{d.c}}"></span></sc-for>
+    </div>
+
+    <div style="display: flex; gap: 14px; align-items: flex-start">
+      <div aria-hidden="true" style="flex: 0 0 96px; height: 180px; box-sizing: border-box; border: 3px solid #1A1A1A; border-radius: 18px; background: #EAE6DE; position: relative; overflow: hidden">
+        <sc-if value="{{g.apps}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; inset: 22px 10px auto 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px">
+            <sc-for list="{{g.icons}}" as="i" hint-placeholder-count="9"><span style="aspect-ratio: 1 / 1; border-radius: 6px; background: {{i.c}}; outline: {{i.o}}"></span></sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{g.editor}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; inset: 14px 8px; background: #FFFFFF; border-radius: 6px; padding: 6px; font-size: 7px; line-height: 1.3; color: #3A3732; font-family: ui-monospace, monospace">
+            <div style="background: #CFE1F7; border-radius: 3px; padding: 2px">// Daily Ledger loader</div>
+            <div style="margin-top: 3px">const url = "ledger…</div>
+            <div>const code = await…</div>
+            <div style="margin-top: 6px; color: #1F4D3F; font-weight: 700">▶ Paste here</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{g.gallery}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: #FFFFFF; border-radius: 12px 12px 0 0; padding: 8px">
+            <div style="height: 10px; border-radius: 5px; background: #EDE9E0; margin-bottom: 6px"></div>
+            <div style="display: flex; align-items: center; gap: 5px; padding: 4px; border-radius: 6px; outline: 2px solid #B5651D"><span style="width: 14px; height: 14px; border-radius: 4px; background: #2C2C2E"></span><span style="font-size: 8px; font-weight: 600">Scriptable</span></div>
+            <div style="margin-top: 6px; height: 34px; border-radius: 8px; background: #2C2C2E"></div>
+          </div>
+          <div style="position: absolute; left: 8px; top: 8px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; outline: 2px solid #B5651D">+</div>
+        </sc-if>
+        <sc-if value="{{g.settings}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; inset: 22px 8px auto 8px; background: #FFFFFF; border-radius: 8px; padding: 6px; font-size: 8px; display: flex; flex-direction: column; gap: 4px">
+            <div style="display: flex; justify-content: space-between; padding: 3px; border-radius: 4px; outline: 2px solid #B5651D"><span>Script</span><b>Daily Ledger</b></div>
+            <div style="display: flex; justify-content: space-between; padding: 3px; border-radius: 4px; outline: 2px solid #B5651D"><span>Parameter</span><b>{{cur.param}}</b></div>
+            <div style="display: flex; justify-content: space-between; padding: 3px"><span>When interacting</span><b>Open URL</b></div>
+          </div>
+        </sc-if>
+      </div>
+      <div style="flex: 1; min-width: 0">
+        <div style="font-family: Newsreader, Georgia, serif; font-size: 20px; font-weight: 600; line-height: 1.2">{{step.title}}</div>
+        <div style="font-size: 13px; color: #3A3732; margin-top: 6px">{{step.text}}</div>
+        <sc-if value="{{step.hasAction}}" hint-placeholder-val="{{ true }}">
+          <button style="margin-top: 10px; width: 100%; min-height: 44px; border-radius: 8px; border: none; background: #1F4D3F; color: #FFFFFF; font-weight: 600; cursor: pointer">{{step.action}}</button>
+        </sc-if>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 8px; margin-top: 14px">
+      <button onClick="{{back}}" style="flex: 1; min-height: 44px; border-radius: 8px; border: 1px solid #D6D1C6; background: #FFFFFF; cursor: pointer">Back</button>
+      <button onClick="{{next}}" style="flex: 1; min-height: 44px; border-radius: 8px; border: none; background: #1A1A1A; color: #FFFFFF; font-weight: 600; cursor: pointer">{{nextLabel}}</button>
+    </div>
+  </section>
+
+  <div style="font-size: 12px; color: #5E5A52">Steps 1–3 happen once. After that, every new widget is only steps 4–5 with a different parameter, and the code updates itself from this site.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { w: 0, step: 0 }; }
+  renderVals() {
+    const W = [
+      { label: 'Streak', size: 'Small', desc: 'all-core streak and today’s progress', param: 'streak', title: 'Daily Ledger', big: '4', small: 'day all-core streak', bar: '50%' },
+      { label: 'Today', size: 'Medium', desc: 'the four core tasks', param: 'today', title: 'Today · 2 of 4', rows: [['USACO Guide', '9', false], ['Morning briefing', '4', true], ['Piano', '6', true], ['Sport', '3', false]] },
+      { label: 'Next workout', size: 'Small', desc: 'next planned session', param: 'sport', title: 'Sport', big: 'Thu', small: 'Strength B · ~45 min', bar: '75%' },
+      { label: 'Vocabulary', size: 'Small', desc: 'Italian words due', param: 'vocab', title: 'Italiano', big: '12', small: 'words due today', bar: '25%' },
+      { label: 'Piano', size: 'Medium', desc: 'pieces due for review', param: 'piano', title: 'Piano · 3 due', rows: [['Prelude BWV 999', 'today', false], ['Erster Verlust', 'today', false], ['Gondellied op. 19b/6', 'today', true], ['Nocturne op. 27/1', '♩ 52', false]] }
+    ];
+    const cw = W[this.state.w];
+    const cur = { ...cw, rows: (cw.rows || []).map((r) => ({ n: r[0], v: r[1], fill: r[2] ? '#1F4D3F' : 'transparent', ring: r[2] ? '#1F4D3F' : '#B8B2A6' })) };
+    const widgets = W.map((w, i) => { const on = i === this.state.w; return { label: w.label, sel: on ? 'true' : 'false', bg: on ? '#1A1A1A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1A1A1A', border: on ? '#1A1A1A' : '#D6D1C6', pick: () => this.setState({ w: i }) }; });
+    const S = [
+      { title: 'Install Scriptable', text: 'Free app from the App Store. It runs small JavaScript files and can show them as widgets.', action: 'Open App Store', g: 'apps' },
+      { title: 'Copy the installer', text: 'Tapping the button copies a short loader script and opens Scriptable on a new, empty script.', action: 'Copy and open Scriptable', g: 'apps' },
+      { title: 'Paste and name it', text: 'Paste into the empty script, tap the title and name it "Daily Ledger", then Done. The loader fetches the real widget code from this site each time, so it stays up to date.', action: '', g: 'editor' },
+      { title: 'Place the widget', text: 'Long-press the Home Screen until icons wiggle, tap + (top left), search Scriptable, pick the ' + cw.size.toLowerCase() + ' size and tap Add Widget. iOS only lets you place widgets yourself; no app can do this step.', action: '', g: 'gallery' },
+      { title: 'Connect it', text: 'Long-press the new widget, Edit Widget. Script: Daily Ledger. Parameter: ' + cw.param + '. When interacting: Open URL, so a tap opens the ledger.', action: 'Copy parameter "' + cw.param + '"', g: 'settings' }
+    ];
+    const st = S[this.state.step];
+    const step = { ...st, hasAction: !!st.action };
+    const icons = Array.from({ length: 9 }, (_, i) => ({ c: i === 4 && this.state.step >= 1 ? '#2C2C2E' : ['#C8D6CF', '#E8D3B6', '#CFE1F7'][i % 3], o: i === 4 && this.state.step >= 1 ? '2px solid #B5651D' : 'none' }));
+    return {
+      widgets, cur, isSmall: cw.size === 'Small', isMedium: cw.size === 'Medium',
+      step, stepNo: this.state.step + 1,
+      g: { apps: st.g === 'apps', editor: st.g === 'editor', gallery: st.g === 'gallery', settings: st.g === 'settings', icons },
+      dots: S.map((_, i) => ({ c: i <= this.state.step ? '#1F4D3F' : '#E2DED5' })),
+      back: () => this.setState({ step: Math.max(0, this.state.step - 1) }),
+      next: () => this.setState({ step: Math.min(4, this.state.step + 1) }),
+      nextLabel: this.state.step === 4 ? 'Done' : 'Next'
+    };
+  }
+}
+</script>
+</body>
+</html>

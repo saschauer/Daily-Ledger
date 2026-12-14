@@ -6,7 +6,7 @@ Read this file first in every session. Then read `docs/decisions.md` and `docs/r
 
 A personal website for Stefan Aschauer (GitHub: `saschauer`) that lists the things he wants to do every day, tracks them, and contains its own trainers. Areas: daily ledger with streaks, sport (training plan + logging), piano (repertoire, reviews, exam-style self-assessment), Italian (graded public-domain library, reader, vocabulary), mental math, map quiz, analytics.
 
-Status: **design phase.** The design canvas lives in `design/canvas/` (exported) and on claude.ai (link in `design/README.md`). No app code yet.
+Status: **design phase + app shell.** The design canvas lives in `design/canvas/` (exported) and on claude.ai (link in `design/README.md`). The app is an empty shell (routes + deploy) at https://ledger.saschauer.com; features are built only after the design is agreed.
 
 ## How to work with Stefan
 
