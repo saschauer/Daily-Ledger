@@ -3,6 +3,8 @@
 Newest first. Each entry: date, decision, reason.
 
 ## 2026-12-14
+- **Sport "Today" picks the place first** (home gym: Bodycraft Elite + treadmill, gym: FITINN, bodyweight); exercises swap per place. Steps come from free-exercise-db (public domain) and are reviewed; pictures only from wger with license shown; videos linked after review.
+- **Treadmill:** logged manually (time, distance, speed, incline); model not needed unless we want to cap speed/incline to its limits.
 - **Domain `saschauer.com`; ledger at `ledger.saschauer.com`.** Own origin for the app (cleaner PWA install, independent of a future homepage).
 - **License: MIT for code;** third-party data keeps its own license (see LICENSE note and data-sources.md).
 - **Library texts in a separate static repo, not in Supabase;** Supabase only for personal data and metadata. Piano scores linked, not hosted.

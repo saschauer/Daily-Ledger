@@ -20,6 +20,9 @@ Every fact on the site must trace to a row here. Types:
 | DeepL API Free | Reference | Translations | Edge Function call | Marked as machine translation | 500,000 chars/month free |
 | IMSLP | Reference | Composer, key, year | MediaWiki API | Work page link stored | Metadata; scores licensed separately |
 | Henle / ABRSM / RCM | Reference | Difficulty levels, exam listings | Entered by Stefan with link or syllabus page | No source → "not checked" | Copyrighted; only facts stored |
+| free-exercise-db (yuhonas) | Reference | Exercise names, muscles, equipment, step-by-step instructions | Bundled, pinned commit | Each exercise reviewed before it is marked correct; flagged items shown with a warning | Data: Unlicense (public domain). Its images are NOT cleared, so not used |
+| wger | Reference | Exercise pictures/animations | API, per-exercise license | Author and license shown under every image | CC BY-SA (per exercise) |
+| Exercise videos | Link only | Demonstration videos | Embedded/linked per exercise after review | Reviewed against the written steps | Each video's own terms |
 | Training science | Reference | Plan-check rules | Written into rules with citations | Citation shown on hover | Cited, not copied |
 | USACO Guide | Link only | — | Link, visit logged | Marked done by Stefan | — |
 | FT FirstFT, Economist World in Brief, Der Standard, Morning Brew | Link only | — | Link, visit logged | Marked done | Own subscriptions |
