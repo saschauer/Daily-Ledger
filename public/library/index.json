@@ -1,4 +1,70 @@
 {
- "generated": null,
- "works": []
+ "generated": "2026-12-14T21:36:35.106Z",
+ "works": [
+  {
+   "id": "capuana-onda",
+   "title": "Come l'onda...",
+   "author": "Luigi Capuana",
+   "died": 1915,
+   "sources": [
+    {
+     "name": "Wikisource: Come l'onda",
+     "page": "https://it.wikisource.org/wiki/Come_l'onda",
+     "url": "https://it.wikisource.org/wiki/Come_l'onda"
+    },
+    {
+     "name": "Project Gutenberg #42610",
+     "page": "https://www.gutenberg.org/ebooks/42610",
+     "url": "https://www.gutenberg.org/ebooks/42610.txt.utf-8"
+    }
+   ],
+   "chapters": [
+    {
+     "n": 5,
+     "heading": "V",
+     "sha256": "6bc3afde654326a5973457dbf3563e653499d38e35e5fb92fdf1f80daeb59b7b",
+     "gulpease": 71,
+     "words": 2998
+    },
+    {
+     "n": 12,
+     "heading": "XII",
+     "sha256": "225acb719b8d29c7ada05da7e387812186bbbae239b246882126ebd1c59fbe9a",
+     "gulpease": 71,
+     "words": 3178
+    }
+   ],
+   "words": 6176,
+   "gulpease": 71
+  },
+  {
+   "id": "fogazzaro-fedele",
+   "title": "Fedele ed altri racconti",
+   "author": "Antonio Fogazzaro",
+   "died": 1911,
+   "sources": [
+    {
+     "name": "Wikisource: Fedele, ed altri racconti",
+     "page": "https://it.wikisource.org/wiki/Fedele%2C_ed_altri_racconti",
+     "url": "https://it.wikisource.org/wiki/Fedele%2C_ed_altri_racconti"
+    },
+    {
+     "name": "Project Gutenberg #57082",
+     "page": "https://www.gutenberg.org/ebooks/57082",
+     "url": "https://www.gutenberg.org/ebooks/57082.txt.utf-8"
+    }
+   ],
+   "chapters": [
+    {
+     "n": 8,
+     "heading": "Quarto intermezzo",
+     "sha256": "c0b9b2dfe9d761170de9b4ab956a4952a554aba2f26e7fea59267446299cc7e0",
+     "gulpease": 59,
+     "words": 27
+    }
+   ],
+   "words": 27,
+   "gulpease": 59
+  }
+ ]
 }
