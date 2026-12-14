@@ -14,7 +14,7 @@
 ## One-time steps (Stefan)
 1. Create the empty public repo `saschauer/Daily-Ledger` (no README, license or .gitignore).
 2. After the first push: repo Settings → Pages → Source: **GitHub Actions**.
-3. Domain (see `decisions.md` for subdomain vs path), then Settings → Pages → Custom domain, tick **Enforce HTTPS**.
+3. DNS at the registrar: **CNAME** record, name `ledger`, value `saschauer.github.io`. Then repo Settings → Pages → Custom domain `ledger.saschauer.com` (already set by `public/CNAME`), tick **Enforce HTTPS** once the certificate is issued.
 4. Supabase: create a free project (EU region). Copy Project URL and anon key into repo Settings → Secrets and variables → Actions → **Variables**: `SUPABASE_URL`, `SUPABASE_ANON_KEY`. If using a path instead of a subdomain, also add `BASE_PATH` = `/Daily-Ledger/`.
 
 ## Run locally
