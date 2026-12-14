@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-14 (late night, v1.1)
+- Stefan: set up Resend (domain verified, SMTP in Supabase), created the GitHub OAuth app and the Google OAuth client, enabled both providers.
+- Buttons react instantly (optimistic updates) with "Saved" / "Couldn't save" messages; failed saves roll back.
+- Today, History, Settings rebuilt to match the design drafts on desktop and phone; header shows date and account initials.
+- Customize mode with Save and Cancel.
+- Login page redesigned; "Forgot password?" flow with a "Set a new password" page; Change password in Settings.
+- Settings: Connections (shown as not connected yet), export all data as CSV.
+- Migration `20261214200000_lock_trigger_functions.sql`: trigger functions can no longer be called through the API.
+
 ## 2026-12-14 (late night)
 - Stefan: added the Supabase URL and publishable key as GitHub repo variables, connected the database migrations and set the login URLs in Supabase.
 - Architecture overview with diagram and request flow in `docs/architecture.md`; outdated rows fixed (open sign-ups, publishable key, planned parts marked).

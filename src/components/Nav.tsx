@@ -11,7 +11,7 @@ const MENU: { group: string; items: [string, string, boolean][] }[] = [
 const TITLES: Record<string, string> = Object.fromEntries(MENU.flatMap((g) => g.items.map(([p, n]) => [p, n])));
 
 /** Header with burger menu, breadcrumb and the all-core streak. */
-export default function Nav({ streak }: { streak: number | null }) {
+export default function Nav({ streak, initials }: { streak: number | null; initials?: string }) {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const title = TITLES[pathname] ?? 'Today';
@@ -25,15 +25,18 @@ export default function Nav({ streak }: { streak: number | null }) {
           </button>
           <div className="nav-titles">
             <nav aria-label="Breadcrumb" className="crumbs"><Link to="/">Ledger</Link> › <span>{title}</span></nav>
-            <div className="serif nav-title">Daily Ledger</div>
+            <div className="nav-title-row"><span className="serif nav-title">Daily Ledger</span><span className="nav-date muted">{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span></div>
           </div>
         </div>
+        <div className="nav-right">
         {streak !== null && (
           <div className="pill" title="Days in a row with every core task done">
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4.5 2-7.5 2 1.2 3 3 3 5" /></svg>
             <span className="pill-long">All-core streak · </span>{streak} {streak === 1 ? 'day' : 'days'}
           </div>
         )}
+        {initials && <Link to="/settings" className="avatar" title="Account and settings">{initials}</Link>}
+        </div>
       </header>
       {open && (
         <div className="drawer-backdrop" onClick={() => setOpen(false)}>
