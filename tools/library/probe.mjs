@@ -14,7 +14,9 @@ for (const item of (process.env.LIBRARY_PROBE ?? '').split('|').filter(Boolean))
     const classes = {};
     for (const m of html.matchAll(/<(\w+)[^>]*class="([^"]*)"/g)) classes[`${m[1]}.${m[2]}`] = (classes[`${m[1]}.${m[2]}`] ?? 0) + 1;
     console.log('classes:', JSON.stringify(classes));
-    const body = html.replace(/<style[\s\S]*?<\/style>/g, '');
+    const clean = html.replace(/<style[\s\S]*?<\/style>/g, '');
+    const at = clean.indexOf('prp-pages-output');
+    const body = at > 0 ? clean.slice(at - 20) : clean.replace(/<(?!a )[^>]*>/g, '');
     console.log(body.slice(0, Number(b ?? 6000)));
   } else if (kind === 'gut') {
     const t = await get(`https://www.gutenberg.org/ebooks/${a}.txt.utf-8`);
