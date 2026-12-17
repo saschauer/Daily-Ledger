@@ -13,7 +13,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import {
   cleanGutenberg, compareChapter, dehyphenate, gulpease, gutenbergUrls, normalise, paragraphs,
-  sha256, splitChapters, stripGutenberg, wikisourceHtmlToText, wikisourceSubpages,
+  sha256, splitChapters, stripGutenberg, stripLeadingHeadings, wikisourceHtmlToText, wikisourceSubpages,
 } from './lib.mjs';
 
 const root = new URL('../../public/library/', import.meta.url);
@@ -78,7 +78,9 @@ async function loadWikisource(s) {
   const header = main.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 300);
   console.log(`  wikisource "${main.title}": ${header}`);
   const skip = new RegExp(s.skip ?? skipDefault, 'i');
-  const subs = s.split === 'none' ? [] : wikisourceSubpages(main.html, main.title).filter((t) => !skip.test(t.slice(main.title.length + 1)));
+  const all = s.split === 'none' ? [] : wikisourceSubpages(main.html, main.title).filter((t) => !skip.test(t.slice(main.title.length + 1).split('/').pop()));
+  // keep leaves only: if both "Work/Part 1" and "Work/Part 1/Cap. I" are linked, the part page is an index
+  const subs = all.filter((t) => !all.some((u) => u.startsWith(t + '/')));
   if (!subs.length) {
     const text = wikisourceHtmlToText(main.html);
     return { url: wsPage(main.title), page: wsPage(main.title), whole: text, chapters: [{ heading: main.title, body: text, page: wsPage(main.title) }] };
@@ -88,7 +90,7 @@ async function loadWikisource(s) {
   for (const t of subs) {
     await sleep(150);
     const p = await wsParse(t);
-    const nested = s.nested ? wikisourceSubpages(p.html, p.title).filter((x) => !skip.test(x.slice(p.title.length + 1))) : [];
+    const nested = s.nested ? wikisourceSubpages(p.html, p.title).filter((x) => !skip.test(x.slice(p.title.length + 1).split('/').pop())) : [];
     if (nested.length) {
       for (const n of nested) {
         await sleep(150);
@@ -145,7 +147,7 @@ for (const w of works) {
   let matched = 0;
   for (let i = 0; i < chapters.length; i++) {
     const n = i + 1, c = chapters[i];
-    const body = drop ? c.body.replace(drop, '') : c.body;
+    const body = stripLeadingHeadings(drop ? c.body.replace(drop, '') : c.body);
     const na = normalise(body);
     const base = { work: w.id, chapter: n, heading: c.heading, ...(c.page ? { page: c.page } : {}) };
     if (na.length < MIN_CHARS) { report.push({ ...base, status: 'too-short', length: na.length }); continue; }

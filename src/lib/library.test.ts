@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain JS module shared with the pipeline
 import * as lib from '../../tools/library/lib.mjs';
 
-const { cleanGutenberg, compareChapter, decodeEntities, dehyphenate, gulpease, gutenbergUrls, normalise, paragraphs, splitChapters, stripGutenberg, wikisourceHtmlToText, wikisourceSubpages } = lib;
+const { stripLeadingHeadings, cleanGutenberg, compareChapter, decodeEntities, dehyphenate, gulpease, gutenbergUrls, normalise, paragraphs, splitChapters, stripGutenberg, wikisourceHtmlToText, wikisourceSubpages } = lib;
 
 describe('Gutenberg cleaning', () => {
   const book = `Header\r\n*** START OF THE PROJECT GUTENBERG EBOOK X ***\nTitle\n\nCAPO I.\n\nAlfa _beta_ gamma.[1]\n\n[Illustrazione: Delta.]\n\nCAPO II.\n\nEpsilon zeta.{12}\n*** END OF THE PROJECT GUTENBERG EBOOK X ***\nLicense`;
@@ -32,6 +32,12 @@ describe('Wikisource cleaning', () => {
     expect(t).toBe('Alfa beta gamma.\n\nDelta & epsilon zeta.\n\nVerso uno\nverso due'.replace(' ', ' '));
     expect(t).not.toMatch(/Header|nav|Capo 1|Nota|\[p\./);
   });
+  it('drops image captions and verse line numbers, keeps drop caps inside the word', () => {
+    const h = '<p>Alfa beta.<span class="mySpan1 floatnone"><span class="newFreedImg"><img src="x"></span><span class="imgCaption">Didascalia.</span></span></p>'
+      + '<div class="poem"><p>Verso uno<span class="numeroriga">5</span><br>verso due</p></div>'
+      + '<p><div class="dropinitial"><p>G</p></div>amma delta.</p><figure><figcaption>Fig.</figcaption></figure>';
+    expect(wikisourceHtmlToText(h)).toBe('Alfa beta.\n\nVerso uno\nverso due\n\nGamma delta.');
+  });
   it('decodes entities', () => {
     expect(decodeEntities('&laquo;a&raquo; &#232; &#xE8;')).toBe('«a» è è');
   });
@@ -51,6 +57,7 @@ describe('normalise: only encoding and layout differences', () => {
   it('unifies double quote styles', () => { same('«Alfa»', '“Alfa”'); same('„Alfa"', '"Alfa"'); });
   it('unifies dashes', () => { same('alfa -- beta', 'alfa — beta'); same('alfa – beta', 'alfa—beta'); });
   it('unifies ellipsis', () => same('alfa…', 'alfa...'));
+  it('unifies section-break asterisms', () => { same('alfa.\n⁂\nBeta', 'alfa.\n* * *\nBeta'); same('⁂', '***'); });
   it('collapses whitespace and line breaks, also around punctuation', () => {
     same('alfa\n  beta', 'alfa beta');
     same('alfa , beta !', 'alfa, beta!');
@@ -65,6 +72,16 @@ describe('normalise: only encoding and layout differences', () => {
     diff('alfa beta', 'alfabeta');       // word boundary
     diff('alfa beta', 'alfa  beta gamma');
   });
+});
+
+describe('stripLeadingHeadings', () => {
+  it('removes number and capitalised title blocks at the start only', () => {
+    expect(stripLeadingHeadings('II.\n\nALFA BETA del GAMMA\n\nDelta epsilon.\n\nZETA')).toBe('Delta epsilon.\n\nZETA');
+  });
+  it('keeps a normal first paragraph', () => {
+    expect(stripLeadingHeadings('Alfa beta.\n\nGamma.')).toBe('Alfa beta.\n\nGamma.');
+  });
+  it('never removes the last block', () => expect(stripLeadingHeadings('ALFA')).toBe('ALFA'));
 });
 
 describe('dehyphenate (scans only)', () => {

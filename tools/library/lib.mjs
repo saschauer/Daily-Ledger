@@ -44,8 +44,10 @@ export function decodeEntities(s) {
 }
 
 /** Elements dropped from Wikisource HTML with everything inside them (headers, navigation, notes, page numbers, edit links). */
-const DROP_TAGS = new Set(['style', 'script', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'sup', 'table', 'noscript', 'link', 'meta']);
-const DROP_CLASS = /\b(noprint|ws-noexport|ws-summary|reference|references|mw-references-wrap|numeropagina|pagenumber|ws-pagenum|mw-editsection|intestazione|mw-heading|toccolours|navbox|mw-empty-elt|nota|note)\b/i;
+const DROP_TAGS = new Set(['style', 'script', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'sup', 'table', 'noscript', 'link', 'meta', 'figure', 'figcaption', 'audio', 'video', 'form', 'input']);
+const DROP_CLASS = /\b(noprint|ws-noexport|ws-summary|reference|references|mw-references-wrap|numeropagina|pagenumber|ws-pagenum|mw-editsection|intestazione|mw-heading|toccolours|navbox|mw-empty-elt|nota|note|mySpan1|imgCaption|newFreedImg|numeroriga|metadata|thumb|thumbcaption)\b/i;
+/** Decorative initials (drop caps) are part of the first word, so they must not start a new block. */
+const INLINE_CLASS = /\b(dropinitial|capolettera)\b/i;
 const DROP_ID = /^(intestazione|testo_intestazione|toc|headertemplate|ws-data)/i;
 const BLOCK = new Set(['p', 'div', 'br', 'li', 'dd', 'dt', 'tr', 'blockquote', 'center', 'poem', 'ul', 'ol', 'dl', 'section']);
 const VOID = new Set(['br', 'img', 'hr', 'wbr', 'link', 'meta', 'input', 'source']);
@@ -67,18 +69,20 @@ export function wikisourceHtmlToText(html) {
       const cls = /\bclass\s*=\s*"([^"]*)"/i.exec(attrs)?.[1] ?? '';
       const id = /\bid\s*=\s*"([^"]*)"/i.exec(attrs)?.[1] ?? '';
       const drop = DROP_TAGS.has(tag) || DROP_CLASS.test(cls) || DROP_ID.test(id);
-      if (BLOCK.has(tag) && !skip) out += tag === 'br' ? '\n' : '\n\n';
+      const block = BLOCK.has(tag) && !INLINE_CLASS.test(cls) && !stack.some((e) => e.inline);
+      if (block && !skip) out += tag === 'br' ? '\n' : '\n\n';
       if (selfClose) continue;
-      stack.push({ tag, drop });
+      stack.push({ tag, drop, inline: INLINE_CLASS.test(cls) });
       if (drop) skip++;
     } else {
       // close the innermost open element with this name (tolerates sloppy nesting)
       for (let i = stack.length - 1; i >= 0; i--) {
         if (stack[i].tag !== tag) continue;
-        for (const el of stack.splice(i)) if (el.drop) skip--;
+        const closed = stack.splice(i);
+        for (const el of closed) if (el.drop) skip--;
+        if (BLOCK.has(tag) && !skip && !closed[0].inline && !stack.some((e) => e.inline)) out += '\n\n';
         break;
       }
-      if (BLOCK.has(tag) && !skip) out += '\n\n';
     }
   }
   return decodeEntities(out)
@@ -99,6 +103,25 @@ export function wikisourceSubpages(html, page) {
     if (t.startsWith(prefix) && !seen.has(t)) { seen.add(t); out.push(t); }
   }
   return out;
+}
+
+/**
+ * Removes up to `max` heading blocks at the start of a chapter (title, number, "CAPITOLO II."):
+ * blocks whose letters are mostly capitals, or that are only a number. Transcriptions format
+ * headings differently (case, full stop, small caps), and the heading is shown separately anyway.
+ */
+export function stripLeadingHeadings(t, max = 3) {
+  const blocks = t.split(/\n\s*\n/);
+  let i = 0;
+  for (; i < Math.min(max, blocks.length - 1); i++) {
+    const b = blocks[i].trim();
+    const letters = b.match(/\p{L}/gu) ?? [];
+    const upper = b.match(/\p{Lu}/gu) ?? [];
+    const numberOnly = /^[\sIVXLCDM\d.,:;—–-]*$/.test(b);
+    const caps = letters.length > 0 && upper.length / letters.length >= 0.6 && b.length <= 120;
+    if (!(b === '' || numberOnly || caps)) break;
+  }
+  return blocks.slice(i).join('\n\n').trim();
 }
 
 /** Joins words split at a line end by a scan hyphen ("paro-\nla" → "parola"). Only used for OCR / scan text. */
@@ -141,7 +164,9 @@ export const NORMALISATION_RULES = [
   ['dashes', (t) => t.replace(/-{2,}/g, '—').replace(/[–―‒]/g, '—')],
   // 7. Ellipsis character … → ...
   ['ellipsis', (t) => t.replace(/…/g, '...')],
-  // 8. Whitespace: any run of spaces/line breaks/nbsp is one space; spaces next to punctuation are removed
+  // 8. Section-break asterisms: ⁂ and "* * *" (any spacing) → ***
+  ['asterism', (t) => t.replace(/⁂/g, '***').replace(/\*(\s*\*){2,}/g, '***')],
+  // 9. Whitespace: any run of spaces/line breaks/nbsp is one space; spaces next to punctuation are removed
   //    ("parola ," = "parola,"; "— Ciao" = "—Ciao"). Spaces between two letters/digits stay, so "a lato" ≠ "alato".
   ['whitespace', (t) => t.replace(/\s+/gu, ' ').replace(/ ?([^\p{L}\p{N} ]) ?/gu, '$1').trim()],
 ];

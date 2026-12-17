@@ -1,55 +1,295 @@
 {
-  "note": "Each work is downloaded from two independent transcriptions. sources[0] defines the chapters; each chapter must occur exactly (after normalise() in lib.mjs) in the full text of sources[1]. Only those chapters are published. Nothing here is typed by hand or by an AI. Every ID/page was checked to exist before it was added (see docs/data-sources.md).",
-  "skipDefault": "^(Indice|Nota|Note|Appendice|Prefazione|Introduzione|Avvertenza|Bibliografia|Errata|Dedica|Proemio dell'editore)",
-  "works": [
-    { "id": "pinocchio", "title": "Le avventure di Pinocchio", "author": "Carlo Collodi", "died": 1890,
-      "sources": [
-        { "type": "wikisource", "page": "Le avventure di Pinocchio" },
-        { "type": "gutenberg", "id": 52484 } ] },
-    { "id": "alice", "title": "Le avventure d'Alice nel paese delle meraviglie", "author": "Lewis Carroll", "died": 1898,
-      "translator": "Teodorico Pietrocòla-Rossetti", "translatorDied": 1883,
-      "sources": [
-        { "type": "wikisource", "page": "Alice nel Paese delle meraviglie" },
-        { "type": "gutenberg", "id": 28371 } ] },
-    { "id": "belfagor", "title": "Favola di Belfagor arcidiavolo", "author": "Niccolò Machiavelli", "died": 1527,
-      "sources": [
-        { "type": "wikisource", "page": "Favola di Belfagor arcidiavolo", "split": "none" },
-        { "type": "gutenberg", "id": 56498 } ] },
-    { "id": "leopardi-canti", "title": "Canti", "author": "Giacomo Leopardi", "died": 1837,
-      "sources": [
-        { "type": "wikisource", "page": "Canti (Leopardi - Donati)" },
-        { "type": "gutenberg", "id": 55236 } ] },
-    { "id": "promessi-sposi", "title": "I promessi sposi", "author": "Alessandro Manzoni", "died": 1873,
-      "sources": [
-        { "type": "wikisource", "page": "I promessi sposi (1840)" },
-        { "type": "gutenberg", "id": 45334 } ] },
-    { "id": "fogazzaro-fedele", "title": "Fedele ed altri racconti", "author": "Antonio Fogazzaro", "died": 1911,
-      "sources": [
-        { "type": "wikisource", "page": "Fedele, ed altri racconti" },
-        { "type": "gutenberg", "id": 57082 } ] },
-    { "id": "fogazzaro-idillii", "title": "Idillii spezzati", "author": "Antonio Fogazzaro", "died": 1911,
-      "sources": [
-        { "type": "wikisource", "page": "Idillii spezzati" },
-        { "type": "gutenberg", "id": 60115 } ] },
-    { "id": "gozzano-india", "title": "Verso la cuna del mondo", "author": "Guido Gozzano", "died": 1916,
-      "sources": [
-        { "type": "wikisource", "page": "Verso la cuna del mondo" },
-        { "type": "gutenberg", "id": 50996 } ] },
-    { "id": "vita-nuova", "title": "Vita nuova", "author": "Dante Alighieri", "died": 1321,
-      "sources": [
-        { "type": "wikisource", "page": "Vita nuova" },
-        { "type": "gutenberg", "id": 71218 } ] },
-    { "id": "inferno", "title": "Divina Commedia: Inferno", "author": "Dante Alighieri", "died": 1321,
-      "sources": [
-        { "type": "wikisource", "page": "Divina Commedia/Inferno" },
-        { "type": "gutenberg", "id": 1009 } ] },
-    { "id": "tarchetti-fantastici", "title": "Racconti fantastici", "author": "Iginio Ugo Tarchetti", "died": 1869,
-      "sources": [
-        { "type": "wikisource", "page": "Racconti fantastici (Tarchetti)" },
-        { "type": "gutenberg", "id": 28867 } ] },
-    { "id": "capuana-onda", "title": "Come l'onda...", "author": "Luigi Capuana", "died": 1915,
-      "sources": [
-        { "type": "wikisource", "page": "Come l'onda" },
-        { "type": "gutenberg", "id": 42610 } ] }
-  ]
+ "note": "Each work is downloaded from two independent transcriptions. sources[0] defines the chapters; each chapter must occur exactly (after normalise() in lib.mjs) in the full text of sources[1]. Only those chapters are published. Nothing here is typed by hand or by an AI. Every ID/page was checked to exist before it was added (see docs/data-sources.md).",
+ "skipDefault": "^(Indice|Nota|Note|Appendice|Prefazione|Introduzione|Avvertenza|Bibliografia|Errata|Dedica|Commiato|a Emilio Treves)",
+ "works": [
+  {
+   "id": "pinocchio",
+   "title": "Le avventure di Pinocchio",
+   "author": "Carlo Collodi",
+   "died": 1890,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "Le avventure di Pinocchio"
+    },
+    {
+     "type": "gutenberg",
+     "id": 52484
+    }
+   ]
+  },
+  {
+   "id": "leopardi-canti",
+   "title": "Canti",
+   "author": "Giacomo Leopardi",
+   "died": 1837,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "Canti (Leopardi - Ginzburg)"
+    },
+    {
+     "type": "gutenberg",
+     "id": 55236
+    }
+   ]
+  },
+  {
+   "id": "promessi-sposi",
+   "title": "I promessi sposi",
+   "author": "Alessandro Manzoni",
+   "died": 1873,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "I promessi sposi (1840)"
+    },
+    {
+     "type": "gutenberg",
+     "id": 45334
+    }
+   ]
+  },
+  {
+   "id": "fogazzaro-fedele",
+   "title": "Fedele ed altri racconti",
+   "author": "Antonio Fogazzaro",
+   "died": 1911,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "Fedele, ed altri racconti"
+    },
+    {
+     "type": "gutenberg",
+     "id": 57082
+    }
+   ]
+  },
+  {
+   "id": "fogazzaro-idillii",
+   "title": "Idillii spezzati",
+   "author": "Antonio Fogazzaro",
+   "died": 1911,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "Idillii spezzati"
+    },
+    {
+     "type": "gutenberg",
+     "id": 60115
+    }
+   ]
+  },
+  {
+   "id": "gozzano-india",
+   "title": "Verso la cuna del mondo",
+   "author": "Guido Gozzano",
+   "died": 1916,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "Verso la cuna del mondo"
+    },
+    {
+     "type": "gutenberg",
+     "id": 50996
+    }
+   ]
+  },
+  {
+   "id": "tarchetti-fantastici",
+   "title": "Racconti fantastici",
+   "author": "Iginio Ugo Tarchetti",
+   "died": 1869,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "Racconti fantastici (Tarchetti)"
+    },
+    {
+     "type": "gutenberg",
+     "id": 28867
+    }
+   ]
+  },
+  {
+   "id": "capuana-onda",
+   "title": "Come l'onda...",
+   "author": "Luigi Capuana",
+   "died": 1915,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "Come l'onda"
+    },
+    {
+     "type": "gutenberg",
+     "id": 42610
+    }
+   ]
+  },
+  {
+   "id": "serao-piccole-anime",
+   "title": "Piccole anime",
+   "author": "Matilde Serao",
+   "died": 1927,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "Piccole anime"
+    },
+    {
+     "type": "gutenberg",
+     "id": 42416
+    }
+   ]
+  },
+  {
+   "id": "serao-dal-vero",
+   "title": "Dal vero",
+   "author": "Matilde Serao",
+   "died": 1927,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "Dal vero (Serao)"
+    },
+    {
+     "type": "gutenberg",
+     "id": 19887
+    }
+   ]
+  },
+  {
+   "id": "panzini-novelle",
+   "title": "Novelle d'ambo i sessi",
+   "author": "Alfredo Panzini",
+   "died": 1939,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "Novelle d'ambo i sessi"
+    },
+    {
+     "type": "gutenberg",
+     "id": 42335
+    }
+   ]
+  },
+  {
+   "id": "dannunzio-san-pantaleone",
+   "title": "San Pantaleone",
+   "author": "Gabriele D'Annunzio",
+   "died": 1938,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "San Pantaleone"
+    },
+    {
+     "type": "gutenberg",
+     "id": 37123
+    }
+   ]
+  },
+  {
+   "id": "capuana-eh-la-vita",
+   "title": "Eh! la vita....",
+   "author": "Luigi Capuana",
+   "died": 1915,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "Eh! La vita"
+    },
+    {
+     "type": "gutenberg",
+     "id": 42698
+    }
+   ]
+  },
+  {
+   "id": "tarchetti-umoristici",
+   "title": "Racconti umoristici",
+   "author": "Iginio Ugo Tarchetti",
+   "died": 1869,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "Racconti umoristici"
+    },
+    {
+     "type": "gutenberg",
+     "id": 28403
+    }
+   ]
+  },
+  {
+   "id": "tarchetti-amore-arte",
+   "title": "Amore nell'arte",
+   "author": "Iginio Ugo Tarchetti",
+   "died": 1869,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "Amore nell'arte"
+    },
+    {
+     "type": "gutenberg",
+     "id": 77121
+    }
+   ]
+  },
+  {
+   "id": "deamicis-vita-militare",
+   "title": "La vita militare",
+   "author": "Edmondo De Amicis",
+   "died": 1908,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "La vita militare"
+    },
+    {
+     "type": "gutenberg",
+     "id": 45647
+    }
+   ]
+  },
+  {
+   "id": "deledda-dopo-il-divorzio",
+   "title": "Dopo il divorzio",
+   "author": "Grazia Deledda",
+   "died": 1936,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "Dopo il divorzio",
+     "nested": true
+    },
+    {
+     "type": "gutenberg",
+     "id": 43226
+    }
+   ]
+  },
+  {
+   "id": "fogazzaro-mistero",
+   "title": "Il mistero del poeta",
+   "author": "Antonio Fogazzaro",
+   "died": 1911,
+   "sources": [
+    {
+     "type": "wikisource",
+     "page": "Il mistero del poeta"
+    },
+    {
+     "type": "gutenberg",
+     "id": 22504
+    }
+   ]
+  }
+ ]
 }
