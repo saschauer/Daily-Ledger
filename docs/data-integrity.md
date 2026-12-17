@@ -1,12 +1,14 @@
 # Data integrity
 
 ## Italian library texts
-1. Pick a work whose author died 70+ years ago (public domain in Italy/EU), or that carries a free license.
-2. Script downloads it from source A (Wikisource via the MediaWiki API).
-3. Script downloads the same edition from source B (Liber Liber or Project Gutenberg).
-4. Both are normalised: Unicode NFC, unified quotes/apostrophes, collapsed whitespace, editorial notes stripped.
-5. Compare. Store only if identical, with SHA-256, both URLs and the edition. Differences go to a review queue; nothing is "fixed" by an AI.
-6. Difficulty is computed, not guessed: word-frequency profile, sentence length, grammar features detected by rules; personal coverage = share of words already known.
+1. Pick a work whose author (and translator, if any) died 70+ years ago (public domain in Austria/EU). Record `died` in `tools/library/works.json`.
+2. Check that both source IDs exist before adding them (Gutenberg ebook page; Wikisource page via the API search, e.g. the workflow's `probe` input). Never guess an ID.
+3. Script downloads source A (Wikisource, MediaWiki parse API; one subpage = one chapter) and source B (Project Gutenberg plain text; several URL patterns tried, the one that worked is logged).
+4. Cleaning removes only what is not the author's text: Wikisource header, navigation, footnotes, page markers ("[p. 12 modifica]"), image captions, verse line numbers; Gutenberg licence, `[Illustrazione]`, footnote markers, `_italic_` marks. Leading heading blocks (chapter number, title in capitals) are not compared. Small capitals are written as capitals.
+5. Both are normalised by `normalise()` in `tools/library/lib.mjs`. Every rule only unifies encoding or layout and is unit-tested: Unicode NFC; invisible characters (soft hyphen, zero-width); ligatures; apostrophe styles; double-quote styles (« » “ ” „); dash styles and `--`; ellipsis (… and 3+ dots); º/°; section asterisms (⁂, `* * *`); whitespace (spaces next to punctuation removed, between words kept). Case, accents, letters, punctuation and word boundaries are never changed. `dehyphenate()` (line-end hyphens) is only for OCR/scan sources.
+6. Compare: a chapter of A is published only if its normalised text occurs exactly in the normalised full text of B. SHA-256 of the normalised chapter is stored. Everything else goes to `public/library/report.json` with the first differing position and ±60 characters from each source. Nothing is "fixed" by an AI.
+7. The workflow commits the result to the branch it ran on; it runs weekly. It **fails and commits nothing** if a published chapter's SHA-256 changes or a published chapter no longer matches. Changing a normalisation rule means bumping `NORMALISATION_VERSION` (reviewed code change); that run re-baselines the hashes.
+8. Difficulty is computed, not guessed: Gulpease index per chapter; works are listed easiest first.
 
 ## Grades and levels (piano)
 - A grade or level is stored only with a source link or syllabus reference (year, grade, list). Otherwise it is "not checked" and excluded from suggestions.

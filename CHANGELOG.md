@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 (library v2)
+- Library pipeline rewritten (`tools/library/`): Wikisource (MediaWiki API) as source A, Project Gutenberg as source B; Gutenberg downloader tries five URL patterns (incl. latin-1) and logs which worked. The old second source (#19517) was an audio-book index, not a text.
+- Strict normalisation: only encoding/layout differences are unified, each rule documented and tested; mismatches reported with first differing position and context (`public/library/report.json`).
+- Workflow “Build library”: actions/checkout@v7, actions/setup-node@v7, Node 24; commits to the branch it ran on; weekly schedule; fails if a published chapter's SHA-256 changes; `only` and `probe` inputs.
+- 16 works from 10 authors (Collodi, Capuana, Serao, Fogazzaro, Gozzano, Tarchetti, Panzini, D'Annunzio, De Amicis, Deledda); first run published 43 verified chapters in 10 works.
+
 ## 2026-12-15 (v1.7 Analytics, widgets, Codeforces)
 - Analytics: core completion per week, per-task streaks, sport sets, piano minutes, math and map best per week, words saved, Codeforces solved per week.
 - Sources page listing every outside source and how it is checked.

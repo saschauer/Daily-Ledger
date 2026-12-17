@@ -10,7 +10,7 @@
 // Exit code 1 if a chapter that is already published would get a different SHA-256 or can
 // no longer be verified (a source changed). Download failures keep the published files as
 // they are and are listed as warnings.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import {
   NORMALISATION_VERSION, cleanGutenberg, compareChapter, dehyphenate, gulpease, gutenbergUrls, normalise, paragraphs,
   sha256, splitChapters, stripGutenberg, stripLeadingHeadings, wikisourceHtmlToText, wikisourceSubpages,
@@ -58,7 +58,7 @@ async function loadGutenberg(s) {
 }
 
 const wsApi = (params) => `https://it.wikisource.org/w/api.php?${new URLSearchParams({ format: 'json', formatversion: '2', ...params })}`;
-const wsPage = (title) => `https://it.wikisource.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
+const wsPage = (title) => `https://it.wikisource.org/wiki/${encodeURIComponent(title.replace(/ /g, '_')).replace(/%2F/g, '/')}`;
 
 async function wsParse(title) {
   const j = JSON.parse(await fetchRaw(wsApi({ action: 'parse', page: title, prop: 'text', redirects: '1', disableeditsection: '1' })));
@@ -178,6 +178,10 @@ for (const w of works) {
   entry.words = words;
   entry.gulpease = words ? Math.round(entry.chapters.reduce((s, c) => s + (c.gulpease ?? 0) * c.words, 0) / words) : null;
   if (entry.chapters.length) index.push(entry);
+  // remove chapter files that are no longer verified (only possible after a reviewed re-baseline)
+  const keep = new Set(entry.chapters.map((c) => `${c.n}.json`));
+  for (const f of readdirSync(new URL(`${w.id}/`, root))) if (!keep.has(f)) { rmSync(new URL(`${w.id}/${f}`, root)); console.log(`  removed unverified ${w.id}/${f}`); }
+  if (!entry.chapters.length) rmSync(new URL(`${w.id}/`, root), { recursive: true });
 }
 
 // easiest (highest Gulpease) first
