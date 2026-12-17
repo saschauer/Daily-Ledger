@@ -1,6 +1,166 @@
 {
- "generated": "2026-12-14T21:36:35.106Z",
+ "generated": "2026-12-17T19:18:41.666Z",
+ "normalisation": 2,
  "works": [
+  {
+   "id": "panzini-novelle",
+   "title": "Novelle d'ambo i sessi",
+   "author": "Alfredo Panzini",
+   "died": 1939,
+   "sources": [
+    {
+     "name": "Wikisource: Novelle d'ambo i sessi",
+     "page": "https://it.wikisource.org/wiki/Novelle_d'ambo_i_sessi",
+     "url": "https://it.wikisource.org/wiki/Novelle_d'ambo_i_sessi"
+    },
+    {
+     "name": "Project Gutenberg #42335",
+     "page": "https://www.gutenberg.org/ebooks/42335",
+     "url": "https://www.gutenberg.org/ebooks/42335.txt.utf-8"
+    }
+   ],
+   "chapters": [
+    {
+     "n": 2,
+     "heading": "Cloroformio",
+     "sha256": "f9172375f568ddbd0ec3e0b815494179bcc04a034ee99d9c93f9f38731622e0a",
+     "gulpease": 68,
+     "words": 807
+    }
+   ],
+   "words": 807,
+   "gulpease": 68
+  },
+  {
+   "id": "tarchetti-umoristici",
+   "title": "Racconti umoristici",
+   "author": "Iginio Ugo Tarchetti",
+   "died": 1869,
+   "sources": [
+    {
+     "name": "Wikisource: Racconti umoristici",
+     "page": "https://it.wikisource.org/wiki/Racconti_umoristici",
+     "url": "https://it.wikisource.org/wiki/Racconti_umoristici"
+    },
+    {
+     "name": "Project Gutenberg #28403",
+     "page": "https://www.gutenberg.org/ebooks/28403",
+     "url": "https://www.gutenberg.org/ebooks/28403.txt.utf-8"
+    }
+   ],
+   "chapters": [
+    {
+     "n": 1,
+     "heading": "Ai lettori",
+     "sha256": "e2a950bb7d1cdb59607968692c744fac478bc4eaa11ef918961e1908ce5db971",
+     "gulpease": 65,
+     "words": 170
+    }
+   ],
+   "words": 170,
+   "gulpease": 65
+  },
+  {
+   "id": "capuana-eh-la-vita",
+   "title": "Eh! la vita....",
+   "author": "Luigi Capuana",
+   "died": 1915,
+   "sources": [
+    {
+     "name": "Wikisource: Eh! La vita",
+     "page": "https://it.wikisource.org/wiki/Eh!_La_vita",
+     "url": "https://it.wikisource.org/wiki/Eh!_La_vita"
+    },
+    {
+     "name": "Project Gutenberg #42698",
+     "page": "https://www.gutenberg.org/ebooks/42698",
+     "url": "https://www.gutenberg.org/ebooks/42698.txt.utf-8"
+    }
+   ],
+   "chapters": [
+    {
+     "n": 2,
+     "heading": "Il segreto di Dora",
+     "sha256": "47c89a49af9a150b20ebc0ba4fa37f8dc76e5e1f39a8baf0bcd680c9b4277912",
+     "gulpease": 66,
+     "words": 3719
+    },
+    {
+     "n": 4,
+     "heading": "Rinnovamento",
+     "sha256": "8887d3fda9ff173095ca6612d9067d83627f09c9058f994d1e1eb049bfedfe15",
+     "gulpease": 62,
+     "words": 2820
+    }
+   ],
+   "words": 6539,
+   "gulpease": 64
+  },
+  {
+   "id": "deamicis-vita-militare",
+   "title": "La vita militare",
+   "author": "Edmondo De Amicis",
+   "died": 1908,
+   "sources": [
+    {
+     "name": "Wikisource: La vita militare",
+     "page": "https://it.wikisource.org/wiki/La_vita_militare",
+     "url": "https://it.wikisource.org/wiki/La_vita_militare"
+    },
+    {
+     "name": "Project Gutenberg #45647",
+     "page": "https://www.gutenberg.org/ebooks/45647",
+     "url": "https://www.gutenberg.org/ebooks/45647.txt.utf-8"
+    }
+   ],
+   "chapters": [
+    {
+     "n": 4,
+     "heading": "L'ospitalità",
+     "sha256": "ca32b005518772df95565544e5a5b51a41df95b3789c056844f27b17934eb7c2",
+     "gulpease": 64,
+     "words": 4770
+    },
+    {
+     "n": 10,
+     "heading": "Un mazzolino di fiori",
+     "sha256": "435e2321d5565c84429a052177de0c71e3a7c9675e300fcde9dedc8a430e1188",
+     "gulpease": 65,
+     "words": 2539
+    }
+   ],
+   "words": 7309,
+   "gulpease": 64
+  },
+  {
+   "id": "pinocchio",
+   "title": "Le avventure di Pinocchio",
+   "author": "Carlo Collodi",
+   "died": 1890,
+   "sources": [
+    {
+     "name": "Wikisource: Le avventure di Pinocchio",
+     "page": "https://it.wikisource.org/wiki/Le_avventure_di_Pinocchio",
+     "url": "https://it.wikisource.org/wiki/Le_avventure_di_Pinocchio"
+    },
+    {
+     "name": "Project Gutenberg #52484",
+     "page": "https://www.gutenberg.org/ebooks/52484",
+     "url": "https://www.gutenberg.org/ebooks/52484.txt.utf-8"
+    }
+   ],
+   "chapters": [
+    {
+     "n": 1,
+     "heading": "Capitolo 1",
+     "sha256": "d8bb93a87fbc95ae6769dfadfd2ec03a803f10d34b771762110d9b00ac407750",
+     "gulpease": 63,
+     "words": 666
+    }
+   ],
+   "words": 666,
+   "gulpease": 63
+  },
   {
    "id": "capuana-onda",
    "title": "Come l'onda...",
@@ -20,51 +180,348 @@
    ],
    "chapters": [
     {
+     "n": 2,
+     "heading": "II",
+     "sha256": "ecfbac6b70b6cfad46ea366584ef3c8202614f612e12ab9dec499816aa1474e1",
+     "gulpease": 61,
+     "words": 6523
+    },
+    {
      "n": 5,
      "heading": "V",
-     "sha256": "6bc3afde654326a5973457dbf3563e653499d38e35e5fb92fdf1f80daeb59b7b",
+     "sha256": "9672b99276da966a4178c0061fab1148b1ca3aa84e0a68ec5a9a18d5b80a856f",
      "gulpease": 71,
-     "words": 2998
+     "words": 2995
+    },
+    {
+     "n": 6,
+     "heading": "VI",
+     "sha256": "8ee943ba9f848cc280c25cc5db9b9c4c1b59d7902fb099210bf0f90c4ec97800",
+     "gulpease": 58,
+     "words": 6484
+    },
+    {
+     "n": 10,
+     "heading": "X",
+     "sha256": "af5ccedbec82bb17a25009fb51e8ad59dbff45d2c8caf67d84c0fede5ecd22ab",
+     "gulpease": 71,
+     "words": 3255
+    },
+    {
+     "n": 11,
+     "heading": "XI",
+     "sha256": "27ecd97ab3a67eeb06bd76dc35e8d3d3480b87fd69a1905cbdf1f3d5d2c3a8ff",
+     "gulpease": 54,
+     "words": 3523
     },
     {
      "n": 12,
      "heading": "XII",
-     "sha256": "225acb719b8d29c7ada05da7e387812186bbbae239b246882126ebd1c59fbe9a",
+     "sha256": "add5b70f729caf3db3d5de206bafe8fcb4295517b3552a8bb15dc9f749ba43c7",
      "gulpease": 71,
-     "words": 3178
+     "words": 3172
     }
    ],
-   "words": 6176,
-   "gulpease": 71
+   "words": 25952,
+   "gulpease": 63
   },
   {
-   "id": "fogazzaro-fedele",
-   "title": "Fedele ed altri racconti",
-   "author": "Antonio Fogazzaro",
-   "died": 1911,
+   "id": "deledda-dopo-il-divorzio",
+   "title": "Dopo il divorzio",
+   "author": "Grazia Deledda",
+   "died": 1936,
    "sources": [
     {
-     "name": "Wikisource: Fedele, ed altri racconti",
-     "page": "https://it.wikisource.org/wiki/Fedele%2C_ed_altri_racconti",
-     "url": "https://it.wikisource.org/wiki/Fedele%2C_ed_altri_racconti"
+     "name": "Wikisource: Dopo il divorzio",
+     "page": "https://it.wikisource.org/wiki/Dopo_il_divorzio",
+     "url": "https://it.wikisource.org/wiki/Dopo_il_divorzio"
     },
     {
-     "name": "Project Gutenberg #57082",
-     "page": "https://www.gutenberg.org/ebooks/57082",
-     "url": "https://www.gutenberg.org/ebooks/57082.txt.utf-8"
+     "name": "Project Gutenberg #43226",
+     "page": "https://www.gutenberg.org/ebooks/43226",
+     "url": "https://www.gutenberg.org/ebooks/43226.txt.utf-8"
     }
    ],
    "chapters": [
     {
-     "n": 8,
-     "heading": "Quarto intermezzo",
-     "sha256": "c0b9b2dfe9d761170de9b4ab956a4952a554aba2f26e7fea59267446299cc7e0",
-     "gulpease": 59,
-     "words": 27
+     "n": 3,
+     "heading": "Parte prima/Cap. III",
+     "sha256": "1898d66a5354288452d70c869748d0530621865b6009a31f0cf2ad3ba6d3d134",
+     "gulpease": 58,
+     "words": 3010
+    },
+    {
+     "n": 4,
+     "heading": "Parte prima/Cap. IV",
+     "sha256": "5e20abdfc22ad87d20c8c777722ed2c542382400cdecd321a2ceb9b9872205b3",
+     "gulpease": 72,
+     "words": 2093
+    },
+    {
+     "n": 5,
+     "heading": "Parte prima/Cap. V",
+     "sha256": "3ca7cff296f4613d6e07a23c145c1329c1e63aa6c67bf94c0abdae14f4b6b688",
+     "gulpease": 61,
+     "words": 1208
+    },
+    {
+     "n": 10,
+     "heading": "Parte seconda/Cap. X",
+     "sha256": "dd78ebf24c375331ff93b985ab943cae83b6da7e703f16d95012325ad6947c28",
+     "gulpease": 63,
+     "words": 3276
     }
    ],
-   "words": 27,
-   "gulpease": 59
+   "words": 9587,
+   "gulpease": 63
+  },
+  {
+   "id": "fogazzaro-mistero",
+   "title": "Il mistero del poeta",
+   "author": "Antonio Fogazzaro",
+   "died": 1911,
+   "sources": [
+    {
+     "name": "Wikisource: Il mistero del poeta",
+     "page": "https://it.wikisource.org/wiki/Il_mistero_del_poeta",
+     "url": "https://it.wikisource.org/wiki/Il_mistero_del_poeta"
+    },
+    {
+     "name": "Project Gutenberg #22504",
+     "page": "https://www.gutenberg.org/ebooks/22504",
+     "url": "https://www.gutenberg.org/ebooks/22504.txt.utf-8"
+    }
+   ],
+   "chapters": [
+    {
+     "n": 22,
+     "heading": "XXII",
+     "sha256": "a085761a1dfc410dddf9b02d9bfdc33a70c60929a2d5ca74dc1cf2d9be95ff27",
+     "gulpease": 54,
+     "words": 93
+    },
+    {
+     "n": 25,
+     "heading": "XXV",
+     "sha256": "48b76625bc1f36b86d4c1917e9c257bc460f581f23bf620cd2b2166ab650dab6",
+     "gulpease": 67,
+     "words": 930
+    },
+    {
+     "n": 38,
+     "heading": "XXXVIII",
+     "sha256": "dc121c8efb10c937c3860779c4d1506608c2442d885aed0367ff61a6b6ee18a4",
+     "gulpease": 73,
+     "words": 454
+    },
+    {
+     "n": 42,
+     "heading": "XLII",
+     "sha256": "63ffadab4550f6314e747a92815211bb5fe73d0cd73052b7d9c7d220f96d5cac",
+     "gulpease": 60,
+     "words": 949
+    },
+    {
+     "n": 44,
+     "heading": "XLIV",
+     "sha256": "3f3caa4565ed5b7d0d2da9e97b644310fe5223d0215d4b28b1ef4d9c827d1e6a",
+     "gulpease": 52,
+     "words": 629
+    }
+   ],
+   "words": 3055,
+   "gulpease": 62
+  },
+  {
+   "id": "dannunzio-san-pantaleone",
+   "title": "San Pantaleone",
+   "author": "Gabriele D'Annunzio",
+   "died": 1938,
+   "sources": [
+    {
+     "name": "Wikisource: San Pantaleone",
+     "page": "https://it.wikisource.org/wiki/San_Pantaleone",
+     "url": "https://it.wikisource.org/wiki/San_Pantaleone"
+    },
+    {
+     "name": "Project Gutenberg #37123",
+     "page": "https://www.gutenberg.org/ebooks/37123",
+     "url": "https://www.gutenberg.org/ebooks/37123.txt.utf-8"
+    }
+   ],
+   "chapters": [
+    {
+     "n": 6,
+     "heading": "Il commiato",
+     "sha256": "73275a9204002be0d798efd67b478c56877f145fcd4b70c7ade6a6024bea120c",
+     "gulpease": 62,
+     "words": 1600
+    },
+    {
+     "n": 9,
+     "heading": "La fine di Candia",
+     "sha256": "3e1b14b05414afe9c0b2a86dcba406a9721832a6d0f10e6cbaada146bac6ee29",
+     "gulpease": 61,
+     "words": 2958
+    },
+    {
+     "n": 12,
+     "heading": "La fattura",
+     "sha256": "9b45d2ffe127d0a8419fc6ef710066f2fa65e65de4e2afa5eac51cbdab7b7c9c",
+     "gulpease": 59,
+     "words": 4932
+    }
+   ],
+   "words": 9490,
+   "gulpease": 60
+  },
+  {
+   "id": "serao-dal-vero",
+   "title": "Dal vero",
+   "author": "Matilde Serao",
+   "died": 1927,
+   "sources": [
+    {
+     "name": "Wikisource: Dal vero (Serao)",
+     "page": "https://it.wikisource.org/wiki/Dal_vero_(Serao)",
+     "url": "https://it.wikisource.org/wiki/Dal_vero_(Serao)"
+    },
+    {
+     "name": "Project Gutenberg #19887",
+     "page": "https://www.gutenberg.org/ebooks/19887",
+     "url": "https://www.gutenberg.org/ebooks/19887.txt.utf-8"
+    }
+   ],
+   "chapters": [
+    {
+     "n": 1,
+     "heading": "Fanciullo biondo",
+     "sha256": "199c80e813161ff2446225544f85892eeb03e9d9fbb4c8ba28788b0e24020755",
+     "gulpease": 58,
+     "words": 869
+    },
+    {
+     "n": 3,
+     "heading": "Pseudonimo",
+     "sha256": "e942f5eeac8a8c9e20bfe9da2a66592e9175cc8bd334aa1cb4a29f2614eef941",
+     "gulpease": 49,
+     "words": 1112
+    },
+    {
+     "n": 4,
+     "heading": "Casa nuova",
+     "sha256": "3b451e41fcc5f5374201a429418ed272260c5386e15b607e7678d0b6ba2e8508",
+     "gulpease": 54,
+     "words": 1209
+    },
+    {
+     "n": 5,
+     "heading": "Votazione femminile",
+     "sha256": "460a1d3d0e374e2ad66071c656880d2248de3d3ed1a5a02578e21b93a228a935",
+     "gulpease": 51,
+     "words": 1218
+    },
+    {
+     "n": 7,
+     "heading": "Il Cristo di Saverio Altamura",
+     "sha256": "7d46222e52840d8144397ad1636c3823bfba999fab1b6b5a74dd72778f14bffe",
+     "gulpease": 54,
+     "words": 748
+    },
+    {
+     "n": 8,
+     "heading": "In provincia",
+     "sha256": "0e653d901c4ad5d78967bcadc2548def2735e6dc066fbcfd028692316836b362",
+     "gulpease": 46,
+     "words": 1692
+    },
+    {
+     "n": 9,
+     "heading": "Nel bosco",
+     "sha256": "dc865d354518c75830240be105027d800a18daceb24b461cb863d71a156cf3b7",
+     "gulpease": 49,
+     "words": 913
+    },
+    {
+     "n": 10,
+     "heading": "Nuova caccia",
+     "sha256": "79c81b374789188fb049b516420504d77312ef97ecf46c64265e71a7de806c27",
+     "gulpease": 54,
+     "words": 1350
+    },
+    {
+     "n": 11,
+     "heading": "Acacia",
+     "sha256": "836ec8e19e4b4cf55a1d4c3fedb880af5f81bb789b12e8b6f5043c66a32a00cb",
+     "gulpease": 54,
+     "words": 1261
+    },
+    {
+     "n": 13,
+     "heading": "Frutta",
+     "sha256": "b117c29fc05387621896ec15f17060610e14f1501458e18344935dfde27cca3e",
+     "gulpease": 52,
+     "words": 1185
+    },
+    {
+     "n": 14,
+     "heading": "La notte di S. Lorenzo",
+     "sha256": "b03e280224c5962c8194d1e72c5d36f05fc557791f12716d383796d95890f956",
+     "gulpease": 53,
+     "words": 843
+    },
+    {
+     "n": 15,
+     "heading": "Villeggiatura",
+     "sha256": "734b72c048b182ce5097813d9fd1f6ca1841899084613396588c4e0d5e5ba5f3",
+     "gulpease": 54,
+     "words": 1486
+    },
+    {
+     "n": 17,
+     "heading": "Lettera aperta al signor Vesuvio",
+     "sha256": "728aaa450435d11984b6c7a1ffda34279716e4eac0b7d02a643aaf58f8952cbf",
+     "gulpease": 53,
+     "words": 1371
+    },
+    {
+     "n": 18,
+     "heading": "Vita nostra",
+     "sha256": "64adc57bef6b40d3d76490c43eb417d07999b50068e7d5418221f2d84373cc3f",
+     "gulpease": 54,
+     "words": 836
+    },
+    {
+     "n": 21,
+     "heading": "Alla decima Musa",
+     "sha256": "f390d72292e3d6e32eed049671192cd35cface9e9b7f2450d58a0353e6d5480b",
+     "gulpease": 47,
+     "words": 1140
+    },
+    {
+     "n": 22,
+     "heading": "Estratto dello Stato civile",
+     "sha256": "22572ab68a75eb907cc8050ed8a2e53947e963cd38116ab55c83ee37d816a5b5",
+     "gulpease": 52,
+     "words": 1257
+    },
+    {
+     "n": 23,
+     "heading": "Per le fanciulle",
+     "sha256": "6f92155d9114ef2d57a98310486a039b49f6119f56dd4f339209f60f323f5fb7",
+     "gulpease": 50,
+     "words": 1594
+    },
+    {
+     "n": 31,
+     "heading": "Sogni",
+     "sha256": "2de55729f8470bb7957878a1fd9b27648109ec7f0a0240161618dc3e58222353",
+     "gulpease": 49,
+     "words": 1551
+    }
+   ],
+   "words": 21635,
+   "gulpease": 52
   }
  ]
 }
