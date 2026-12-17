@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-17 (piano v2, branch `piano-v2`)
+- Piano pages rebuilt to match the approved drafts (`Piano.dc.html`, `PianoRepertoire.dc.html`): page header with summary line and segmented tabs (Overview, Repertoire & wishlist, Technique, Metronome), two-column overview, dark "Now studying" card with a compact metronome, "Keys at a glance" grid, sources box.
+- IMSLP search when adding a piece: Edge Function `imslp` (signed-in users only) proxies IMSLP's MediaWiki API; picking a result fills composer, title, catalogue number, key and year from the work page's WORK INFO block and stores the page as the source. Fields the page lacks stay empty. Parser in `src/lib/imslp.ts` (copied to `supabase/functions/imslp/parse.ts`, a test keeps them identical), unit-tested with a hand-written fixture.
+- Technique tracker (replaces the 1–5 self-rating, whose table `piano_ratings` is kept but no longer shown): 13 techniques × 12 or 24 keys × variants (hands, 1–4 octaves, legato/staccato, inversions), key tiles with progress rings, a variant matrix per key with "reached at … bpm" and date, totals, "new this week", suggested next step, and user-entered Targets with a required source link.
+- Practice: minutes this week against a weekly goal you set, minutes per day, practice-day streak, undo for removed sessions; review buttons show the next interval.
+- Repertoire: status bar, black/white filter pills, year · key column with its source, memory strength from FSRS, inline status change, delete with Undo (no browser dialogs), "Suggested next" from your own wishlist by checked Henle level.
+- Deletions (pieces, sessions, targets, ticked variants) use the shared Undo toast (`removeWithUndo`) instead of browser dialogs; dates shown as "14 Dec" via `src/lib/format.ts`; page header via `PageHeader`.
+- Migration `20261215020000_piano_technique.sql`: tables `piano_technique`, `piano_targets`, `piano_prefs`; columns `key`, `composed`, `meta_source` on `pieces`.
+
 ## 2026-12-14 (late, v1.8 interaction polish)
 - Avatar shows the GitHub/Google profile picture and opens a small menu (Settings, widgets, Admin, privacy, sign out) instead of jumping to Settings.
 - "Daily Ledger" in the header goes back to Today.
