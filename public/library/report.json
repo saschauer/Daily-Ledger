@@ -1,9 +1,7 @@
 {
- "generated": "2026-12-17T19:21:21.967Z",
+ "generated": "2026-12-17T19:27:14.279Z",
  "failures": [],
- "warnings": [
-  "tarchetti-amore-arte: HTTP 429 for https://it.wikisource.org/w/api.php?format=json&formatversion=2&action=parse&page=Amore+nell%27arte%2FBouvard&prop=text&redirects=1&disableeditsection=1"
- ],
+ "warnings": [],
  "chapters": [
   {
    "work": "pinocchio",
@@ -1943,8 +1941,36 @@
   },
   {
    "work": "tarchetti-amore-arte",
-   "status": "download-failed",
-   "error": "HTTP 429 for https://it.wikisource.org/w/api.php?format=json&formatversion=2&action=parse&page=Amore+nell%27arte%2FBouvard&prop=text&redirects=1&disableeditsection=1"
+   "chapter": 1,
+   "heading": "Lorenzo Alviati",
+   "page": "https://it.wikisource.org/wiki/Amore_nell'arte/Lorenzo_Alviati",
+   "status": "mismatch",
+   "position": 350,
+   "length": 72900,
+   "contextA": "alenza.Io aveva allora quattordici anni,egli ne aveva diciassette compiuti,ma il suo corpo erasi già sviluppato come a v",
+   "contextB": "alenza.Io aveva allora quattordici anni,egli ne aveva diciasette compiuti,ma il suo corpo erasi già sviluppato come a ve"
+  },
+  {
+   "work": "tarchetti-amore-arte",
+   "chapter": 2,
+   "heading": "Riccardo Waitzen",
+   "page": "https://it.wikisource.org/wiki/Amore_nell'arte/Riccardo_Waitzen",
+   "status": "mismatch",
+   "position": 39,
+   "length": 58480,
+   "contextA": "LORENZO.E voi lo credete?IL MAGISTRATO.no,io non ho fede alcuna negli spiriti—intesi però a dire ch",
+   "contextB": "863.RICCARDO WAITZEN LORENZO.E voi lo credete?IL MAGISTRATO.No,io non ho fede alcuna negli spiriti—intesi però a dire ch"
+  },
+  {
+   "work": "tarchetti-amore-arte",
+   "chapter": 3,
+   "heading": "Bouvard",
+   "page": "https://it.wikisource.org/wiki/Amore_nell'arte/Bouvard",
+   "status": "mismatch",
+   "position": 141,
+   "length": 60179,
+   "contextA": "n,In feeling,on my heart as on my shoulders A hateful and unsightly mole-hill to The eyes of happier men...BYRON,The def",
+   "contextB": "n,In feeling,on my heart as on my shoulders A hateful and un sightly mole-hill to The eyes of happier men...BYRON—The de"
   },
   {
    "work": "deamicis-vita-militare",
