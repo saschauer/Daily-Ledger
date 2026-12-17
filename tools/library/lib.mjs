@@ -48,6 +48,8 @@ const DROP_TAGS = new Set(['style', 'script', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'
 const DROP_CLASS = /\b(noprint|ws-noexport|ws-summary|reference|references|mw-references-wrap|numeropagina|pagenumber|ws-pagenum|mw-editsection|intestazione|mw-heading|toccolours|navbox|mw-empty-elt|nota|note|mySpan1|imgCaption|newFreedImg|numeroriga|metadata|thumb|thumbcaption)\b/i;
 /** Decorative initials (drop caps) are part of the first word, so they must not start a new block. */
 const INLINE_CLASS = /\b(dropinitial|capolettera)\b/i;
+/** Small capitals are a font, not lower-case text: their content is written in capitals (as printed). */
+const SMALLCAPS = (cls, attrs) => /\b(smallcaps|small-caps|sc)\b/i.test(cls) || /font-variant\s*:\s*small-caps/i.test(attrs);
 const DROP_ID = /^(intestazione|testo_intestazione|toc|headertemplate|ws-data)/i;
 const BLOCK = new Set(['p', 'div', 'br', 'li', 'dd', 'dt', 'tr', 'blockquote', 'center', 'poem', 'ul', 'ol', 'dl', 'section']);
 const VOID = new Set(['br', 'img', 'hr', 'wbr', 'link', 'meta', 'input', 'source']);
@@ -63,7 +65,7 @@ export function wikisourceHtmlToText(html) {
   const stack = [];
   for (const m of html.matchAll(re)) {
     if (m[0].startsWith('<!--')) continue;
-    if (m[5] !== undefined) { if (!skip) out += m[5]; continue; }
+    if (m[5] !== undefined) { if (!skip) out += stack.some((e) => e.caps) ? decodeEntities(m[5]).toUpperCase() : m[5]; continue; }
     const close = m[1] === '/', tag = m[2].toLowerCase(), attrs = m[3] ?? '', selfClose = m[4] === '/' || VOID.has(tag);
     if (!close) {
       const cls = /\bclass\s*=\s*"([^"]*)"/i.exec(attrs)?.[1] ?? '';
@@ -72,7 +74,7 @@ export function wikisourceHtmlToText(html) {
       const block = BLOCK.has(tag) && !INLINE_CLASS.test(cls) && !stack.some((e) => e.inline);
       if (block && !skip) out += tag === 'br' ? '\n' : '\n\n';
       if (selfClose) continue;
-      stack.push({ tag, drop, inline: INLINE_CLASS.test(cls) });
+      stack.push({ tag, drop, inline: INLINE_CLASS.test(cls), caps: SMALLCAPS(cls, attrs) });
       if (drop) skip++;
     } else {
       // close the innermost open element with this name (tolerates sloppy nesting)
@@ -149,6 +151,12 @@ export function splitChapters(t, pattern) {
 // punctuation. Each rule is unit-tested.
 // ---------------------------------------------------------------------------
 
+/**
+ * Bump when a rule below changes. Stored in index.json; a run with a new version re-baselines the
+ * published SHA-256 values instead of failing (a reviewed code change, not a change in a source).
+ */
+export const NORMALISATION_VERSION = 2;
+
 export const NORMALISATION_RULES = [
   // 1. Unicode NFC: "è" typed as e + combining accent equals the single character "è".
   ['unicode-nfc', (t) => t.normalize('NFC')],
@@ -162,8 +170,11 @@ export const NORMALISATION_RULES = [
   ['quotes', (t) => t.replace(/[«»“”„‟″]/g, '"')],
   // 6. Dashes: em/en/figure/horizontal-bar dash and ASCII "--" (Gutenberg's plain-text dash) → —
   ['dashes', (t) => t.replace(/-{2,}/g, '—').replace(/[–―‒]/g, '—')],
-  // 7. Ellipsis character … → ...
-  ['ellipsis', (t) => t.replace(/…/g, '...')],
+  // 7. Ellipsis: the character … and any run of three or more dots → ...  (editions print the
+  //    ellipsis with 3, 4 or more dots; the number of dots is typography, not a word)
+  ['ellipsis', (t) => t.replace(/…/g, '...').replace(/\.(\s*\.){2,}/g, '...')],
+  // 7b. Look-alike glyphs: masculine ordinal º (U+00BA) printed/scanned as degree sign ° → °
+  ['ordinal-degree', (t) => t.replace(/º/g, '°')],
   // 8. Section-break asterisms: ⁂ and "* * *" (any spacing) → ***
   ['asterism', (t) => t.replace(/⁂/g, '***').replace(/\*(\s*\*){2,}/g, '***')],
   // 9. Whitespace: any run of spaces/line breaks/nbsp is one space; spaces next to punctuation are removed

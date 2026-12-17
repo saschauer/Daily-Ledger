@@ -38,6 +38,9 @@ describe('Wikisource cleaning', () => {
       + '<p><div class="dropinitial"><p>G</p></div>amma delta.</p><figure><figcaption>Fig.</figcaption></figure>';
     expect(wikisourceHtmlToText(h)).toBe('Alfa beta.\n\nVerso uno\nverso due\n\nGamma delta.');
   });
+  it('writes small capitals as capitals', () => {
+    expect(wikisourceHtmlToText('<p><span style="font-variant:small-caps">Alfa</span> beta.</p>')).toBe('ALFA beta.');
+  });
   it('decodes entities', () => {
     expect(decodeEntities('&laquo;a&raquo; &#232; &#xE8;')).toBe('«a» è è');
   });
@@ -56,7 +59,9 @@ describe('normalise: only encoding and layout differences', () => {
   it('unifies apostrophes', () => { same('l’alfa', "l'alfa"); same('l`alfa', "l'alfa"); });
   it('unifies double quote styles', () => { same('«Alfa»', '“Alfa”'); same('„Alfa"', '"Alfa"'); });
   it('unifies dashes', () => { same('alfa -- beta', 'alfa — beta'); same('alfa – beta', 'alfa—beta'); });
-  it('unifies ellipsis', () => same('alfa…', 'alfa...'));
+  it('unifies ellipsis, whatever the number of dots', () => { same('alfa…', 'alfa...'); same('alfa....', 'alfa...'); same('alfa. . . .', 'alfa...'); });
+  it('keeps a single full stop distinct from an ellipsis', () => diff('alfa.', 'alfa...'));
+  it('treats º and ° as the same glyph', () => same('1.º', '1.°'));
   it('unifies section-break asterisms', () => { same('alfa.\n⁂\nBeta', 'alfa.\n* * *\nBeta'); same('⁂', '***'); });
   it('collapses whitespace and line breaks, also around punctuation', () => {
     same('alfa\n  beta', 'alfa beta');

@@ -12,7 +12,7 @@
 // they are and are listed as warnings.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import {
-  cleanGutenberg, compareChapter, dehyphenate, gulpease, gutenbergUrls, normalise, paragraphs,
+  NORMALISATION_VERSION, cleanGutenberg, compareChapter, dehyphenate, gulpease, gutenbergUrls, normalise, paragraphs,
   sha256, splitChapters, stripGutenberg, stripLeadingHeadings, wikisourceHtmlToText, wikisourceSubpages,
 } from './lib.mjs';
 
@@ -119,6 +119,8 @@ const describe = (s) => s.name ?? ({ gutenberg: `Project Gutenberg #${s.id}`, wi
 const prevIndex = existsSync(new URL('index.json', root)) ? JSON.parse(readFileSync(new URL('index.json', root))) : { works: [] };
 const prevById = Object.fromEntries((prevIndex.works ?? []).map((w) => [w.id, w]));
 const index = [], report = [], failures = [], warnings = [];
+const rebaseline = (prevIndex.normalisation ?? 1) !== NORMALISATION_VERSION && (prevIndex.works ?? []).length > 0;
+if (rebaseline) console.log(`Normalisation changed (v${prevIndex.normalisation ?? 1} → v${NORMALISATION_VERSION}): published hashes are re-baselined in this run.`);
 
 for (const w of works) {
   if (!only.includes(w.id)) { if (prevById[w.id]) index.push(prevById[w.id]); continue; }
@@ -155,13 +157,13 @@ for (const w of works) {
     if (!cmp.match) {
       report.push({ ...base, status: 'mismatch', position: cmp.position, length: na.length, contextA: cmp.a, contextB: cmp.b, ...(cmp.note ? { note: cmp.note } : {}) });
       console.log(`  ✗ ${n} ${c.heading}: differs at ${cmp.position}/${na.length}\n      A: ${JSON.stringify(cmp.a)}\n      B: ${JSON.stringify(cmp.b)}`);
-      if (prevCh[n]) { failures.push(`${w.id} ${n}: was published (sha ${prevCh[n].sha256.slice(0, 12)}) but no longer matches`); entry.chapters.push(prevCh[n]); }
+      if (prevCh[n] && !rebaseline) { failures.push(`${w.id} ${n}: was published (sha ${prevCh[n].sha256.slice(0, 12)}) but no longer matches`); entry.chapters.push(prevCh[n]); }
       continue;
     }
     const paras = paragraphs(body);
     const text = paras.join('\n');
     const ch = { n, heading: c.heading, sha256: sha256(na), gulpease: gulpease(text), words: (text.match(/[\p{L}']+/gu) ?? []).length };
-    if (prevCh[n] && prevCh[n].sha256 !== ch.sha256) {
+    if (!rebaseline && prevCh[n] && prevCh[n].sha256 !== ch.sha256) {
       failures.push(`${w.id} ${n}: SHA-256 changed ${prevCh[n].sha256.slice(0, 12)} → ${ch.sha256.slice(0, 12)}`);
       entry.chapters.push(prevCh[n]);
       continue;
@@ -187,7 +189,7 @@ function writeStamped(name, data) {
   const same = prev && JSON.stringify({ ...prev, generated: null }) === JSON.stringify({ generated: null, ...data });
   writeFileSync(file, JSON.stringify({ generated: same ? prev.generated : new Date().toISOString(), ...data }, null, 1));
 }
-writeStamped('index.json', { works: index });
+writeStamped('index.json', { normalisation: NORMALISATION_VERSION, works: index });
 writeStamped('report.json', { failures, warnings, chapters: report });
 
 const counts = {};

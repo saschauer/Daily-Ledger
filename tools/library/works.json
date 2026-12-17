@@ -19,38 +19,6 @@
    ]
   },
   {
-   "id": "leopardi-canti",
-   "title": "Canti",
-   "author": "Giacomo Leopardi",
-   "died": 1837,
-   "sources": [
-    {
-     "type": "wikisource",
-     "page": "Canti (Leopardi - Ginzburg)"
-    },
-    {
-     "type": "gutenberg",
-     "id": 55236
-    }
-   ]
-  },
-  {
-   "id": "promessi-sposi",
-   "title": "I promessi sposi",
-   "author": "Alessandro Manzoni",
-   "died": 1873,
-   "sources": [
-    {
-     "type": "wikisource",
-     "page": "I promessi sposi (1840)"
-    },
-    {
-     "type": "gutenberg",
-     "id": 45334
-    }
-   ]
-  },
-  {
    "id": "fogazzaro-fedele",
    "title": "Fedele ed altri racconti",
    "author": "Antonio Fogazzaro",
