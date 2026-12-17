@@ -29,6 +29,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v7
         with: { node-version: 24 }
       - name: Probe sources (diagnostics only)
@@ -64,4 +65,6 @@ jobs:
           git add public/library
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git commit -m "Library: rebuild from sources ($(date -u +%F))"
+          # the branch may have moved while the build ran: replay the generated commit on top
+          git pull --rebase origin "${{ github.ref_name }}"
           git push origin "HEAD:${{ github.ref_name }}"
