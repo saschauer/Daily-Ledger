@@ -24,7 +24,7 @@ const UA = 'DailyLedger-library/2.0 (personal reading site; https://github.com/s
 const MIN_CHARS = 150; // shorter pieces are too small to verify meaningfully
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchRaw(url, { latin1 = false, tries = 3 } = {}) {
+async function fetchRaw(url, { latin1 = false, tries = 5 } = {}) {
   let last;
   for (let i = 0; i < tries; i++) {
     try {
@@ -35,6 +35,10 @@ async function fetchRaw(url, { latin1 = false, tries = 3 } = {}) {
       }
       last = `HTTP ${r.status}`;
       if (r.status === 404) break;
+      if (r.status === 429 || r.status === 503) { // rate limited: honour Retry-After (at least 15 s)
+        await sleep(Math.max(15, Number(r.headers.get('retry-after')) || 0) * 1000);
+        continue;
+      }
     } catch (e) { last = e.message; }
     await sleep(2000 * (i + 1));
   }
@@ -88,12 +92,12 @@ async function loadWikisource(s) {
   console.log(`  wikisource: ${subs.length} subpages: ${subs.slice(0, 3).join(' | ')} … ${subs.slice(-2).join(' | ')}`);
   const chapters = [];
   for (const t of subs) {
-    await sleep(150);
+    await sleep(300);
     const p = await wsParse(t);
     const nested = s.nested ? wikisourceSubpages(p.html, p.title).filter((x) => !skip.test(x.slice(p.title.length + 1).split('/').pop())) : [];
     if (nested.length) {
       for (const n of nested) {
-        await sleep(150);
+        await sleep(300);
         const q = await wsParse(n);
         chapters.push({ heading: q.title.slice(main.title.length + 1), body: wikisourceHtmlToText(q.html), page: wsPage(q.title) });
       }
