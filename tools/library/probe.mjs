@@ -18,6 +18,10 @@ for (const item of (process.env.LIBRARY_PROBE ?? '').split('|').filter(Boolean))
     const at = clean.indexOf('prp-pages-output');
     const body = at > 0 ? clean.slice(at - 20) : clean.replace(/<(?!a )[^>]*>/g, '');
     console.log(body.slice(0, Number(b ?? 6000)));
+  } else if (kind === 'wssearch') {
+    const u = `https://it.wikisource.org/w/api.php?${new URLSearchParams({ action: 'query', list: 'search', srsearch: a, srnamespace: '0', srlimit: '6', format: 'json', formatversion: '2' })}`;
+    const j = JSON.parse(await get(u));
+    console.log((j.query?.search ?? []).map((x) => x.title).join(' | '));
   } else if (kind === 'gut') {
     const t = await get(`https://www.gutenberg.org/ebooks/${a}.txt.utf-8`);
     const s = t.search(/\*\*\*\s*START OF/);
