@@ -2,10 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 
 /**
  * Metronome with the Web Audio API. Clicks are scheduled slightly ahead on the
- * audio clock (not with setInterval timing), so they stay steady.
+ * audio clock (not with setInterval timing), so they stay steady even when the page is busy.
  */
-export default function Metronome() {
-  const [bpm, setBpm] = useState(80);
+const MIN = 30, MAX = 240;
+const clamp = (n: number) => Math.max(MIN, Math.min(MAX, Math.round(n)));
+
+function useMetronome(initial: number) {
+  const [bpm, setBpmRaw] = useState(clamp(initial));
   const [beats, setBeats] = useState(4);
   const [on, setOn] = useState(false);
   const [beat, setBeat] = useState(-1);
@@ -15,6 +18,7 @@ export default function Metronome() {
   const count = useRef(0);
   const taps = useRef<number[]>([]);
   const cfg = useRef({ bpm, beats }); cfg.current = { bpm, beats };
+  const setBpm = (n: number) => setBpmRaw(clamp(n));
 
   function click(time: number, accent: boolean) {
     const c = ctx.current!;
@@ -38,8 +42,10 @@ export default function Metronome() {
     }
   }
   function start() {
-    ctx.current ??= new AudioContext();
-    void ctx.current.resume();
+    try {
+      ctx.current ??= new AudioContext();
+      void ctx.current.resume();
+    } catch { return; }
     count.current = 0; nextTime.current = ctx.current.currentTime + 0.05;
     timer.current = window.setInterval(schedule, 25);
     setOn(true);
@@ -51,24 +57,48 @@ export default function Metronome() {
     taps.current = [...taps.current.filter((t) => now - t < 3000), now];
     if (taps.current.length >= 3) {
       const gaps = taps.current.slice(1).map((t, i) => t - taps.current[i]);
-      setBpm(Math.round(60000 / (gaps.reduce((a, b) => a + b, 0) / gaps.length)));
+      setBpm(60000 / (gaps.reduce((a, b) => a + b, 0) / gaps.length));
     }
   }
+  return { bpm, setBpm, beats, setBeats, on, beat, start, stop, tap, taps: taps.current.length };
+}
+
+/** Full metronome (Metronome tab) or a compact strip for the "Now studying" card. */
+export default function Metronome({ compact = false, initialBpm = 80 }: { compact?: boolean; initialBpm?: number }) {
+  const m = useMetronome(initialBpm);
+  const dots = <div className="beats" aria-hidden="true">{Array.from({ length: m.beats }, (_, i) => <span key={i} className={i === m.beat ? 'on' + (i === 0 ? ' accent' : '') : ''} />)}</div>;
+
+  if (compact) return (
+    <div className="pn-metro-compact">
+      <div className="pn-metro-line"><span className="serif pn-metro-bpm" aria-live="polite">{m.bpm} <small>bpm</small></span>{dots}</div>
+      <div className="pn-metro-row">
+        <button className="pn-dark-btn" aria-label="Slower by 2" onClick={() => m.setBpm(m.bpm - 2)}>− 2</button>
+        <button className="pn-light-btn" aria-pressed={m.on} onClick={m.on ? m.stop : m.start}>{m.on ? 'Stop' : 'Start metronome'}</button>
+        <button className="pn-dark-btn" aria-label="Faster by 2" onClick={() => m.setBpm(m.bpm + 2)}>+ 2</button>
+      </div>
+    </div>
+  );
 
   return (
-    <section className="card metronome">
-      <h2 className="serif">Metronome</h2>
-      <div className="bpm serif">{bpm}<span className="muted small"> bpm</span></div>
-      <input type="range" min={30} max={240} value={bpm} onChange={(e) => setBpm(Number(e.target.value))} aria-label="Tempo" />
-      <div className="beats" aria-hidden="true">{Array.from({ length: beats }, (_, i) => <span key={i} className={i === beat ? 'on' + (i === 0 ? ' accent' : '') : ''} />)}</div>
-      <div className="chips">
-        <button className="btn small" onClick={() => setBpm(Math.max(30, bpm - 1))}>−1</button>
-        <button className="btn small" onClick={() => setBpm(Math.min(240, bpm + 1))}>+1</button>
-        <button className="btn small" onClick={tap}>Tap tempo</button>
-        <label className="inline">Beats per bar
-          <select value={beats} onChange={(e) => setBeats(Number(e.target.value))}>{[2, 3, 4, 5, 6, 7].map((n) => <option key={n}>{n}</option>)}</select>
-        </label>
-        <button className={'btn ' + (on ? '' : 'primary')} onClick={on ? stop : start}>{on ? 'Stop' : 'Start'}</button>
+    <section className="pn-dark pn-metro" aria-label="Metronome">
+      <div className="pn-head"><h2 className="serif">Metronome</h2><span className="pn-dark-muted small">Accent on beat 1 · Space starts and stops</span></div>
+      <div className="pn-metro-big serif" aria-live="polite"><span>{m.bpm}</span><small> bpm</small></div>
+      {dots}
+      <input type="range" min={MIN} max={MAX} value={m.bpm} onChange={(e) => m.setBpm(Number(e.target.value))} aria-label="Tempo in beats per minute"
+        onKeyDown={(e) => { if (e.key === ' ') { e.preventDefault(); if (m.on) m.stop(); else m.start(); } }} />
+      <div className="pn-metro-row">
+        <button className="pn-dark-btn" aria-label="Slower by 5" onClick={() => m.setBpm(m.bpm - 5)}>− 5</button>
+        <button className="pn-dark-btn" aria-label="Slower by 1" onClick={() => m.setBpm(m.bpm - 1)}>− 1</button>
+        <button className="pn-light-btn grow" aria-pressed={m.on} onClick={m.on ? m.stop : m.start}>{m.on ? 'Stop' : 'Start'}</button>
+        <button className="pn-dark-btn" aria-label="Faster by 1" onClick={() => m.setBpm(m.bpm + 1)}>+ 1</button>
+        <button className="pn-dark-btn" aria-label="Faster by 5" onClick={() => m.setBpm(m.bpm + 5)}>+ 5</button>
+      </div>
+      <div className="pn-metro-row wrap">
+        <button className="pn-dark-btn grow" onClick={m.tap}>Tap tempo</button>
+        <span className="pn-dark-muted small" id="pn-beats">Beats per bar</span>
+        <div className="pn-seg" role="group" aria-labelledby="pn-beats">
+          {[2, 3, 4, 5, 6].map((n) => <button key={n} className={m.beats === n ? 'on' : ''} aria-pressed={m.beats === n} onClick={() => m.setBeats(n)}>{n}</button>)}
+        </div>
       </div>
     </section>
   );
